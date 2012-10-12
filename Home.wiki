@@ -50,8 +50,8 @@ Generational documents consist of:
 
 = Links =
 ----
-* [[TODO|TODO items]] 
 * [[features|Feature directory]]
+```html:eucalyptus/architecture/master/TODO```
 
 = Contributing =
 ----
