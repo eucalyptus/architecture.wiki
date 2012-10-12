@@ -7,8 +7,7 @@ We have three classes of documents which contribute to the definition of the sys
 # '''Specification Documents''' are overarching definitions of a feature.
 # '''Generational Documents''' specific to the context and determined by the constraints of a particular release.
 # '''Architectural documents'''<ref>https://github.com/eucalyptus/architecture-docs</ref> are the final documents describing the architecture of the system combining the intensional and emergent characteristics.
-#: For more documents see the '[
-# [/eucalyptus/architecture-docs|separate architecture docs repository]].
+#: For more documents see the '[[/eucalyptus/architecture-docs|separate architecture docs repository]].
 
 Briefly, the repository is organized as follows:
 {| style="width=90%"
