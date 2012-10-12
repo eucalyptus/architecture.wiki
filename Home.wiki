@@ -54,9 +54,9 @@ Generational documents consist of:
 ```html:github/gollum/master/test/file_view/1_file.txt```
 ```html:eucalyptus/architecture/master/TODO```
 
-[[arch-repo-diagrams-repo-workflow.png|float|width=400px|align=right|frame]]
 = Contributing =
 ----
+[[arch-repo-diagrams-repo-workflow.png|float|width=400px|align=right|frame]]
 The contents of this repository are reviewed and, to that end, all changes should be submitted as a pull request: [https://help.github.com/articles/fork-a-repo Fork & Pull].
 
 * Get a [https://github.com/signup/free github account].
@@ -67,7 +67,7 @@ The contents of this repository are reviewed and, to that end, all changes shoul
 # Submit a [https://help.github.com/articles/creating-a-pull-request pull request].
 # Be patient and contented.
 
-== Formats ==
+'''Formats'''
 Broadly, this repository should have version-able source materials except when not available (e.g., third party PDF documentation).
 
 * '''Text''':  must be renderable through the github interface 
