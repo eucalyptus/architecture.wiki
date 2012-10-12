@@ -196,3 +196,5 @@ new SchemaUpdate(conf.getHibernateConfiguration()).execute(true, false);
 - HA upgrade procedures
 
   
+----
+[[category.3.2]]
