@@ -62,8 +62,6 @@ Generational documents consist of:
 - Figure out diagram + design handling details
 - Mark generated files as readonly
 - Figure out feature xrefs
-```html:github/gollum/master/test/file_view/1_file.txt```
-```html:eucalyptus/architecture/master/TODO```
 
 = Contributing =
 ----
