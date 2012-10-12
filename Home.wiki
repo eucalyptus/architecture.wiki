@@ -51,17 +51,17 @@ Generational documents consist of:
 = Links =
 ----
 * [[features|Feature directory]] 
-- Handle label mappings for issues
-- JIRA Epic Mapping
-- Confluence page rendering
-- Generated references
-- Spec document generation
-- Feature doc layout description
-- JIRA label tracking
-- Functional spec rendering
-- Figure out diagram + design handling details
-- Mark generated files as readonly
-- Figure out feature xrefs
+* Handle label mappings for issues
+* JIRA Epic Mapping
+* Confluence page rendering
+* Generated references
+* Spec document generation
+* Feature doc layout description
+* JIRA label tracking
+* Functional spec rendering
+* Figure out diagram + design handling details
+* Mark generated files as readonly
+* Figure out feature xrefs
 
 = Contributing =
 ----
