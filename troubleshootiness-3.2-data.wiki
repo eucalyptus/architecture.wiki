@@ -81,5 +81,3 @@ resolution:
 - admin can act on any resource
 -- should already be the case -- when is it not?
 - syslogd impl.
-----
-[[category.3.2]]

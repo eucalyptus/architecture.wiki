@@ -135,5 +135,3 @@ if we are ok to have canonical (English) version in the code.
        |  1) install NTPD
        |  2) run NTPD      
        </code>
-----
-[[category.3.2]]
