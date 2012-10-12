@@ -1,6 +1,5 @@
 <!-- THE LIST BELOW IS PROGRAMMATICALLY GENERATED. DO NOT REMOVE THIS COMMENT. -->
 
- * [[emc vnx 3.2 design]]
  * [[emc vnx 3.3 design]]
  * [[reporting 3.2 backend]]
  * [[reporting 3.2 design]]
