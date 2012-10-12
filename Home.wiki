@@ -56,7 +56,7 @@ Generational documents consist of:
 
 = Contributing =
 ----
-[[arch-repo-diagrams-repo-workflow.png|float|width=400px|align=right|frame]]
+[[arch-repo-diagrams-workflow.png|float|width=400px|align=right|frame]]
 The contents of this repository are reviewed and, to that end, all changes should be submitted as a pull request: [https://help.github.com/articles/fork-a-repo Fork & Pull].
 
 * Get a [https://github.com/signup/free github account].
