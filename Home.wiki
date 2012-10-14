@@ -23,7 +23,6 @@ To find documentation please also see:
 ** [https://github.com/eucalyptus/architecture/wiki/organization Organization of...] 
 * [https://github.com/eucalyptus/architecture-docs Eucalyptus Architecture Documentation] for high level architectural documentation.
 * [http://eucalyptus.atlassian.net/ Eucalyptus Bug Tracker] for new feature requests, requirements, priorities, epics, and user stories.
-[[tag:index]]
 
 = What it is used for... =
 The purpose of the documents aggregated here is to support the development of new features in Eucalyptus.  To that end, they play a role in several stages of the development process:
