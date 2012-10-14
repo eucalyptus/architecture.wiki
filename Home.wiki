@@ -44,11 +44,10 @@ Generational documents consist of:
 * Specification:  release-specific technical interpretation of functional requirements 
 
 == See Also ==
+= Document Map =
 To find the documentation you may need please also see:
-* Feature requirements/user stories/epics
-** [https://eucalyptus.atlassian.net/secure/Dashboard.jspa JIRA]
-* High level architectural documentation
-** [https://github.com/eucalyptus/architecture-docs Eucalyptus Architecure Documentation github repository]
-* Specification, Design, and Architecture working documents
-** [https://github.com/eucalyptus/architecture/ Eucalyptus Architecure github repository]
-** [[contributing|Contributing to Eucalyptus Architecture]]
+* [[https://github.com/eucalyptus/architecture/wiki|Eucalyptus Architecture wiki]].
+** [[https://github.com/eucalyptus/architecture/wiki/contributing|Contributing to Eucalyptus Architecture Repository]].
+** [[https://github.com/eucalyptus/architecture/wiki/organization|Organization of the Eucalyptus Architecture Repository]] 
+* [[https://github.com/eucalyptus/architecture-docs|Eucalyptus Architecture Documentation]] for high level architectural documentation
+* [[http://eucalyptus.atlassian.net/|Eucalyptus Bug Tracker]] for new feature requests, requirements, priorities, epics, and user stories.
