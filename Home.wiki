@@ -16,7 +16,7 @@ __TOC__
 |} 
 
 = Where else might I look... =
-To find the documentation you may need please also see:
+To find documentation please also see:
 * [https://github.com/eucalyptus/architecture/wiki Eucalyptus Architecture wiki].
 ** [https://github.com/eucalyptus/architecture/wiki/contributing Contributing to Eucalyptus Architecture Repository].
 ** [https://github.com/eucalyptus/architecture/wiki/organization Organization of the Eucalyptus Architecture Repository] 
