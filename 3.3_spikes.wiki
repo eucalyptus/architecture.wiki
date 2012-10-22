@@ -20,15 +20,15 @@ For both KVM/libvirt and VMware we need to evaluate:
 # Status evaluation of live migration in the following scenarios
 ** Note: these evaluations should be using as close as possible of a libvirt.xml as Eucalyptus uses as possible, but done '''outside''' Eucalyptus. Their purpose is to evaluate the state of the union of KVM and not to evaluate integration with Eucalyptus.
 ## Trivial configuration:  no ephemeral, no network device, no console log, file backed virtual machine, etc.
-*** Here the focus is on evaluating the basics of migration along with the failure characteristics.
+### Here the focus is on evaluating the basics of migration along with the failure characteristics.
 ## Limited Instance-store configuration:  file backed root file system, network device, console log but without ephemeral
-*** Here the focus is on the handling of basic devices essential for an instance.
+### Here the focus is on the handling of basic devices essential for an instance.
 ## Ephemeral configuration:  file backed root file system, network device, console log, and ephemeral
-*** Like the previous one, but adds ephemeral storage into the equation.
+### Like the previous one, but adds ephemeral storage into the equation.
 ## Volume Attached configuration:  file backed root file system, with attached iscsi volume but without network device, console log, ephemeral
-*** Here the focus is on evaluating the handling of dynamically attached iscsi devices.
+### Here the focus is on evaluating the handling of dynamically attached iscsi devices.
 ## Limited Best-friend EBS configuration:  iscsi backed root file system without network device, console log, etc.
-*** Here the focus is on having the root filesystem device be backed by iscsi
+### Here the focus is on having the root filesystem device be backed by iscsi
 
 == KVM/libvirt ==
 # Stages of live migration
