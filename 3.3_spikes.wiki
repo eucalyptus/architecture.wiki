@@ -18,7 +18,7 @@ The main questions we must evaluate have to do with the management of devices an
 == General ==
 For both KVM/libvirt and VMware we need to evaluate:
 # Status evaluation of live migration in the following scenarios
-#: Note: these evaluations should be using as close as possible of a libvirt.xml as Eucalyptus uses as possible, but done '''outside''' Eucalyptus. Their purpose is to evaluate the state of the union of KVM and not to evaluate integration with Eucalyptus.
+** Note: these evaluations should be using as close as possible of a libvirt.xml as Eucalyptus uses as possible, but done '''outside''' Eucalyptus. Their purpose is to evaluate the state of the union of KVM and not to evaluate integration with Eucalyptus.
 ## Trivial configuration:  no ephemeral, no network device, no console log, file backed virtual machine, etc.
 *** Here the focus is on evaluating the basics of migration along with the failure characteristics.
 ## Limited Instance-store configuration:  file backed root file system, network device, console log but without ephemeral
@@ -43,14 +43,13 @@ For both KVM/libvirt and VMware we need to evaluate:
 # Live migration
 ** Evaluate and report on the support for the above listed scenarios
 
-== VMware ==
-=== 5.0 and before ===
+== VMware 5.0 and before ==
 Here we assume that a user who wishes to use migration mode does so because they are already setup to do VMotion.  That means that the evaluation setup must presume shared storage.
 # VMotion 
 ** Document the deployment and configuration requirements to support VMotion
 ** Evaluate and report on the support for the above listed scenarios
 
-=== 5.1 ===
+== VMware 5.1 ==
 Here we are interested only in direct node-to-node migration w/o shared storage.
 # VMotion 
 ** Document the deployment and configuration requirements to support VMotion
