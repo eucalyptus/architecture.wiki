@@ -74,6 +74,7 @@ The next generation of networking must preserve support for the existing AWS net
 *** Static private address control for private subnets 
 ** IPv6
 
+== Edge ==
 # Revive eucanetd
 ## Evaluate and report on the state of eucanetd.
 ## Evaluate and report on the conformance of eucanetd to the above set of requirements.
