@@ -18,7 +18,7 @@ The main questions we must evaluate have to do with the management of devices an
 == General ==
 For both KVM/libvirt and VMware we need to evaluate:
 # Status evaluation of live migration in the following scenarios
-** Note: these evaluations should be using as close as possible of a libvirt.xml as Eucalyptus uses as possible, but done '''outside''' Eucalyptus. Their purpose is to evaluate the state of the union of KVM and not to evaluate integration with Eucalyptus.
+## Note: these evaluations should be using as close as possible of a libvirt.xml as Eucalyptus uses as possible, but done '''outside''' Eucalyptus. Their purpose is to evaluate the state of the union of KVM and not to evaluate integration with Eucalyptus.
 ## Trivial configuration:  no ephemeral, no network device, no console log, file backed virtual machine, etc.
 ### Here the focus is on evaluating the basics of migration along with the failure characteristics.
 ## Limited Instance-store configuration:  file backed root file system, network device, console log but without ephemeral
@@ -32,22 +32,22 @@ For both KVM/libvirt and VMware we need to evaluate:
 
 == KVM/libvirt ==
 # Stages of live migration
-** Document the steps involved in VM migration.
-** Special focus on understanding the possible integration points for external operations (e.g., some kind of hooks).
-** Evaluate and report on the feasibility of using hooks in CentOS 6.3, if such a thing exists.
+## Document the steps involved in VM migration.
+## Special focus on understanding the possible integration points for external operations (e.g., some kind of hooks).
+## Evaluate and report on the feasibility of using hooks in CentOS 6.3, if such a thing exists.
 # Support for VM pause/snapshot
-** Document the support for pausing a VM
-*** What is possible to do to a paused VM? (e.g., detach block devices?) 
-*** Can we snapshot a VM to disk?  If so 
-** Evaluate and report on the procedures and characteristics of the above in CentOS 6.3.
+## Document the support for pausing a VM
+### What is possible to do to a paused VM? (e.g., detach block devices?) 
+### Can we snapshot a VM to disk?  If so 
+## Evaluate and report on the procedures and characteristics of the above in CentOS 6.3.
 # Live migration
-** Evaluate and report on the support for the above listed scenarios
+## Evaluate and report on the support for the above listed scenarios
 
 == VMware 5.0 and before ==
 Here we assume that a user who wishes to use migration mode does so because they are already setup to do VMotion.  That means that the evaluation setup must presume shared storage.
 # VMotion 
-** Document the deployment and configuration requirements to support VMotion
-** Evaluate and report on the support for the above listed scenarios
+## Document the deployment and configuration requirements to support VMotion
+## Evaluate and report on the support for the above listed scenarios
 
 == VMware 5.1 ==
 Here we are interested only in direct node-to-node migration w/o shared storage.
@@ -117,9 +117,9 @@ For each of the below referenced SDN technologies the following
 = AWS java sdk =
 The purpose of this investigation is to determine what obstacles exist to pursuing support for the AWS Java SDK.
 # AWS Java SDK testing
-** Prototype HMACv4 support in Eucalyptus to the extent needed for evaluating AWS Java SDK.  This does not need to be a committable prototype and serves this evaluation.
-** Evaluate and report on changes needed to the current version of the AWS Java SDK to point it at a Eucalyptus install.
-** Evaluate and report on other obstacles to using AWS Java SDK after the above changes are made. 
+## Prototype HMACv4 support in Eucalyptus to the extent needed for evaluating AWS Java SDK.  This does not need to be a committable prototype and serves this evaluation.
+## Evaluate and report on changes needed to the current version of the AWS Java SDK to point it at a Eucalyptus install.
+## Evaluate and report on other obstacles to using AWS Java SDK after the above changes are made. 
 
 = ELB =
 The purpose of this investigation is to evaluate viable software based load balancers and vet their conformance to fundamental requirements for ELB.  These are:
