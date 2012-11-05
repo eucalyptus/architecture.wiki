@@ -153,4 +153,3 @@ For each of the below listed load balancers:
 # HA proxy - http://haproxy.1wt.eu/
 # Zen - http://sourceforge.net/projects/zenloadbalancer/
 # pound - http://www.apsis.ch/pound/
-# iptables - (clusterIP or nth) - http://linux.die.net/man/8/iptables
