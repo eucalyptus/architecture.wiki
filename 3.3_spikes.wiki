@@ -31,6 +31,10 @@ For both KVM/libvirt and VMware we need to evaluate:
 ### Here the focus is on having the root filesystem device be backed by iscsi
 
 == KVM/libvirt ==
+www.linux-kvm.org/page/Migration
+blog.allanglesit.com/2011/08/linux-kvm-management-live-migration-without-shared-storage/
+blog.allanglesit.com/2011/08/linux-kvm-management-offline-migration/
+wiki.qemu.org/Features/LiveBlockMigration
 # Stages of live migration
 ## Document the steps involved in VM migration.
 ## Special focus on understanding the possible integration points for external operations (e.g., some kind of hooks).
@@ -51,9 +55,11 @@ Here we assume that a user who wishes to use migration mode does so because they
 
 == VMware 5.1 ==
 Here we are interested only in direct node-to-node migration w/o shared storage.
+blogs.vmware.com/performance/2012/08/vmware-vsphere-5-1-vmotion-architecture-performance-and-best-practices.html
 # VMotion 
-** Document the deployment and configuration requirements to support VMotion
-** Evaluate and report on the support for the above listed scenarios.
+## Document the deployment and configuration requirements to support VMotion
+## Evaluate and report on the support for the above listed scenarios.
+
 
 = Enterprise: the next generation of networking =
 The next generation of networking must preserve support for the existing AWS network semantics and accommodate expansion to 
