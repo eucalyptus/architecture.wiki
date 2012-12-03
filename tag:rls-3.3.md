@@ -4,6 +4,7 @@
  * [[aws_java_sdk 3.3 spec]]
  * [[cloudformations 3.3 spec]]
  * [[cloudwatch 3.3 spec]]
+ * [[elb 3.3 releasability]]
  * [[elb 3.3 spec]]
  * [[iam 3.3 roles spec]]
  * [[maintenance mode 3.3 spec]]
