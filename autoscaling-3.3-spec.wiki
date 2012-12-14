@@ -6,16 +6,16 @@ Other important characteristics which are essential in serving these use cases a
 # Register/Deregister instances with ELB
 == Types of Scaling ==
 For 3.3 we only consider two kinds of scaling:
-# ''Manual'': user controlled change to sizing of autoscaling group.
+# ''' Manual''' : user controlled change to sizing of autoscaling group.
 ## [[SetDesiredCapacity]] allows the user to explicitly set the group size.
 ## [[ExecutePolicy]] allows the user to trigger the application of a scaling policy by hand.
-# ''Alarm/Policy'' based: user configures metric-based actions which trigger application of a scaling policy.
+# ''' Alarm/Policy'''  based: user configures metric-based actions which trigger application of a scaling policy.
 ## [[MetricAlarms]] configured using [[PutMetricAlarm]] act as triggers.
 ## [[AlarmActions]] reference the [[ScalingPolcicy]] relative to the fully qualified [[AutoScalingGroupARN]].
-# ''Second for 3.3''
+# ''' Second for 3.3''' 
 ## Metric collection
 ## Scaling process control
-# ''Excluded from 3.3''
+# ''' Excluded from 3.3''' 
 ## Notifications
 ## Operations requiring VPC support
 ## Anything requiring support for spot instances
