@@ -11,34 +11,34 @@ Parameters may be required that are not required in AWS due to alternatives that
 |-
 | &nbsp;    || AvailabilityZones.member.N || Y || Y ||
 |-
-| &nbsp;    || DefaultCooldown || Y || Y ||
+| &nbsp;    || DefaultCooldown || N || Y ||
 |-
-| &nbsp;    || DesiredCapacity || Y || Y ||
+| &nbsp;    || DesiredCapacity || N || Y ||
 |-
-| &nbsp;    || HealthCheckGracePeriod || Y || Y ||
+| &nbsp;    || HealthCheckGracePeriod || N || Y ||
 |-
-| &nbsp;    || HealthCheckType || Y || Y ||
+| &nbsp;    || HealthCheckType || N || Y ||
 |-
 | &nbsp;    || LaunchConfigurationName || Y || Y ||
 |-
-| &nbsp;    || LoadBalancerNames.member.N || Y || Y ||
+| &nbsp;    || LoadBalancerNames.member.N || N || Y ||
 |-
 | &nbsp;    || MaxSize || Y || Y ||
 |-
 | &nbsp;    || MinSize || Y || Y ||
 |-
-| &nbsp;    || PlacementGroup || N || - ||
+| &nbsp;    || PlacementGroup || N || N ||
 |-
-| &nbsp;    || Tags.member.N || Y || Y ||
+| &nbsp;    || Tags.member.N || N || Y ||
 |-
-| &nbsp;    || TerminationPolicies.member.N || Y || Y ||
+| &nbsp;    || TerminationPolicies.member.N || N || Y ||
 |-
-| &nbsp;    || VPCZoneIdentifier || N<ref name="novpc"/> || - || VPC
+| &nbsp;    || VPCZoneIdentifier || N || N<ref name="novpc"/> || VPC
 |-
 | [http://docs.amazonwebservices.com/AutoScaling/2011-01-01/APIReference/API_DeleteAutoScalingGroup.html DeleteAutoScalingGroup (amazonwebservices.com)]
 |              AutoScalingGroupName || Y || Y ||
 |-
-| &nbsp;    || ForceDelete || Y || Y ||
+| &nbsp;    || ForceDelete || N || Y ||
 |-
 | [http://docs.amazonwebservices.com/AutoScaling/2011-01-01/APIReference/API_DescribeAutoScalingGroups.html DescribeAutoScalingGroups (amazonwebservices.com)]
 |              AutoScalingGroupNames.member.N || &nbsp; || Y ||
@@ -51,14 +51,14 @@ Parameters may be required that are not required in AWS due to alternatives that
 |-
 | &nbsp;    || DesiredCapacity || Y || Y ||
 |-
-| &nbsp;    || HonorCooldown || Y || Y ||
+| &nbsp;    || HonorCooldown || N || Y ||
 |-
 | [http://docs.amazonwebservices.com/AutoScaling/2011-01-01/APIReference/API_SetInstanceHealth.html SetInstanceHealth (amazonwebservices.com)]
 |              HealthStatus || Y || Y ||
 |-
 | &nbsp;    || InstanceId || Y || Y ||
 |-
-| &nbsp;    || ShouldRespectGracePeriod || Y || Y ||
+| &nbsp;    || ShouldRespectGracePeriod || N || Y ||
 |-
 | [http://docs.amazonwebservices.com/AutoScaling/2011-01-01/APIReference/API_TerminateInstanceInAutoScalingGroup.html TerminateInstanceInAutoScalingGroup (amazonwebservices.com)]
 |              InstanceId || Y || Y ||
@@ -68,57 +68,57 @@ Parameters may be required that are not required in AWS due to alternatives that
 | [http://docs.amazonwebservices.com/AutoScaling/2011-01-01/APIReference/API_UpdateAutoScalingGroup.html UpdateAutoScalingGroup (amazonwebservices.com)]
 |         AutoScalingGroupName || Y || Y ||
 |-
-| &nbsp;    || AvailabilityZones.member.N || Y || Y ||
+| &nbsp;    || AvailabilityZones.member.N || N || Y ||
 |-
-| &nbsp;    || DesiredCapacity || Y || Y ||
+| &nbsp;    || DesiredCapacity || N || Y ||
 |-
-| &nbsp;    || DefaultCooldown || Y || Y ||
+| &nbsp;    || DefaultCooldown || N || Y ||
 |-
-| &nbsp;    || HealthCheckGracePeriod || Y || Y ||
+| &nbsp;    || HealthCheckGracePeriod || N || Y ||
 |- 
-| &nbsp;    ||  LaunchConfigurationName   || Y || Y ||
+| &nbsp;    ||  LaunchConfigurationName   || N || Y ||
 |- 
-| &nbsp;    ||  MaxSize   || Y || Y ||
+| &nbsp;    ||  MaxSize   || N || Y ||
 |- 
-| &nbsp;    ||  MinSize   || Y || Y ||
+| &nbsp;    ||  MinSize   || N || Y ||
 |- 
 | &nbsp;    ||  PlacementGroup   || N || N ||
 |- 
-| &nbsp;    ||  TerminationPolicies.member.N   || N || N ||
+| &nbsp;    ||  TerminationPolicies.member.N   || N || Y ||
 |- 
 | &nbsp;    ||  VPCZoneIdentifier   || N || N ||
 |- 
 | &nbsp;    || HealthCheckType  || N || Y ||
 |- 
 | [http://docs.amazonwebservices.com/AutoScaling/2011-01-01/APIReference/API_CreateLaunchConfiguration.html CreateLaunchConfiguration (amazonwebservices.com)]
-|              BlockDeviceMappings.member.N || N || N ||
+|              BlockDeviceMappings.member.N || N || Y ||
 |-
 | &nbsp;    || EbsOptimized || N || N ||
 |-
-| &nbsp;    || IamInstanceProfile || N || N ||
+| &nbsp;    || IamInstanceProfile || N || Y ||
 |-
 | &nbsp;    || ImageId || Y || Y ||
 |-
-| &nbsp;    || InstanceMonitoring || Y || Y ||
+| &nbsp;    || InstanceMonitoring || N || Y ||
 |-
 | &nbsp;    || InstanceType || Y || Y ||
 |-
-| &nbsp;    || KernelId || Y || Y ||
+| &nbsp;    || KernelId || N || Y ||
 |-
-| &nbsp;    || KeyName || Y || Y ||
+| &nbsp;    || KeyName || N || Y ||
 |-
 | &nbsp;    || LaunchConfigurationName || Y || Y ||
 |-
-| &nbsp;    || RamdiskId || Y || Y ||
+| &nbsp;    || RamdiskId || N || Y ||
 |-
-| &nbsp;    || SecurityGroups.member.N || Y || Y ||
+| &nbsp;    || SecurityGroups.member.N || N || Y ||
 |-
 | &nbsp;    || SpotPrice || N || N ||
 |-
-| &nbsp;    || UserData || Y || Y ||
+| &nbsp;    || UserData || N || Y ||
 |-
 | [http://docs.amazonwebservices.com/AutoScaling/2011-01-01/APIReference/API_DeleteLaunchConfiguration.html DeleteLaunchConfiguration (amazonwebservices.com)]
-|              LaunchConfigurationName || Y || Y || 
+|              LaunchConfigurationName || N || Y || 
 |-
 | [http://docs.amazonwebservices.com/AutoScaling/2011-01-01/APIReference/API_DescribeLaunchConfigurations.html DescribeLaunchConfigurations (amazonwebservices.com)]
 |              LaunchConfigurationNames.member.N || N || Y ||
