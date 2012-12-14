@@ -23,7 +23,7 @@ For 3.3 we only consider two kinds of scaling:
 ## Operations needed for schedule based scaling must still be present and Describe operations must successfully return an empty response.  This is needed to avoid breaking client tools.
 
 = API Operations =
-[[autoscaling-3.3-api-overview.png]]
+[[autoscaling-3.3-api-overview.png|width=1000px]]
 * Required operations in topological order
 ** Operations for definiton a group
 *** <code>{Create,Describe,Update,Delete}AutoScalingGroup</code>
