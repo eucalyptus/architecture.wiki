@@ -17,10 +17,14 @@ For 3.3 we only consider two kinds of scaling:
 ## Scaling process control
 # ''Excluded from 3.3''
 ## Notifications
+## Operations requiring VPC support
+## Anything requiring support for spot instances
 ## Schedule based scaling is not part of the 3.3 implementation plan.
 ## Operations needed for schedule based scaling must still be present and Describe operations must successfully return an empty response.  This is needed to avoid breaking client tools.
+
 == Autoscaling Components ==
 [[autoscaling-3.3-spec-overview.png]]
+
 === Launch Configuration ===
 * Describes how to add instances  instances
 ** AMI 
@@ -79,217 +83,18 @@ Suspend/Resume Processes
 Allows you to manually suspend and resume Auto Scaling activities
 
 == Autoscaling Operations ==
+* Required operations in topological order
+** Operations for definiton a group
+*** <code>{Create,Describe,Update,Delete}AutoScalingGroup</code>
+** Running and health checking an instance in the group
+** 
+
+
 === Operation Parameters ===
-Parameters may be required that are not required in AWS due to alternatives that we do not implement (as noted)
+See [[autoscaling-3.3-api-parameters]]
 
-{|
-! Operation !! Parameter !! Required !! Supported !! Notes
-|-
-| [http://docs.amazonwebservices.com/AutoScaling/2011-01-01/APIReference/API_CreateAutoScalingGroup.html CreateAutoScalingGroup (amazonwebservices.com)]
-|              AutoScalingGroupName || Y || Y ||
-|-
-| &nbsp;    || AvailabilityZones.member.N || Y<ref name="novpc">VPC is not supported</ref> || Y ||
-|-
-| &nbsp;    || DefaultCooldown || &nbsp; || ? ||
-|-
-| &nbsp;    || DesiredCapacity || &nbsp; || Y ||
-|-
-| &nbsp;    || HealthCheckGracePeriod || &nbsp; || ? ||
-|-
-| &nbsp;    || HealthCheckType || Y || ? ||
-|-
-| &nbsp;    || LaunchConfigurationName || Y || ? ||
-|-
-| &nbsp;    || LoadBalancerNames.member.N || &nbsp; || ? ||
-|-
-| &nbsp;    || MaxSize || Y || Y ||
-|-
-| &nbsp;    || MinSize || Y || Y ||
-|-
-| &nbsp;    || PlacementGroup || &nbsp; || ? ||
-|-
-| &nbsp;    || Tags.member.N || &nbsp; || Y ||
-|-
-| &nbsp;    || TerminationPolicies.member.N || &nbsp; || ? ||
-|-
-| &nbsp;    || VPCZoneIdentifier || &nbsp; || - || VPC<ref name="novpc"/>
-|-
-| [http://docs.amazonwebservices.com/AutoScaling/2011-01-01/APIReference/API_DeleteAutoScalingGroup.html DeleteAutoScalingGroup (amazonwebservices.com)]
-|              AutoScalingGroupName || Y || Y ||
-|-
-| &nbsp;    || ForceDelete || &nbsp; || Y ||
-|-
-| [http://docs.amazonwebservices.com/AutoScaling/2011-01-01/APIReference/API_DescribeAutoScalingGroups.html DescribeAutoScalingGroups (amazonwebservices.com)]
-|              AutoScalingGroupNames.member.N || &nbsp; || Y ||
-|-
-| &nbsp;    || MaxRecords || &nbsp; || Y ||
-|-
-| &nbsp;    || NextToken || &nbsp; || Y ||
-|-
-| [http://docs.amazonwebservices.com/AutoScaling/2011-01-01/APIReference/API_DescribeAutoScalingInstances.html DescribeAutoScalingInstances (amazonwebservices.com)]
-|              InstanceIds.member.N || &nbsp; || Y ||
-|-
-| &nbsp;    || MaxRecords || &nbsp; || Y ||
-|-
-| &nbsp;    || NextToken || &nbsp; || Y ||
-|-
-| [http://docs.amazonwebservices.com/AutoScaling/2011-01-01/APIReference/API_SetDesiredCapacity.html SetDesiredCapacity (amazonwebservices.com)]
-|              AutoScalingGroupName || Y || Y ||
-|-
-| &nbsp;    || DesiredCapacity || Y || Y ||
-|-
-| &nbsp;    || HonorCooldown || &nbsp; || ? ||
-|-
-| [http://docs.amazonwebservices.com/AutoScaling/2011-01-01/APIReference/API_SetInstanceHealth.html SetInstanceHealth (amazonwebservices.com)]
-|              HealthStatus || Y || Y ||
-|-
-| &nbsp;    || InstanceId || Y || Y ||
-|-
-| &nbsp;    || ShouldRespectGracePeriod || &nbsp; || ? ||
-|-
-| [http://docs.amazonwebservices.com/AutoScaling/2011-01-01/APIReference/API_TerminateInstanceInAutoScalingGroup.html TerminateInstanceInAutoScalingGroup (amazonwebservices.com)]
-|              InstanceId || Y || Y ||
-|-
-| &nbsp;    || ShouldDecrementDesiredCapacity || Y || Y ||
-|-
-| [http://docs.amazonwebservices.com/AutoScaling/2011-01-01/APIReference/API_UpdateAutoScalingGroup.html UpdateAutoScalingGroup (amazonwebservices.com)]
-|			   AutoScalingGroupName || Y || Y ||
-|-
-| &nbsp;    || AvailabilityZones.member.N || N || Y ||
-|-
-| &nbsp;    || DesiredCapacity || N || Y ||
-|-
-| &nbsp;    || DefaultCooldown || N || Y ||
-|-
-| &nbsp;    || HealthCheckGracePeriod || N || Y ||
-|- 
-| &nbsp;    ||  LaunchConfigurationName   || N || Y ||
-|- 
-| &nbsp;    ||  MaxSize   || N || Y ||
-|- 
-| &nbsp;    ||  MinSize   || N || Y ||
-|- 
-| &nbsp;    ||  PlacementGroup   || N || Y ||
-|- 
-| &nbsp;    ||  TerminationPolicies.member.N   || N || Y ||
-|- 
-| &nbsp;    ||  VPCZoneIdentifier   || N || N ||
-|- 
-| &nbsp;    || HealthCheckType  || N || Y ||
-|- 
-| [http://docs.amazonwebservices.com/AutoScaling/2011-01-01/APIReference/API_CreateLaunchConfiguration.html CreateLaunchConfiguration (amazonwebservices.com)]
-|              BlockDeviceMappings.member.N || N || Y ||
-|-
-| &nbsp;    || EbsOptimized || N || N ||
-|-
-| &nbsp;    || IamInstanceProfile || N || N ||
-|-
-| &nbsp;    || ImageId || Y || Y ||
-|-
-| &nbsp;    || InstanceMonitoring || N || Y ||
-|-
-| &nbsp;    || InstanceType || Y || Y ||
-|-
-| &nbsp;    || KernelId || N || Y ||
-|-
-| &nbsp;    || KeyName || N || Y ||
-|-
-| &nbsp;    || LaunchConfigurationName || Y || Y ||
-|-
-| &nbsp;    || RamdiskId || N || Y ||
-|-
-| &nbsp;    || SecurityGroups.member.N || N || Y ||
-|-
-| &nbsp;    || SpotPrice || N || N ||
-|-
-| &nbsp;    || UserData || N || Y ||
-|-
-| [http://docs.amazonwebservices.com/AutoScaling/2011-01-01/APIReference/API_DeleteLaunchConfiguration.html DeleteLaunchConfiguration (amazonwebservices.com)]
-|              LaunchConfigurationName || Y || Y || 
-|-
-| [http://docs.amazonwebservices.com/AutoScaling/2011-01-01/APIReference/API_DescribeLaunchConfigurations.html DescribeLaunchConfigurations (amazonwebservices.com)]
-|              LaunchConfigurationNames.member.N || N || Y ||
-|-
-| &nbsp;    || MaxRecords || N || Y ||
-|-
-| &nbsp;    || NextToken || N || Y ||
-|}
-
-=== Operation Errors ===
-{|
-! Operation !! Error !! Supported !! Notes
-|-
-| [http://docs.amazonwebservices.com/AutoScaling/2011-01-01/APIReference/API_CreateAutoScalingGroup.html CreateAutoScalingGroup (amazonwebservices.com)]
-|              AlreadyExists || Y ||
-|-
-| &nbsp;    || LimitExceeded || Y ||
-|-
-| [http://docs.amazonwebservices.com/AutoScaling/2011-01-01/APIReference/API_DeleteAutoScalingGroup.html DeleteAutoScalingGroup (amazonwebservices.com)]
-|              ResourceInUse || Y ||
-|-
-| &nbsp;    || ScalingActivityInProgress || Y ||
-|-
-| [http://docs.amazonwebservices.com/AutoScaling/2011-01-01/APIReference/API_DescribeAutoScalingGroups.html DescribeAutoScalingGroups (amazonwebservices.com)]
-|              InvalidNextToken || Y ||
-|-
-| [http://docs.amazonwebservices.com/AutoScaling/2011-01-01/APIReference/API_DescribeAutoScalingInstances.html DescribeAutoScalingInstances (amazonwebservices.com)]
-|              InvalidNextToken || Y ||
-|-
-| [http://docs.amazonwebservices.com/AutoScaling/2011-01-01/APIReference/API_SetDesiredCapacity.html SetDesiredCapacity (amazonwebservices.com)]
-|               ScalingActivityInProgress  || Y ||
-|-
-| [http://docs.amazonwebservices.com/AutoScaling/2011-01-01/APIReference/API_TerminateInstanceInAutoScalingGroup.html TerminateInstanceInAutoScalingGroup (amazonwebservices.com)]
-|               ScalingActivityInProgress  || Y ||
-|-
-| [http://docs.amazonwebservices.com/AutoScaling/2011-01-01/APIReference/API_DescribeLaunchConfigurations.html DescribeLaunchConfigurations (amazonwebservices.com)]
-|               InvalidNextToken || Y ||
-|- 
-| [http://docs.amazonwebservices.com/AutoScaling/2011-01-01/APIReference/API_DeleteLaunchConfiguration.html DeleteLaunchConfiguration (amazonwebservices.com)]
-|               ResourceInUse || Y ||
-|-
-| [http://docs.amazonwebservices.com/AutoScaling/2011-01-01/APIReference/API_CreateLaunchConfiguration.html CreateLaunchConfiguration (amazonwebservices.com)]
-|               AlreadyExists || Y ||
-|-
-| &nbsp;     || LimitExceeded || Y ||
-|-
-| [http://docs.amazonwebservices.com/AutoScaling/2011-01-01/APIReference/API_UpdateAutoScalingGroup.html UpdateAutoScalingGroup (amazonwebservices.com)]
-|               ScalingActivityInProgress || Y ||              
-|}
-
-
-= IAM IMPLICATION =
-* IAM needs updating to reflect the added keys, actions, resource types from this service
-* autoscaling allocates resources on behalf of the user
-= EC2 IMPLICATION =
-* tagging
-= ELB IMPLICATION =
-* add to scaling group to load balancer (ELBility)
-= Scope Limitations
-* vpc out
-* spot instances out
-= Scaling Processes =
-== Health Check ==  
-== Policy ==
-* load generation tools would be needed for test & dev.
-== Scheduled ==
-Auto Scaling guarantees execution order for scheduled actions within the same group, but not for scheduled actions across groups.
-
-    A scheduled action generally executes within seconds. However, the action may be delayed up to two minutes from the scheduled start time. Because Auto Scaling executes actions within an Auto Scaling group in the order they are specified, scheduled actions with scheduled start times close to each other may take longer to execute.
-
-    You can schedule a scheduled action for up to a month in the future.
-
-    You can create a maximum of 125 scheduled actions per Auto Scaling group. This allows scaling four times a day for a 31-day month for each Auto Scaling group.
-
-    A scheduled action must have a unique time value. If you attempt to schedule an activity at a time when another existing activity is already scheduled, the call will be rejected with an error message noting the conflict.
-    
 = Footnotes =
 <references/>
 
-= Questions =
-* workload examples; esp. for testing, user story creation
-* survival group use case (no dependency)
-* scheduled scale-out use case (
-* triggered scale-{out,in} use case (cloud watch, sns maybe?)
-  
 ----
 [[tag:rls-3.3]]
