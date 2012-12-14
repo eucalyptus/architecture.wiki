@@ -29,9 +29,14 @@ For 3.3 we only consider two kinds of scaling:
 *** <code>{Create,Describe,Update,Delete}AutoScalingGroup</code>
 ** Running and health checking an instance in the group
 ** 
+= Service Interactions =
+[[autoscaling-3.3-api-overview.png|width=1000px]]
+
+= Client Tools =
 
 = Components =
 [[autoscaling-3.3-spec-overview.png]]
+
 == Launch Configuration ==
 * Describes how to add instances  instances
 ** AMI 
@@ -91,6 +96,8 @@ Allows you to manually suspend and resume Auto Scaling activities
 
 = Operation Parameters =
 See [[autoscaling-3.3-api-parameters]]
+
+= Testing Plan =
 
 = Footnotes =
 <references/>
