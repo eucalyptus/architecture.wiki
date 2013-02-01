@@ -15,6 +15,7 @@
  * [[rsrc attributes 3.3 spec]]
  * [[rsrc tagging 3.3 design]]
  * [[rsrc tagging 3.3 spec]]
+ * [[sts 3.3 spec]]
  * [[vmtypes 3.3 spec]]
  * [[vmwarebroker 3.3 spec]]
 
