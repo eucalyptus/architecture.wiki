@@ -8,7 +8,6 @@
  * [[cloudwatch 3.3 spec]]
  * [[elb 3.3 releasability]]
  * [[elb 3.3 spec]]
- * [[elb-3.3-elb-benchmark]]
  * [[iam 3.3 roles spec]]
  * [[maintenance mode 3.3 spec]]
  * [[networking 3.3 spec]]
