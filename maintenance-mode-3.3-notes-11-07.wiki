@@ -1,5 +1,8 @@
+<<<<<<< HEAD
 = Notes from discussion on 2012-11-07 =
 
+=======
+>>>>>>> 6043cec705d6f847ea991792edda21aa957943ae
 * Vasya:  VMware 5.0 vMotion worked
 ** Orchestrating virtual resources during migration
 *** VM (memory, cpu state, rootfs)
@@ -23,4 +26,8 @@
 ** EBS backed rootfs
 ** Reporting changes needed during the migration
 ** Need API and client tooling
+<<<<<<< HEAD
 ** 
+=======
+** 
+>>>>>>> 6043cec705d6f847ea991792edda21aa957943ae
