@@ -1,6 +1,8 @@
 <!-- THE LIST BELOW IS PROGRAMMATICALLY GENERATED. DO NOT REMOVE THIS COMMENT. -->
 
+ * [[autoscaling 3.3 design]]
  * [[autoscaling 3.3 spec]]
+ * [[aws_java_sdk 3.3 design]]
  * [[aws_java_sdk 3.3 spec]]
  * [[cloudformations 3.3 spec]]
  * [[cloudwatch 3.3 spec]]
