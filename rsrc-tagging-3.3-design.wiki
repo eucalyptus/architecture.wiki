@@ -9,6 +9,12 @@ This design covers both tagging and filtering of resources.
 ! Updated || 2013/01/07 || Update with details / changes from implementation, add tracking section
 |-
 ! Updated || 2013/01/09 || Add details on filtering for a resource
+|-
+! Updated || 2013/01/12 || Update filtering support table for currently implemented items and with tag filtering details
+|-
+! Updated || 2013/01/15 || Update filtering support table, add section on describe operation changes, update testing and security sections.
+|-
+! Updated || 2013/01/28 || Update filtering support table (images, instances)
 |}
 
 == Out of Scope ==
@@ -32,12 +38,14 @@ This feature relates to the following features in this release:
 
 = Analysis =
 == Open Issues ==
-* How will the eucalyptus account manage tags?, there is no place to add the usual '''verbose''' pseudoselector.
+* How will the eucalyptus account manage tags?, there is no place to add the usual '''verbose''' pseudoselector, should other accounts tags be visible?.
 * With filters, does '''.''' match newline?
 * Does a tag delete operation succeed if any tag was deleted? (or all tags, or just if there is no error)
-* If using multiple filters are they expected to match the same (sub) item? (persumably not, example below)
+* If using multiple filters are they expected to match the same (sub) item? (presumably not, example below)
 * Should there be an error on an incorrectly escaped wildcard (e.g. "\a")
 * How do wildcards interact with typed filters? (numbers, dates and bools)
+* Are wildcards permitted in the filter key for tags? (i.e. --filter tag:foo*=bar)
+* How should results be ordered? (and what about case)
 
   Filters:
     ip-permission.protocol=tcp
@@ -74,6 +82,17 @@ Tag CRUD is part of the EC2 API, internally a new '''TagManager''' component is 
 
 Tag functionality must be tested with both SOAP and Query APIs.
 
+==== Describe Operations ====
+Describe operations for existing resources are updated to include the requesting accounts tags for the returned resources. This applies to:
+
+* Images
+* Instances
+* Security Groups
+* Snapshots
+* Volumes
+
+Tags for each resource are ordered by key (case sensitively)
+
 === Tag Operations ===
 The tag manager implements the following operations.
 
@@ -99,6 +118,8 @@ The operation succeeds if any tag was deleted
 Describe tags for the account with possible filters as outlined below.
 
 You can tag public or shared resources, but the tags you assign are available only to your AWS account and not to the other accounts sharing the resource.
+
+Results are ordered by resource identifier and then key (case sensitively)
 
 === Integration Areas ===
 IAM: tag operations access controlled via IAM policies
@@ -225,8 +246,22 @@ These can be translated to regular expression wildcards:
 
 Other regular expression syntax from the filter value must be escaped (e.g. '''Pattern.quote''')
 
+=== Tag Filtering ===
+Filtering by tags is performed in the database to avoid loading tag information into memory.
+
+A sub-select is used to determine the identifiers of all resources meeting the user provided tag criteria.
+
+In this case the resulting (Hibernate generated) query is:
+
+  select this_.id as id9_0_, this_.creation_timestamp as creation3_9_0_, this_.last_update_timestamp as last4_9_0_, this_.metadata_perm_uuid as metadata5_9_0_, this_.version as version9_0_, this_.metadata_display_name as metadata7_9_0_, this_.metadata_last_state as metadata8_9_0_, this_.metadata_state as metadata9_9_0_, this_.metadata_state_change_stack as metadata10_9_0_, this_.metadata_account_name as metadata11_9_0_, this_.metadata_account_id as metadata12_9_0_, this_.metadata_unique_name as metadata13_9_0_, this_.metadata_user_id as metadata14_9_0_, this_.metadata_user_name as metadata15_9_0_, this_.metadata_image_arch as metadata16_9_0_, this_.metadata_image_description as metadata17_9_0_, this_.metadata_image_name as metadata18_9_0_, this_.metadata_image_is_public as metadata19_9_0_, this_.metadata_image_size_bytes as metadata20_9_0_, this_.metadata_image_type as metadata21_9_0_, this_.metadata_image_platform as metadata22_9_0_, this_.metadata_image_del_vol_on_terminate as metadata23_9_0_, this_.metadata_image_kernel_id as metadata24_9_0_, this_.metadata_image_ramdisk_id as metadata25_9_0_, this_.metadata_image_snapshot_id as metadata26_9_0_, this_.metadata_image_bundle_size as metadata27_9_0_, this_.metadata_image_unencrypted_checksum as metadata28_9_0_, this_.metadata_image_unencrypted_checksum_type as metadata29_9_0_, this_.metadata_image_manifest_path as metadata30_9_0_, this_.metadata_image_signature as metadata31_9_0_, this_.metadata_image_discriminator as metadata1_9_0_
+  from metadata_images this_ 
+  where (1=1) and (this_.id in (
+    select this_.metadata_tag_resource_id as y0_ from metadata_tags_images this_ inner join metadata_tags this_1_ on this_.id=this_1_.id where this_1_.metadata_account_id=$1    
+    and (((this_1_.metadata_display_name=$2 and this_1_.metadata_tag_value=$3)) and ((this_1_.metadata_tag_value=$4)) and ((this_1_.metadata_display_name=$5)))
+  ))
+
 === Filter Generation ===
-It will be possible to generate a filter from a  filter set, e.g.
+It will be possible to generate a filter from a filter set, e.g.
 
   Filter Filters.generate( request.getFilterSet(), NetworkGroup.class )
   
@@ -292,45 +327,45 @@ To verify the predicates and criteria a unit test class should be implemented (G
 |-
 | &nbsp; || zone-name || Y || - ||
 |-
-| Bundle Tasks || bundle-id || Y || - ||
+| Bundle Tasks || bundle-id || Y || - || Bundle ID is not persisted
 |-
-| &nbsp; || error-code || Y || - ||
+| &nbsp; || error-code || Y || Y ||
 |-
-| &nbsp; || error-message || Y || - ||
+| &nbsp; || error-message || Y || Y ||
 |-
-| &nbsp; || instance-id || Y || - ||
+| &nbsp; || instance-id || Y || Y ||
 |-
-| &nbsp; || progress || Y || - ||
+| &nbsp; || progress || Y || Y ||
 |-
-| &nbsp; || s3-bucket || Y || - ||
+| &nbsp; || s3-bucket || Y || Y ||
 |-
-| &nbsp; || s3-prefix || Y || - ||
+| &nbsp; || s3-prefix || Y || Y ||
 |-
-| &nbsp; || start-time || Y || - ||
+| &nbsp; || start-time || Y || - || 
 |-
-| &nbsp; || state || Y || - ||
+| &nbsp; || state || Y || Y ||
 |-
 | &nbsp; || update-time || Y || - ||
 |-
 | Image || architecture || Y || Y ||
 |-
-| &nbsp; || block-device-mapping.delete-on-termination || Y || Y ||
+| &nbsp; || block-device-mapping.delete-on-termination || Y || Y || DB no wildcard <ref name="dbnowild">Wildcards not supported for DB filtering with this type.</ref>
 |-
 | &nbsp; || block-device-mapping.device-name || Y || Y ||
 |-
 | &nbsp; || block-device-mapping.snapshot-id || Y || Y ||
 |-
-| &nbsp; || block-device-mapping.volume-size || Y || Y ||
+| &nbsp; || block-device-mapping.volume-size || Y || Y || DB no wildcard <ref name="dbnowild">Wildcards not supported for DB filtering with this type.</ref>
 |-
-| &nbsp; || block-device-mapping.volume-type || Y || Y || Hardcoded type '''standard''' (no '''io1''')
+| &nbsp; || block-device-mapping.volume-type || Y || - || Hardcoded type '''standard''' (no '''io1''')
 |-
 | &nbsp; || description || Y || Y ||
 |-
 | &nbsp; || image-id || Y || Y ||
 |-
-| &nbsp; || image-type || Y || Y ||
+| &nbsp; || image-type || Y || Y || DB no wildcard <ref name="dbnowild">Wildcards not supported for DB filtering with this type.</ref>
 |-
-| &nbsp; || is-public || Y || Y ||
+| &nbsp; || is-public || Y || Y || DB no wildcard <ref name="dbnowild">Wildcards not supported for DB filtering with this type.</ref>
 |-
 | &nbsp; || kernel-id || Y || Y ||
 |-
@@ -342,81 +377,81 @@ To verify the predicates and criteria a unit test class should be implemented (G
 |-
 | &nbsp; || owner-id || Y || Y || Account ID
 |-
-| &nbsp; || platform || Y || Y || As per AWS ''windows'' or empty
+| &nbsp; || platform || Y || Y || As per AWS ''windows'' or empty. DB no wildcard <ref name="dbnowild">Wildcards not supported for DB filtering with this type.</ref>
 |-
-| &nbsp; || product-code || Y || Y ||
+| &nbsp; || product-code || Y || - ||
 |-
 | &nbsp; || product-code.type || - || - || '''devpay''' / '''marketplace''', probably not relevant for us <ref name="needmoreinfo">Investigation required</ref>
 |-
 | &nbsp; || ramdisk-id || Y || Y ||
 |-
-| &nbsp; || root-device-name || Y || - || DB filtering could be possible <ref name="perhapsdbfilter"/>
+| &nbsp; || root-device-name || Y || - ||
 |-
-| &nbsp; || root-device-type || Y || - || DB filtering could be possible <ref name="perhapsdbfilter"/>
+| &nbsp; || root-device-type || Y || - ||
 |-
-| &nbsp; || state || Y || Y || 
+| &nbsp; || state || Y || Y || DB no wildcard <ref name="dbnowild">Wildcards not supported for DB filtering with this type.</ref>
 |-
 | &nbsp; || state-reason-code || - || - || N/A <ref name="notsupported">Eucalyptus does not support this field</ref>
 |-
 | &nbsp; || state-reason-message || - || - || N/A <ref name="notsupported">Eucalyptus does not support this field</ref>
 |-
-| &nbsp; || tag-key || Y || - ||
+| &nbsp; || tag-key || Y || Y ||
 |-
-| &nbsp; || tag-value || Y || - ||
+| &nbsp; || tag-value || Y || Y ||
 |-
-| &nbsp; || tag:'''key''' || Y || - ||
+| &nbsp; || tag:'''key''' || Y || Y ||
 |-
-| &nbsp; || virtualization-type || - || - || Differ from AWS here <ref name="needmoreinfo">Investigation required</ref>
+| &nbsp; || virtualization-type || - || - ||
 |-
-| &nbsp; || hypervisor || - || - || Differ from AWS here <ref name="needmoreinfo">Investigation required</ref>
+| &nbsp; || hypervisor || - || - ||
 |-
-| Instance || architecture || Y || - || DB filtering could be possible <ref name="perhapsdbfilter"/>
+| Instance || architecture || Y || Y || DB no wildcard <ref name="dbnowild">Wildcards not supported for DB filtering with this type.</ref>
 |-
 | &nbsp; || availability-zone || Y || Y ||
 |-
-| &nbsp; || block-device-mapping.attach-time || Y || - || DB filtering could be possible <ref name="perhapsdbfilter"/>
+| &nbsp; || block-device-mapping.attach-time || Y || - ||
 |-
-| &nbsp; || block-device-mapping.delete-on-termination || Y || - || DB filtering could be possible <ref name="perhapsdbfilter"/>
+| &nbsp; || block-device-mapping.delete-on-termination || Y || - ||
 |-
-| &nbsp; || block-device-mapping.device-name || Y || - || DB filtering could be possible <ref name="perhapsdbfilter"/>
+| &nbsp; || block-device-mapping.device-name || Y || - ||
 |-
-| &nbsp; || block-device-mapping.status || Y || - || DB filtering could be possible <ref name="perhapsdbfilter"/>
+| &nbsp; || block-device-mapping.status || Y || - ||
 |-
-| &nbsp; || block-device-mapping.volume-id || Y || - || DB filtering could be possible <ref name="perhapsdbfilter"/>
+| &nbsp; || block-device-mapping.volume-id || Y || - ||
 |-
 | &nbsp; || client-token || - || - || N/A <ref name="notsupported">Eucalyptus does not support this field</ref>
 |-
-| &nbsp; || dns-name || Y || Y || Public name
+| &nbsp; || dns-name || Y || - || Public name
 |-
-| &nbsp; || group-id || - || - || N/A <ref name="notsupported">Eucalyptus does not support this field</ref>
+| &nbsp; || group-id || Y || Y ||
 |-
-| &nbsp; || group-name || Y || - || DB filtering could be possible <ref name="perhapsdbfilter"/>
+| &nbsp; || group-name || Y || Y ||
 |-
-| &nbsp; || image-id || Y || - || DB filtering could be possible <ref name="perhapsdbfilter"/>
+| &nbsp; || image-id || Y || Y ||
 |-
 | &nbsp; || instance-id || Y || Y ||
 |-
-| &nbsp; || instance-lifecycle || Y || Y || Hardcoded with no value (no '''spot''') <ref name="nospot">Eucalyptus does not support spot instances</ref>
+| &nbsp; || instance-lifecycle || Y || - || Hardcoded with no value (no '''spot''') <ref name="nospot">Eucalyptus does not support spot instances</ref>
 |-
-| &nbsp; || instance-state-code || Y || - || DB filtering could be possible <ref name="perhapsdbfilter"/>
+| &nbsp; || instance-state-code || Y || - ||
 |-
-| &nbsp; || instance-state-name || Y || - || DB filtering could be possible <ref name="perhapsdbfilter"/>
+| &nbsp; || instance-state-name || Y || - ||
 |-
-| &nbsp; || instance-type || Y || - || DB filtering could be possible <ref name="perhapsdbfilter"/>
+| &nbsp; || instance-type || Y || Y ||
 |-
 | &nbsp; || instance.group-id || - || - || N/A <ref name="notvpc"/>
 |-
 | &nbsp; || instance.group-name || - || - || N/A <ref name="notvpc"/>
 |-
-| &nbsp; || ip-address || Y || Y || Public IP
+| &nbsp; || ip-address || Y || - || Public IP
 |-
-| &nbsp; || kernel-id || Y || - || DB filtering could be possible <ref name="perhapsdbfilter"/>
+| &nbsp; || kernel-id || Y || Y ||
 |-
-| &nbsp; || key-name || Y || - || DB filtering could be possible (full key in DB) <ref name="perhapsdbfilter"/>
+| &nbsp; || key-name || Y || - ||
 |-
-| &nbsp; || launch-index || Y || Y || DB no wildcard <ref name="dbnowild"/>
+| &nbsp; || launch-index || Y || Y ||
 |-
-| &nbsp; || launch-time || Y || Y || DB no wildcard <ref name="dbnowild"/>
+| &nbsp; || launch-time || Y || - ||
 |-
 | &nbsp; || monitoring-state || - || - || N/A <ref name="notsupported">Eucalyptus does not support this field</ref>
 |-
@@ -424,49 +459,49 @@ To verify the predicates and criteria a unit test class should be implemented (G
 |-
 | &nbsp; || placement-group-name || - || - || N/A <ref name="notsupported">Eucalyptus does not support this field</ref>
 |-
-| &nbsp; || platform || Y || Y ||
+| &nbsp; || platform || Y || - ||
 |-
-| &nbsp; || private-dns-name || Y || Y ||
+| &nbsp; || private-dns-name || Y || - ||
 |-
-| &nbsp; || private-ip-address || Y || Y ||
+| &nbsp; || private-ip-address || Y || - ||
 |-
-| &nbsp; || product-code || Y || - || DB filtering could be possible <ref name="perhapsdbfilter"/>
+| &nbsp; || product-code || - || - ||
 |-
 | &nbsp; || product-code.type || - || - || N/A <ref name="notsupported">Eucalyptus does not support this field</ref>
 |-
-| &nbsp; || ramdisk-id || Y || - || DB filtering could be possible (full key in DB) <ref name="perhapsdbfilter"/>
+| &nbsp; || ramdisk-id || Y || Y ||
 |-
-| &nbsp; || reason || Y || - || DB filtering could be possible <ref name="perhapsdbfilter"/>
+| &nbsp; || reason || Y || - ||
 |-
 | &nbsp; || requester-id || - || - || N/A <ref name="notsupported">Eucalyptus does not support this field</ref>
 |-
 | &nbsp; || reservation-id || Y || Y ||
 |-
-| &nbsp; || root-device-name || - || - || TODO
+| &nbsp; || root-device-name || Y || - || 
 |-
-| &nbsp; || root-device-type || - || - || TODO
+| &nbsp; || root-device-type || Y || - || 
 |-
-| &nbsp; || source-dest-check || - || - || TODO
+| &nbsp; || source-dest-check || - || - || 
 |-
 | &nbsp; || spot-instance-request-id || - || - || N/A <ref name="nospot">
 |-
-| &nbsp; || state-reason-code || - || - || TODO
+| &nbsp; || state-reason-code || - || - || 
 |-
-| &nbsp; || state-reason-message || - || - || TODO
+| &nbsp; || state-reason-message || - || - || 
 |-
 | &nbsp; || subnet-id || - || - || N/A <ref name="notvpc"/>
 |-
-| &nbsp; || tag-key || Y || - ||
+| &nbsp; || tag-key || Y || Y ||
 |-
-| &nbsp; || tag-value || Y || - ||
+| &nbsp; || tag-value || Y || Y ||
 |-
-| &nbsp; || tag:'''key''' || Y || - ||
+| &nbsp; || tag:'''key''' || Y || Y ||
 |-
-| &nbsp; || virtualization-type || - || - || TODO
+| &nbsp; || virtualization-type || - || - ||
 |-
 | &nbsp; || vpc-id || - || - || N/A <ref name="notvpc"/>
 |-
-| &nbsp; || hypervisor || - || - || TODO
+| &nbsp; || hypervisor || - || - ||
 |-
 | &nbsp; || network-interface.description || - || - || N/A <ref name="notvpc"/>
 |-
@@ -536,7 +571,7 @@ To verify the predicates and criteria a unit test class should be implemented (G
 |-
 | Security Group || description || Y || Y ||
 |-
-| &nbsp; || group-id || - || - || N/A <ref name="notsupported"/>
+| &nbsp; || group-id || Y || Y ||
 |-
 | &nbsp; || group-name || Y || Y ||
 |-
@@ -554,11 +589,11 @@ To verify the predicates and criteria a unit test class should be implemented (G
 |-
 | &nbsp; || owner-id || Y || Y || Account ID
 |-
-| &nbsp; || tag-key || Y || - ||
+| &nbsp; || tag-key || Y || Y ||
 |-
-| &nbsp; || tag-value || Y || - ||
+| &nbsp; || tag-value || Y || Y ||
 |-
-| &nbsp; || tag:'''key''' || Y || - ||
+| &nbsp; || tag:'''key''' || Y || Y ||
 |-
 | Snapshot || description || Y || Y ||
 |-
@@ -566,19 +601,19 @@ To verify the predicates and criteria a unit test class should be implemented (G
 |-
 | &nbsp; || owner-id || Y || Y || Account ID
 |-
-| &nbsp; || progress || Y || Y ||
+| &nbsp; || progress || Y || - ||
 |-
 | &nbsp; || snapshot-id || Y || Y ||
 |-
-| &nbsp; || start-time || Y || Y || DB no wildcard <ref name="dbnowild">Non string DB type, wildcards not supported for DB filter</ref>
+| &nbsp; || start-time || Y || - || DB no wildcard <ref name="dbnowild">Non string DB type, wildcards not supported for DB filter</ref>
 |-
-| &nbsp; || status || Y || - || DB filtering could be possible <ref name="perhapsdbfilter"/>
+| &nbsp; || status || Y || - || 
 |-
-| &nbsp; || tag-key || Y || - ||
+| &nbsp; || tag-key || Y || Y ||
 |-
-| &nbsp; || tag-value || Y || - ||
+| &nbsp; || tag-value || Y || Y ||
 |-
-| &nbsp; || tag:'''key''' || Y || - ||
+| &nbsp; || tag:'''key''' || Y || Y ||
 |-
 | &nbsp; || volume-id || Y || Y ||
 |-
@@ -586,9 +621,9 @@ To verify the predicates and criteria a unit test class should be implemented (G
 |-
 | Tag || key || Y || Y ||
 |-
-| &nbsp; || resource-id || Y || Y ||
+| &nbsp; || resource-id || Y || - ||
 |-
-| &nbsp; || resource-type || Y || Y ||
+| &nbsp; || resource-type || Y || - ||
 |-
 | &nbsp; || value || Y || Y ||
 |-
@@ -604,23 +639,23 @@ To verify the predicates and criteria a unit test class should be implemented (G
 |-
 | &nbsp; || availability-zone || Y || Y ||
 |-
-| &nbsp; || create-time || Y || Y || DB no wildcard <ref name="dbnowild"/>
+| &nbsp; || create-time || Y || - || DB no wildcard <ref name="dbnowild"/>
 |-
 | &nbsp; || size || Y || Y || DB no wildcard <ref name="dbnowild"/>
 |-
 | &nbsp; || snapshot-id || Y || Y ||
 |-
-| &nbsp; || status || Y || - || DB filtering could be possible <ref name="perhapsdbfilter"/>
+| &nbsp; || status || Y || - ||
 |-
-| &nbsp; || tag-key || Y || - ||
+| &nbsp; || tag-key || Y || Y ||
 |-
-| &nbsp; || tag-value || Y || - ||
+| &nbsp; || tag-value || Y || Y ||
 |-
-| &nbsp; || tag:'''key''' || Y || - ||
+| &nbsp; || tag:'''key''' || Y || Y ||
 |-
 | &nbsp; || volume-id || Y || Y ||
 |-
-| &nbsp; || volume-type || Y || Y || Hardcoded type '''standard''' (no '''io1''')
+| &nbsp; || volume-type || Y || - || Hardcoded type '''standard''' (no '''io1''')
 |}
 
 <references />
@@ -637,13 +672,17 @@ No upgrade impact noted.
 No specific packaging requirements.
 
 = Documentation =
-No specific documentation items noted.
+The following items are identified as documentation candidates:
+
+* The reservation of the prefix '''euca:''' for tag keys and values
 
 = Security =
-No specific security concerns are noted for this design.
+Filtering can only restrict the output so there is low risk of introducing access control issues from an architectural perspective. Implementation of the feature means changing the enforcement of access permissions for each describe operation, so there is some risk of regression for each affected resource.
 
 = Testing =
-Testing should cover SOAP and Query APIs
+Testing should cover SOAP and Query APIs.
+
+Testing should verify that that permissions are enforced correctly for each modified resource (due to risk of regressions)
 
 = References =
 * [[features/rsrc-tagging/3.3/spec | Resource Tagging and Filtering specification]]
