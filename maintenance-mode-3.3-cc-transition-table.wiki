@@ -1,10 +1,12 @@
 {|
 |-
-|colspan="11"| SOURCE
+| -
+|colspan="10"| SOURCE
 |-
-|rowspan="10"| DEST
+| -
 | EΦ | EP | ER | EM | EC | TΦ | TP | TR | TM | TC 
 |-
+|rowspan="10"| DEST
 |colspan="10"| EΦ
 |-
 |colspan="10"| EP 
