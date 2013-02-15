@@ -3,7 +3,7 @@
 |-
 | -  || EΦ || EP || ER || EM || EC || TΦ || TP || TR || TM || TC 
 |-
-| NO || norm || x || PD || L || L || norm || x || x || wtf, L || x
+| NO || x || x || PD || L || L || x || x || x || wtf, L || x
 |-
 | EP || CD || x || x || wtf,CD || wtf,CD || CD || CD || CD || CD || CD 
 |-
@@ -11,7 +11,7 @@
 |-
 | EM || CD || wtf,CD || L || x || x || x || wtf,CD || wtf,L || wtf,L || x
 |-
-| EΦ || wtf || wtf || L || x || x || norm || wtf,L || wtf,L || wtf,L || x 
+| EΦ || wtf || wtf || L || x || x || x || wtf,L || wtf,L || wtf,L || x 
 |-
 | TΦ || x || EP || ER || EM || EC || TΦ || TP || TR || TM || TC 
 |-
