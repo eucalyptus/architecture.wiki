@@ -1,7 +1,8 @@
 {|
-| **SOURCE** | EΦ | EP | ER | EM | EC | TΦ | TP | TR | TM | TC 
+| SOURCE | EΦ | EP | ER | EM | EC | TΦ | TP | TR | TM | TC 
 |-
-|rowspan="11"| **DEST** 
+|rowspan="11"| DEST
+|colspan="10"| - 
 |-
 |colspan="10"| EΦ
 |-
