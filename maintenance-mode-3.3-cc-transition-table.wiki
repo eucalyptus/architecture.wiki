@@ -1,5 +1,5 @@
 {|
-! columns are SOURCE, rows are DEST
+!colspan="11"| columns are SOURCE, rows are DEST
 |-
 | -  || EΦ || EP || ER || EM || EC || TΦ || TP || TR || TM || TC 
 |-
