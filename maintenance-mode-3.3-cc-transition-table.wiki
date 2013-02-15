@@ -3,7 +3,7 @@
 |-
 | -  || EΦ || EP || ER || EM || EC || TΦ || TP || TR || TM || TC 
 |-
-| EΦ || EΦ || EP || ER || EM || EC || TΦ || TP || TR || TM || TC 
+| EΦ || norm || x || PD || L || L || norm || x || x || wtf, L || x
 |-
 | EP || EΦ || EP || ER || EM || EC || TΦ || TP || TR || TM || TC 
 |-
