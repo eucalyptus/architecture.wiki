@@ -1,29 +1,27 @@
 {|
-|colspan="2"| -
-|colspan="10"| SOURCE
+! columns are SOURCE, rows are DEST
 |-
-|colspan="2"| -
-| EΦ || EP || ER || EM || EC || TΦ || TP || TR || TM || TC 
 |-
-|rowspan="10"| DEST |
-|colspan="11"| EΦ ||
+|                    EΦ || EP || ER || EM || EC || TΦ || TP || TR || TM || TC 
 |-
-|colspan="11"| EP 
+|colspan="10"| EΦ || EΦ || EP || ER || EM || EC || TΦ || TP || TR || TM || TC 
 |-
-|colspan="11"| ER 
+|colspan="10"| EP || EΦ || EP || ER || EM || EC || TΦ || TP || TR || TM || TC 
 |-
-|colspan="11"| EM
+|colspan="10"| ER || EΦ || EP || ER || EM || EC || TΦ || TP || TR || TM || TC 
 |-
-|colspan="11"| EC
+|colspan="10"| EM || EΦ || EP || ER || EM || EC || TΦ || TP || TR || TM || TC 
 |-
-|colspan="11"| TΦ
+|colspan="10"| EC || EΦ || EP || ER || EM || EC || TΦ || TP || TR || TM || TC 
 |-
-|colspan="11"| TP
+|colspan="10"| TΦ || EΦ || EP || ER || EM || EC || TΦ || TP || TR || TM || TC 
 |-
-|colspan="11"| TR
+|colspan="10"| TP || EΦ || EP || ER || EM || EC || TΦ || TP || TR || TM || TC 
 |-
-|colspan="11"| TM
+|colspan="10"| TR || EΦ || EP || ER || EM || EC || TΦ || TP || TR || TM || TC 
 |-
-|colspan="11"| TC
+|colspan="10"| TM || EΦ || EP || ER || EM || EC || TΦ || TP || TR || TM || TC 
+|-
+|colspan="10"| TC || EΦ || EP || ER || EM || EC || TΦ || TP || TR || TM || TC 
 |-
 |}
