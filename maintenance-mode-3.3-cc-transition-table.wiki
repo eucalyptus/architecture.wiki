@@ -1,6 +1,5 @@
 {|
 |colspan="2"| -
-| -
 |colspan="10"| SOURCE
 |-
 |colspan="2"| -
