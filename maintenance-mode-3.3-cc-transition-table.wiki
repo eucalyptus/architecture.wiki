@@ -1,9 +1,9 @@
 {|
 |-
-| SOURCE | EΦ | EP | ER | EM | EC | TΦ | TP | TR | TM | TC 
+|colspan="11"| SOURCE
 |-
-|rowspan="11"| DEST
-|colspan="10"| - 
+|rowspan="10"| DEST
+| EΦ | EP | ER | EM | EC | TΦ | TP | TR | TM | TC 
 |-
 |colspan="10"| EΦ
 |-
