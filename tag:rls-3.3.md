@@ -9,6 +9,7 @@
  * [[elb 3.3 elb design]]
  * [[elb 3.3 releasability]]
  * [[elb 3.3 spec]]
+ * [[gms 3.3 spec]]
  * [[iam 3.3 roles spec]]
  * [[maintenance mode 3.3 spec]]
  * [[networking 3.3 spec]]

@@ -1,0 +1,25 @@
+{|
+| **SOURCE** | EΦ | EP | ER | EM | EC | TΦ | TP | TR | TM | TC 
+|-
+|rowspan="11"| **DEST** 
+|-
+|colspan="10"| EΦ
+|-
+|colspan="10"| EP 
+|-
+|colspan="10"| ER 
+|-
+|colspan="10"| EM
+|-
+|colspan="10"| EC
+|-
+|colspan="10"| TΦ
+|-
+|colspan="10"| TP
+|-
+|colspan="10"| TR
+|-
+|colspan="10"| TM
+|-
+|colspan="10"| TC
+|}
