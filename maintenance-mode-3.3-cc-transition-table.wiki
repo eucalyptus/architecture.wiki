@@ -1,8 +1,7 @@
 {|
 ! columns are SOURCE, rows are DEST
 |-
-|-
-|                    EΦ || EP || ER || EM || EC || TΦ || TP || TR || TM || TC 
+|               - || EΦ || EP || ER || EM || EC || TΦ || TP || TR || TM || TC 
 |-
 |colspan="10"| EΦ || EΦ || EP || ER || EM || EC || TΦ || TP || TR || TM || TC 
 |-
