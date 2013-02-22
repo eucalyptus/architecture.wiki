@@ -9,6 +9,9 @@ Briefly, the use case is:
 # The CloudWatch alarm action triggers the execution of the ASG's scaling policy.
 
 = Service Implications =
+* See [[autoscaling-3.3-spec Autoscaling 3.3]]
+* See [[elb-3.3-spec ELB 3.3]]
+* See [[cloudwatch-3.3-spec CloudWatch 3.3]]
 
 == Autoscaling ==
 * Define an Autoscaling group
@@ -32,3 +35,7 @@ Briefly, the use case is:
 * '''User -> CW:''' Can compute statistics on system metrics
 * '''User -> CW:''' Can submit custom metrics
 * '''CW -> Autoscaling:''' CW alarm action triggers scaling policy execution for autoscaling group
+
+
+----
+[[tag:rls-3.3]]
