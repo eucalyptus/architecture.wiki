@@ -9,9 +9,9 @@ Briefly, the use case is:
 # The CloudWatch alarm action triggers the execution of the ASG's scaling policy.
 
 = Service Implications =
-* See [[autoscaling-3.3-spec Autoscaling 3.3]]
-* See [[elb-3.3-spec ELB 3.3]]
-* See [[cloudwatch-3.3-spec CloudWatch 3.3]]
+* See [[autoscaling-3.3-spec|Autoscaling 3.3]]
+* See [[elb-3.3-spec|ELB 3.3]]
+* See [[cloudwatch-3.3-spec|CloudWatch 3.3]]
 
 == Autoscaling ==
 * Define an Autoscaling group
