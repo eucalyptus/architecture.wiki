@@ -12,6 +12,7 @@
  * [[elb 3.3 spec]]
  * [[gms 3.3 spec]]
  * [[iam 3.3 roles spec]]
+ * [[iam 3.3 server certs spec]]
  * [[maintenance mode 3.3 cc transition table]]
  * [[maintenance mode 3.3 spec]]
  * [[networking 3.3 spec]]
