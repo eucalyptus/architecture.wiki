@@ -1,0 +1,24 @@
+# How difficult is it to create a user
+## S3 administrator (storage management, user operations, and assigning privileges)
+
+# Reviewing tasks/responsibilities of IAM Account Administrator
+# IAM Account Administrator vs. Cloud Accounts Administrator
+
+# Determine minimum set of steps to:
+## One account/user
+## One account multiple users
+## Two accounts 1 cup
+## Operator/Manager accounts
+## "User #2"
+
+# Tasks related to administration
+## Account administration: Greg's admin survival guide
+## Gathering steps to perform standard administrative tasks...
+
+# LDAP vs IAM
+
+# IAM Policy language extensions needed?
+## Review NSN use cases
+## Split between user and administrator
+
+# Review implications of registration handling

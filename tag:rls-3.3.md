@@ -11,6 +11,7 @@
  * [[elb 3.3 releasability]]
  * [[elb 3.3 spec]]
  * [[gms 3.3 spec]]
+ * [[iam 3.3 roles design]]
  * [[iam 3.3 roles spec]]
  * [[iam 3.3 server certs spec]]
  * [[maintenance mode 3.3 cc transition table]]

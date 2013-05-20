@@ -1,0 +1,117 @@
+= Keywords =
+There are several keywords which are used to identify the ''deliverable'' for each spike:
+* '''Document''' means produce a document which records the relevant information, references, and unresolved questions.
+* '''Evaluate''' means to define an experimental scenario which is focused on evaluating the exact characteristic under study, describing the experiment, performing the experiment, and documenting the procedures, outcomes, and obstacles.
+* '''Prototype''' means to produce a quick-and-dirty implementation which serves only the purpose of the given evaluation.
+
+In all cases these spikes are for the purpose of information gathering and investigation.  They are not for the purpose of deciding, designing, or building a solution to the given problem -- we do not need to overcome problems. We need to investigate whether ''what are'' problems and ''whether we can'' overcome them in a reasonable amount of time in the future.  The spikes are meant to be achievable w/in no more than a day and, to that end, their definition is (perhaps artificially) constrained.
+
+= AWS Fidelity =
+
+== IAM/STS Roles ==
+
+
+= Image Management =
+
+= Maintainability & Monitoring =
+
+= Warm Upgrade =
+
+= Roles & Personas (IAM Account Adminstration/Resource Management) =
+
+= Object Storage =
+
+= Networking Improvements =
+
+= HA =
+
+== AWS Fidelity ==
+- ELB: Support SSL Termination
+- S3: Provide CLI for Walrus (or fully support - third-party tool)
+- EC2: Ability to specify multiple security groups per instance
+- EC2: Meta-data service behavior should be same from within Eucalyptus instance as in AWS
+- ELB: Support session stickiness 
+- ELB: Ability to pre-warm ELB (In AWS, this is today - phone call)
+- ~VPC: Ability to specify static IP assignment to instances (private IP stickiness)
+- ~VPC: Ability to attach multiple network interfaces to an instance
+- ~VPC: Ability to define private IP subnets
+- VM-IMPORT: Import of existing images and instances (dima)
+- SNS: push information to an external system (e.g., alarms submit notifications, in turn trigger a push to nagios?)
+
+== Image Management ==
+- Document steps for image migration AWS <-> Eucalyptus
+- Images: Current image management tool survey - conditions under which the tools are known to work / not work
+- Support kexec / pvgrub - ability for users to upload kernels / ramdisks (bootable images)
+- EMI creation from existing instances in Eucalyptus 
+- Image migration AWS <-> Eucalyptus
+- Windows image creation / instantiation / integration tool upgrade (EC2Config? VM-IMPORT?)
+
+== Corrective Maintenance ==
+- Burn-in test - document / build tools to allow users to perform burn-in tests
+- Pager-duty operator routine: If we were to have pager duty, when does the pager go off, and what does the person have to do.
+
+== Performance Improvements ==
+- Instance instantiation for instance store instances: decryption, download, caching
+- Reduce time taken for failover to complete, and quantify the time taken for service restoration
+
+== User Console ==
+- Allow VNC access to VMs vi- GUI
+- Embedded SSH access to VMs vi- GUI
+
+== Maintainability & Monitoring ==
+- Monitoring with, e.g., Nagios, Ganglia, and Graphite
+- Admins need the ability to monitor health and status of Eucalyptus components (programmatically and vi- CLI / GUI)
+- Ability to backup and restore cloud settings, user data, and policies
+- Provide option to make system as the PXE boot server for NCs and - local package mirror
+
+== Warm Upgrade ==
+Goal: Any instance running on NC should not need to be terminated during the upgrade of that NC
+- Ability to upgrade the cloud without user-visible interruption in access to running cloud resources
+- Ability to disable API calls when in maintenance
+
+== Infrastructure Admin API ==
+- Basic GUI for bare-minimum operations / view of the system (we currently have this in the GWT based admin GUI. We should replace this with a new infra admin GUI inline with our user console look-and-feel) (well understood)
+- Infra admin GUI
+
+== IAM Account Adminstration ==
+- Improve the ease of use for IAM
+– A Provide canned policies
+– A GUI for policy generation (evaluate other existing tools that do this today)
+- API, CLI for all management operations (reporting, for example. Quick check that this is available once the persona delineation is complete)
+- Need ability to backup and restore users, policies, roles (as IAM account admin)
+- Expose reporting usage reporting with resource tags (e.g., see AWS Detailed Billing)
+- Expose information via logs and other means for enabling audit trail (who did what when)
+
+== Resource Management ==
+- Provide health and status monitoring of Eucalyptus services 
+- Simplify the process of account creation, quotas and policies
+- GUI for performing basic day-to-day activities (account, user, policy management; capacity and usage monitoring)
+- Need ability to backup and restore accounts, policies, roles (for entire cloud)
+- Expose information via logs and other means for enabling audit trail 
+
+== HA ==
+- Provide ability to define all primaries on one server and secondaries on the other
+- HA should work if one would pull the plug out on any service component machine (Euca-6199) 
+- Not requiring component DNS for HA
+
+== Networking Improvements ==
+- Simplify network setup / configuration
+- Avoid routing traffic through the CC
+-- future plugins for SDNs, Cisco, Juniper, F5, etc.
+-- Do away with VLAN while preserving isolation
+- Being able to specify the default gateway
+
+== Object Storage ==
+- Achieve user and transaction scalability for object store 
+  - ability to easily expand backend storage for Walrus
+  - Support multi-part uploads in Walrus
+
+== Placement Control ==
+- Using IAM policies to restrict
+  - images to certain clusters
+  - instance type(s) to clusters
+  - users to clusters
+
+== Security ==
+- Work with SELinux enabled
+- SSL communication for all end points (including apache)
