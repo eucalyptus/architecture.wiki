@@ -7,6 +7,8 @@
  * [[cloudformations 3.3 spec]]
  * [[cloudwatch 3.3 spec]]
  * [[ebs 3.3 Boot from EBS changes in Eucalyptus 3_3_0]]
+ * [[ebs 3.3 NetApp Integration Changes In Eucalyptus 3_3_0]]
+ * [[ebs 3.3 Volume Attach Detach in Eucalyptus 3_3_0]]
  * [[elb 3.3 elb benchmark]]
  * [[elb 3.3 elb design]]
  * [[elb 3.3 releasability]]
