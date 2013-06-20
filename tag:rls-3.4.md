@@ -1,5 +1,6 @@
 <!-- THE LIST BELOW IS PROGRAMMATICALLY GENERATED. DO NOT REMOVE THIS COMMENT. -->
 
+ * [[aws fidelity 3.4 spec]]
  * [[dns 3.4 spec]]
  * [[ha 3.4 spec]]
  * [[iam 3.4 privileged personas spec]]
