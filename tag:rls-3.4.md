@@ -8,6 +8,7 @@
  * [[image management 3.4 spec]]
  * [[monitoring 3.4 spec]]
  * [[networking 3.4 spec]]
+ * [[reporting 3.4 spec]]
  * [[upgrade 3.4 spec]]
 
 <!-- THE LIST ABOVE IS PROGRAMMATICALLY GENERATED. DO NOT REMOVE THIS COMMENT. -->
