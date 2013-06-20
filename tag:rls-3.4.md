@@ -1,6 +1,7 @@
 <!-- THE LIST BELOW IS PROGRAMMATICALLY GENERATED. DO NOT REMOVE THIS COMMENT. -->
 
  * [[aws fidelity 3.4 spec]]
+ * [[configuration 3.4 spec]]
  * [[dns 3.4 spec]]
  * [[elb 3.4 spec]]
  * [[ha 3.4 spec]]
