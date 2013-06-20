@@ -8,3 +8,14 @@ The way machine images are handled will receive attention in following areas:
 # **Instance Import Tools**:  Client tools which, using the above, enable the import of instances from AWS and VMware.
 # **NOTE**: The converse ''export'' functionality is not within scope as the AWS import services are limited to windows.
 
+- VM image import: 
+-- is it using S3?
+-- validation: metadata (e.g., vsphere) and raw disk validations
+-- ability to pass parameters across the import interfaces
+-- component, activity, and information breakdown
+-- client, service, image toolkit, validations, verifications, and conversions diagrams
+- test cases for canonical image format change
+-- boot {disk,partition,disk w/ kernel & ramdisk} {linux, windows} {ebs, instance-store}
+
+
+[[tag:rls-3.4]]
