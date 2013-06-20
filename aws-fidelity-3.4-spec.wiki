@@ -1,4 +1,2 @@
-spec.wiki
-
 - volume attachments do not go where requested https://eucalyptus.atlassian.net/browse/EUCA-2394
-- find naming CLC vs. CC email
+- Meta-data service behavior should be same from within Eucalyptus instance as in AWS
