@@ -1,5 +1,6 @@
 <!-- THE LIST BELOW IS PROGRAMMATICALLY GENERATED. DO NOT REMOVE THIS COMMENT. -->
 
+ * [[dns 3.4 spec]]
  * [[iam 3.4 privileged personas spec]]
  * [[image management 3.4 spec]]
  * [[networking 3.4 spec]]
