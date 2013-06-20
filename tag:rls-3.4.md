@@ -3,6 +3,7 @@
  * [[aws fidelity 3.4 spec]]
  * [[configuration 3.4 spec]]
  * [[dns 3.4 spec]]
+ * [[ebs 3.4 spec]]
  * [[elb 3.4 spec]]
  * [[fatunicorn 3.4 spec]]
  * [[ha 3.4 spec]]
