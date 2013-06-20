@@ -4,6 +4,7 @@
  * [[configuration 3.4 spec]]
  * [[dns 3.4 spec]]
  * [[elb 3.4 spec]]
+ * [[fatunicorn 3.4 spec]]
  * [[ha 3.4 spec]]
  * [[iam 3.4 cluster policies]]
  * [[iam 3.4 privileged personas spec]]
