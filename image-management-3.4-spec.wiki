@@ -32,15 +32,39 @@ The service then fetches the VMDK, validates its, spins up an instance, confirms
 ** GetDecryptedImage:  This service will be split out of walrus as part of the Riak effort.  This service fetches image bundles using the S3 interface from walrus, performs decryption and publication of the decrypted image to the NCs in support of run instances.
 
 == Image Toolkit ==
-* Orchestrator of image management processes
-* Extensible: have to be able to add
+A collection of utilities in several classes (detailed below) that, when composed in a process, handle the micro-steps of various image management processes.  The classes are Mounters, Validators, Converters, and Runtime Validators.
+* Collection of utilities which are composed to define the various image management processes.
+* Extensible: each of the below classes has to be extensible so that a particular mounter, 
 * Partial execution
 * State feedback
 * Sub-task resource management
 === Mounters ===
-These which are able to mount a particular
+These which are able to mount a particular disk image type.
+# Raw disk:  this is the most important one.
+# Disk partition:  
+# VMDK:  
+# Others:  any others are out of scope.
+==== API ====
+{|
+! Function || Arguments || Return Value ||
+|-
+! '''accepts''' || '''type''' || '''boolean''' ||
+|-
+| || '''type''' || String: describing the image type ||
+|-
+! '''mount''' || '''type''', '''filePath''', '''mountPoint''' || '''boolean''' ||
+|-
+| || '''type''' || String: describing the image type ||
+|-
+| || '''filePath''' || String: which is the filesystem location of the disk image ||
+|-
+| || '''mountPoint''' || String:  ||
+|}
+# '''accepts''':  
 === Validators ===
 === Converters ===
+These 
+# AMI -> Raw disk:  this has two parts
 === Runtime Validators ===
 === Ansible ===
 
