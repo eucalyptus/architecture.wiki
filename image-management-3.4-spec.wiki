@@ -46,22 +46,24 @@ These which are able to mount a particular disk image type.
 # Others:  any others are out of scope.
 ==== API ====
 {|
-! Function || Arguments || Return Value ||
+! Function || Arguments || Return Value
 |-
-! '''accepts''' || '''type''' || '''boolean''' ||
+! '''accepts''' || '''diskType''' || '''boolean'''
 |-
-| &nbsp; || '''type''' || String: describing the image type ||
+| &nbsp; || '''diskType''' || String: describing the image type
 |-
-! '''mount''' || '''type''', '''filePath''', '''mountPoint''' || '''boolean''' ||
+! '''mount''' || '''diskType''', '''filePath''', '''mountPoint''' || '''void'''
 |-
-| &nbsp; || '''type''' || String: describing the image type ||
+| &nbsp; || '''diskType''' || String: describing the image type
 |-
-| &nbsp; || '''filePath''' || String: which is the filesystem location of the disk image ||
+| &nbsp; || '''filePath''' || String: the path to the disk image
 |-
-| &nbsp; || '''mountPoint''' || String:  ||
+| &nbsp; || '''mountPoint''' || String: the path to the directory which serves as the mount point
+|-
+| &nbsp; || '''errors''' || Exceptions occur when the tool fails (and the exception clarifies the reason) or when a failure occurs for any other reason (in which case ''at least'' the context of the failure is reported if no further information is available).
 |}
-# '''accepts''':  
 === Validators ===
+These are scripts which are executed against a mounted image, under certain conditions, and tests one assertion that must be true.  A validator can be '''optional''' which means that its failure is recorded and reported but does not result in aborting the calling image management process. 
 === Converters ===
 These 
 # AMI -> Raw disk:  this has two parts
