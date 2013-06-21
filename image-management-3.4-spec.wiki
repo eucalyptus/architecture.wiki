@@ -50,15 +50,15 @@ These which are able to mount a particular disk image type.
 |-
 ! '''accepts''' || '''type''' || '''boolean''' ||
 |-
-| || '''type''' || String: describing the image type ||
+| &nbsp; || '''type''' || String: describing the image type ||
 |-
 ! '''mount''' || '''type''', '''filePath''', '''mountPoint''' || '''boolean''' ||
 |-
-| || '''type''' || String: describing the image type ||
+| &nbsp; || '''type''' || String: describing the image type ||
 |-
-| || '''filePath''' || String: which is the filesystem location of the disk image ||
+| &nbsp; || '''filePath''' || String: which is the filesystem location of the disk image ||
 |-
-| || '''mountPoint''' || String:  ||
+| &nbsp; || '''mountPoint''' || String:  ||
 |}
 # '''accepts''':  
 === Validators ===
