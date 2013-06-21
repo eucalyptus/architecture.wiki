@@ -48,11 +48,15 @@ These which are able to mount a particular disk image type.
 {|
 ! Function || Arguments || Return Value
 |-
-! '''accepts''' || '''diskType''' || '''boolean'''
+! '''accepts''' || diskType || boolean
+|-
+| &nbsp; || Checks if this mounter is able to mount the argument disk type || &nbsp;
 |-
 | &nbsp; || '''diskType''' || String: describing the image type
 |-
-! '''mount''' || '''diskType''', '''filePath''', '''mountPoint''' || '''void'''
+! '''mount''' || diskType, filePath, mountPoint || void
+|-
+| &nbsp; || Mounts the disk image at filePath onto mountPoint using the mounter for diskType || &nbsp;
 |-
 | &nbsp; || '''diskType''' || String: describing the image type
 |-
@@ -64,9 +68,31 @@ These which are able to mount a particular disk image type.
 |}
 === Validators ===
 These are scripts which are executed against a mounted image, under certain conditions, and tests one assertion that must be true.  A validator can be '''optional''' which means that its failure is recorded and reported but does not result in aborting the calling image management process. 
+==== API ====
+{|
+! Function || Arguments || Return Value
+|-
+! '''accepts''' || platform, os || boolean
+|-
+| &nbsp; || Checks if this validator applies to the given platform and os pair || &nbsp;
+|-
+| &nbsp; || '''platform''' || Enum: describing the operating system, either '''linux''', '''windows''', '''unknown'''
+|-
+! '''validate''' || none || String
+|-
+| &nbsp; || Performs a single test and fails with a descriptive exception when there is an error.  Returns a String describing the check which was performed when it succeeds. || &nbsp;
+|-
+| &nbsp; || '''errors''' || Exceptions occur when the tool fails (and the exception clarifies the reason) or when a failure occurs for any other reason (in which case ''at least'' the context of the failure is reported if no further information is available).
+|-
+! '''optional''' || none || boolean
+|-
+| &nbsp; || Returns true if the validator is optional.  If it is optional, errors which occur when invoking '''validate''' are treated as warnings:  They are recorded and reported to the user, but the image management process continues || &nbsp;
+|}
 === Converters ===
-These 
-# AMI -> Raw disk:  this has two parts
+These change an input disk image from one type to another.
+# Raw disk -> Raw disk:  The trivial case.
+# AMI -> Raw disk:  This has two parts.
+# VMDK -> Raw disk: 
 === Runtime Validators ===
 === Ansible ===
 
