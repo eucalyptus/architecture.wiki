@@ -180,7 +180,7 @@ This is the mechanism used for encrypting and decrypting images.  Today the impl
 |-
 ! '''accepts''' || sourceCryptType, destCryptType || boolean
 |-
-| &nbsp; || Checks if this encrypt/decrypt script applies to the given sourceCryptType and destCryptType encryption types.  One of sourceCryptType and destCryptType is necessarily "none" -- that is, not encrypted. || &nbsp;
+| &nbsp; |colspan="2"| Checks if this encrypt/decrypt script applies to the given sourceCryptType and destCryptType encryption types.  One of sourceCryptType and destCryptType is necessarily "none" -- that is, not encrypted.
 |-
 | &nbsp; || '''sourceCryptType''' || String describing the source encryption type; possible "none"
 |-
@@ -190,7 +190,7 @@ This is the mechanism used for encrypting and decrypting images.  Today the impl
 |-
 ! '''crypt''' || sourceCryptType, destCryptType, sourceFilePath, destFilePath || String
 |-
-| &nbsp; || Performs the conversion of sourceFilePath, encrypted as sourceCryptType, and de/encrypts it to destFilePath as appropriate for destCryptType || &nbsp;
+| &nbsp; |colspan="2"| Performs the conversion of sourceFilePath, encrypted as sourceCryptType, and de/encrypts it to destFilePath as appropriate for destCryptType || &nbsp;
 |-
 | &nbsp; || '''sourceCryptType''' || String describing the source image encryption type
 |-
@@ -202,9 +202,10 @@ This is the mechanism used for encrypting and decrypting images.  Today the impl
 
 = Public Service Operations =
 There are # essential operations which are user 
-== Import Instance ==
 {|
 ! Operation || Arguments || Return Value
+|-
+| ImportInstance || 
 |}
 == Describe Import Tasks ==
 {|
@@ -244,6 +245,12 @@ A quick investigation indicates that it may be possible to express the orchestra
 # Support for operating on a chroot'd image <ref name="ansiblechroot">https://github.com/mmoya/ansible/commit/9a493ef3881ba1153a1894c6fb19a5a54da24183</ref> (verified present in the 1.2 release; which is current)
 # Supports instrumentation of playbook execution to through callbacks to allow externalizing execution state <ref name="ansiblecallback">https://github.com/ansible/ansible/blob/devel/lib/ansible/callback_plugins/noop.py</ref>
 
+
+= Comments =
+- Support for OVA, OVF
+- Security restrictions
+- Access to resource expectations
+- Work through a specific use case
 
 = Notes =
 - VM image import: 
