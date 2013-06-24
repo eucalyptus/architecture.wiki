@@ -115,7 +115,7 @@ Note that converters are defined here in a manner that supports eventual impleme
 
 === API ===
 {|
-! Function || Arguments || Return Value
+! Function !! Arguments !! Return Value !! Notes
 |-
 ! '''accepts''' || sourceImageType, destImageType || boolean
 |-
@@ -152,7 +152,7 @@ These are scripts which execute within a running instance and perform sanity che
 
 === API ===
 {|
-! Function || Arguments || Return Value
+! Function !! Arguments !! Return Value !! Notes
 |-
 ! '''accepts''' || platform || boolean
 |-
@@ -176,13 +176,11 @@ This is the mechanism used for encrypting and decrypting images.  Today the impl
 
 === API ===
 {|
-! Function || Arguments || Return Value
+! Function !! Arguments !! Return Value !! Notes
 |-
-! '''accepts''' || sourceCryptType, destCryptType || boolean
+! '''accepts''' || sourceCryptType, destCryptType || boolean || Checks if this encrypt/decrypt script applies to the given sourceCryptType and destCryptType encryption types.  One of sourceCryptType and destCryptType is necessarily "none" -- that is, not encrypted.
 |-
-| &nbsp; |colspan="2"| Checks if this encrypt/decrypt script applies to the given sourceCryptType and destCryptType encryption types.  One of sourceCryptType and destCryptType is necessarily "none" -- that is, not encrypted.
-|-
-| &nbsp; || '''sourceCryptType''' || String describing the source encryption type; possible "none"
+| &nbsp; !! sourceCryptType || String describing the source encryption type; possible "none"
 |-
 | &nbsp; || '''destCryptType''' || String describing the destination encryption type; possible "none"
 |-
