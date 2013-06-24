@@ -59,17 +59,15 @@ These which are able to mount a particular disk image type.
 
 === API ===
 {|
-! Function || Arguments || Return Value
+! Function !! Arguments !! Return Value !! Notes
+
 |-
-! '''accepts''' || diskType || boolean
-|-
-| &nbsp; || Checks if this mounter is able to mount the argument disk type
+! accepts || diskType || boolean || Checks if this mounter is able to mount the argument disk type
 |-
 | &nbsp; || '''diskType''' || String: describing the image type
+
 |-
-! '''mount''' || diskType, filePath, mountPoint || void
-|-
-| &nbsp; || Mounts the disk image at filePath onto mountPoint using the mounter for diskType
+! mount || diskType, filePath, mountPoint || void || Mounts the disk image at filePath onto mountPoint using the mounter for diskType
 |-
 | &nbsp; || '''diskType''' || String: describing the image type
 |-
