@@ -60,7 +60,7 @@ These which are able to mount a particular disk image type.
 === API ===
 {|
 ! Function !! Arguments !! Return Value !! Notes
-|-
+|- style="background-color: green;"
 ! accepts || diskType || boolean || Checks if this mounter is able to mount the argument disk type
 |-
 | &nbsp; !! diskType || String || Describing the image type
