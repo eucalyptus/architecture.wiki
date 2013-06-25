@@ -207,12 +207,6 @@ There are # essential operations which are user
 |-
 | &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
 |-
-! Response Type 
-!colspan="5"| Description 
-|-
-! ImportInstanceResponse
-|colspan="5"| &nbsp;
-|-
 ! &nbsp; !! Parameter !! Type !! Default !! Required !! Notes
 |-
 | &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
@@ -229,12 +223,6 @@ There are # essential operations which are user
 ! &nbsp; !! Parameter !! Type !! Default !! Required !! Notes
 |-
 | &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
-|-
-! Response Type 
-!colspan="5"| Description 
-|-
-! ImportVolumeResponse
-|colspan="5"| &nbsp;
 |-
 ! &nbsp; !! Parameter !! Type !! Default !! Required !! Notes
 |-
@@ -253,12 +241,6 @@ There are # essential operations which are user
 |-
 | &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
 |-
-! Response Type 
-!colspan="5"| Description 
-|-
-! DescribeConversionTasksResponse
-|colspan="5"| &nbsp;
-|-
 ! &nbsp; !! Parameter !! Type !! Default !! Required !! Notes
 |-
 | &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
@@ -276,9 +258,6 @@ There are # essential operations which are user
 |-
 | &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
 |-
-! Response Type 
-!colspan="5"| Description 
-|-
 ! &nbsp; !! Parameter !! Type !! Default !! Required !! Notes
 |-
 | &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
@@ -286,12 +265,123 @@ There are # essential operations which are user
 
 = Internal Service Operations =
 == ImportInstance ==
+{|
+! Request Type 
+!colspan="5"| Description 
+|-
+! ImportInstance
+|colspan="5"| Internal operation which begins the workflow for importing an instance.
+|-
+! &nbsp; !! Parameter !! Type !! Default !! Required !! Notes
+|-
+| &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
+|-
+! &nbsp; !! Parameter !! Type !! Default !! Required !! Notes
+|-
+| &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
+|}
+
 == ImportImage ==
+{|
+! Request Type 
+!colspan="5"| Description 
+|-
+! ImportImage
+|colspan="5"| DESCRIPTION.
+|-
+! &nbsp; !! Parameter !! Type !! Default !! Required !! Notes
+|-
+| &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
+|-
+! &nbsp; !! Parameter !! Type !! Default !! Required !! Notes
+|-
+| &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
+|}
+
 == ImportVolume ==
+{|
+! Request Type 
+!colspan="5"| Description 
+|-
+! ImportVolume
+|colspan="5"| DESCRIPTION.
+|-
+! &nbsp; !! Parameter !! Type !! Default !! Required !! Notes
+|-
+| &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
+|-
+! &nbsp; !! Parameter !! Type !! Default !! Required !! Notes
+|-
+| &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
+|}
+
 == DescribeConversionTasks ==
+{|
+! Request Type 
+!colspan="5"| Description 
+|-
+! DescribeConversionTasks
+|colspan="5"| DESCRIPTION.
+|-
+! &nbsp; !! Parameter !! Type !! Default !! Required !! Notes
+|-
+| &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
+|-
+! &nbsp; !! Parameter !! Type !! Default !! Required !! Notes
+|-
+| &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
+|}
+
 == ValidateImage ==
+{|
+! Request Type 
+!colspan="5"| Description 
+|-
+! ValidateImage
+|colspan="5"| DESCRIPTION.
+|-
+! &nbsp; !! Parameter !! Type !! Default !! Required !! Notes
+|-
+| &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
+|-
+! &nbsp; !! Parameter !! Type !! Default !! Required !! Notes
+|-
+| &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
+|}
+
 == ConvertImage ==
+{|
+! Request Type 
+!colspan="5"| Description 
+|-
+! ConvertImage
+|colspan="5"| DESCRIPTION.
+|-
+! &nbsp; !! Parameter !! Type !! Default !! Required !! Notes
+|-
+| &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
+|-
+! &nbsp; !! Parameter !! Type !! Default !! Required !! Notes
+|-
+| &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
+|}
+
 == ValidateInstance ==
+{|
+! Request Type 
+!colspan="5"| Description 
+|-
+! ValidateInstance
+|colspan="5"| DESCRIPTION.
+|-
+! &nbsp; !! Parameter !! Type !! Default !! Required !! Notes
+|-
+| &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
+|-
+! &nbsp; !! Parameter !! Type !! Default !! Required !! Notes
+|-
+| &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
+|}
 
 = Ansible =
 A quick investigation indicates that it may be possible to express the orchestration of the image toolkit operations as an ansible playbook.  That is, it has the following attributes:
