@@ -79,7 +79,7 @@ These which are able to mount a particular disk image type.
 |}
 
 
-== Validators ==
+== Image Validators ==
 These are scripts which are executed against a mounted image, under certain conditions, and tests one assertion that must be true.  A validator can be '''optional''' which means that its failure is recorded and reported but does not result in aborting the calling image management process. 
 
 === API ===
@@ -120,6 +120,14 @@ Note that converters are defined here in a manner that supports eventual impleme
 | &nbsp; !! destImageType || String || Describing the destination image type
 |-
 | &nbsp; !! exceptions || TBD || Exceptions must only occur when the tool determines that it ''should'' be performing the but knows apriori that the resources required are not available (e.g., disk space).  A failure of assumptions in the '''accepts''' method (e.g., missing dependencies) must never result in throwing an exception; it should return false.
+|-
+| &nbsp; || &nbsp; || &nbsp; || &nbsp;
+|-
+! requiredCapacity || sourceImageType, destImageType || long || Returns the additional capacity required to perform the operation
+|-
+| &nbsp; !! sourceImageType || String || Describing the source image type
+|-
+| &nbsp; !! destImageType || String || Describing the destination image type
 |-
 | &nbsp; || &nbsp; || &nbsp; || &nbsp;
 |-
@@ -189,9 +197,14 @@ This is the mechanism used for encrypting and decrypting images.  Today the impl
 = Public Service Operations =
 There are # essential operations which are user 
 {|
-! Operation || Arguments || Return Value
+! Request Type !! Parameter !! Type !! Default !! Required !! Notes
 |-
-| ImportInstance || 
+|colspan="6" ImportInstance
+|-
+| &nbsp; || &nbsp; || &nbsp; || &nbsp;
+|-
+! Response Type !! Parameter !! Type !! Notes
+|-
 |}
 == Describe Import Tasks ==
 {|
