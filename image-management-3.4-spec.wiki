@@ -343,7 +343,7 @@ This is the mechanism used for bundling and unbundling of images.  Today the imp
 ! LaunchSpecification.<br/>InstanceInitiatedShutdownBehavior 
 |colspan="4"| Specifies whether the instance stops or terminates on instance-initiated shutdown.
 |-
-| &nbsp; || Type: String || Valid values: stop ''or'' terminate || Default: stop || &nbsp; || Required: No
+| &nbsp; || Type: String || Default: stop || Valid values: stop ''or'' terminate || Required: No
 
 |-
 ! DiskImage.n.<br/>Image.Format 
@@ -377,17 +377,17 @@ This is the mechanism used for bundling and unbundling of images.  Today the imp
 
 |-
 ! Platform 
-|colspan="3"| The instance operating system.
+|colspan="4"| The instance operating system.
 |-
 | &nbsp; || Type: String || Default: None || Valid value: Windows | Linux | Other || Required: No
 
 |-
-! ''LaunchSpecification.SubnetId'' 
+| ''LaunchSpecification.SubnetId'' 
 |colspan="4"| [''unsupported''] The ID of the subnet to launch the instance into.
 |-
 | &nbsp; || Type: String || Default: None || &nbsp; || Required: No
 |-
-! ''LaunchSpecification.PrivateIpAddress'' 
+| ''LaunchSpecification.PrivateIpAddress'' 
 |colspan="4"| [''unsupported''] You can optionally use this parameter to assign the instance a specific available IP address from the IP address range of the subnet.
 |-
 | &nbsp; || Type: String || Default: We selects an IP address from the IP address range of subnet for the instance || &nbsp; || Required: No
