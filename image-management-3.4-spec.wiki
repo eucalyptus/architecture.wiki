@@ -392,20 +392,20 @@ A quick investigation indicates that it may be possible to express the orchestra
 
 
 = Comments =
-- Support for OVA, OVF
-- Security restrictions
-- Access to resource expectations
-- Work through a specific use case
+* Support for OVA, OVF
+* Security restrictions
+* Access to resource expectations
+* Work through a specific use case
 
 = Notes =
-- VM image import: 
--- is it using S3?
--- validation: metadata (e.g., vsphere) and raw disk validations
--- ability to pass parameters across the import interfaces
--- component, activity, and information breakdown
--- client, service, image toolkit, validations, verifications, and conversions diagrams
-- test cases for canonical image format change
--- boot {disk,partition,disk w/ kernel & ramdisk} {linux, windows} {ebs, instance-store}
+* VM image import: 
+** is it using S3?
+** validation: metadata (e.g., vsphere) and raw disk validations
+** ability to pass parameters across the import interfaces
+** component, activity, and information breakdown
+** client, service, image toolkit, validations, verifications, and conversions diagrams
+* test cases for canonical image format change
+** boot {disk,partition,disk w/ kernel & ramdisk} {linux, windows} {ebs, instance-store}
 
 
 = References =
