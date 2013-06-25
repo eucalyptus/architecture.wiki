@@ -303,44 +303,44 @@ This is the mechanism used for bundling and unbundling of images.  Today the imp
 | &nbsp; || Type: String || Default: None || &nbsp; || Required: No || 
 
 |-
-! LaunchSpecification.Architecture 
+! LaunchSpecification. Architecture 
 |colspan="4"| The architecture of the instance.
 |-
 | &nbsp; || Type: String || Default: None || Valid values: i386 | x86_64 || Required: Yes || 
 
 |-
-! LaunchSpecification.GroupName.n 
+! LaunchSpecification. GroupName.n 
 |colspan="4"| One or more security group names.
 |-
 | &nbsp; || Type: String || Default: None || &nbsp; || Required: No || 
 
 |-
-! LaunchSpecification.UserData 
+! LaunchSpecification. UserData 
 |colspan="4"| User data to be made available to the instance.
 |-
 | &nbsp; || Type: String || Default: None || &nbsp; || Required: No || 
 
 |-
-! LaunchSpecification.InstanceType 
+! LaunchSpecification. InstanceType 
 |colspan="4"| The instance type. See Available Instance Types for more information.
 |-
 | &nbsp; || Type: String || Default: None || &nbsp; || Required: Yes || 
 
 |-
-! LaunchSpecification.Placement.AvailabilityZone 
+! LaunchSpecification. Placement.AvailabilityZone 
 |colspan="4"| The Availability Zone to launch the instance into.
 |-
 | &nbsp; || Type: String || Default: We choose a zone for you || &nbsp; || Required: No || 
 
 |-
-! LaunchSpecification.Monitoring.Enabled 
+! LaunchSpecification. Monitoring.Enabled 
 |colspan="4"| Specifies whether to enable detailed monitoring for the instance.
 |-
 | &nbsp; || Type: Boolean || Default: false || &nbsp; || Required: No || 
 
 
 |-
-! LaunchSpecification.InstanceInitiatedShutdownBehavior 
+! LaunchSpecification. InstanceInitiatedShutdownBehavior 
 |colspan="4"| Specifies whether the instance stops or terminates on instance-initiated shutdown.
 |-
 | &nbsp; || Type: String || Valid values: stop | terminate || Default: stop || &nbsp; || Required: No || 
