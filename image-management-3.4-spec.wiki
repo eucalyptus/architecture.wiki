@@ -197,12 +197,15 @@ This is the mechanism used for encrypting and decrypting images.  Today the impl
 = Public Service Operations =
 There are # essential operations which are user 
 {|
-! Request Type !! Parameter !! Type !! Default !! Required !! Notes
+! Request Type 
+!colspan="5"| Description 
 |-
 ! ImportInstance
 |colspan="5"| Creates a new import instance task using metadata from the specified disk image.
 |-
-| &nbsp; || &nbsp; || &nbsp; || &nbsp;
+! &nbsp; !! Parameter !! Type !! Default !! Required !! Notes
+|-
+| &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
 |-
 ! Response Type !! Parameter !! Type !! Notes
 |-
