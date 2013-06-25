@@ -51,7 +51,7 @@ A collection of utilities in several classes (detailed below) that, when compose
 {|
 ! Name !! Description
 |-
-! [[#mounters]] || Are able to mount a particular type of image.
+! [[|#mounters]] || Are able to mount a particular type of image.
 |- 
 ! [[Image Validators]] || Scripts which are executed against a mounted image, under certain conditions, and tests one assertion that must be true.
 |- 
