@@ -199,7 +199,8 @@ There are # essential operations which are user
 {|
 ! Request Type !! Parameter !! Type !! Default !! Required !! Notes
 |-
-|colspan="6"| ImportInstance
+! ImportInstance
+|colspan="5"| Creates a new import instance task using metadata from the specified disk image.
 |-
 | &nbsp; || &nbsp; || &nbsp; || &nbsp;
 |-
