@@ -70,13 +70,13 @@ These are the user-facing service operations defined by AWS as part of the VM Im
 {|
 ! Name !! Description
 |-
-! ImportInstance || [[EC2 ImportInstance|http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-ImportInstance.html]]
+! '[[#ImportInstance|ImportInstance]] || [[EC2 ImportInstance|http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-ImportInstance.html]]
 |-
-! ImportVolume || http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-ImportVolume.html
+! '[[#ImportVolume|ImportVolume]] || http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-ImportVolume.html
 |-
-! DescribeConversionTasks || http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-DescribeConversionTasks.html
+! '[[#DescribeConversionTasks|DescribeConversionTasks]] || http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-DescribeConversionTasks.html
 |-
-! CancelConversionTask || http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-CancelConversionTask.html
+! '[[#CancelConversionTask|CancelConversionTask]] || http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-CancelConversionTask.html
 |-
 | ''CreateInstanceExportTask'' || http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-CreateInstanceExportTask.html
 |-
