@@ -210,38 +210,88 @@ There are # essential operations which are user
 ! Response Type 
 !colspan="5"| Description 
 |-
+! ImportInstanceResponse
+|colspan="5"| &nbsp;
+|-
 ! &nbsp; !! Parameter !! Type !! Default !! Required !! Notes
+|-
+| &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
 |}
-== Describe Import Tasks ==
+
+== ImportVolume ==
 {|
-! Operation || Arguments || Return Value
+! Request Type 
+!colspan="5"| Description 
+|-
+! ImportVolume
+|colspan="5"| Creates a new import volume task using metadata from the specified disk image.
+|-
+! &nbsp; !! Parameter !! Type !! Default !! Required !! Notes
+|-
+| &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
+|-
+! Response Type 
+!colspan="5"| Description 
+|-
+! ImportVolumeResponse
+|colspan="5"| &nbsp;
+|-
+! &nbsp; !! Parameter !! Type !! Default !! Required !! Notes
+|-
+| &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
+|}
+
+== DescribeConversionTasks ==
+{|
+! Request Type 
+!colspan="5"| Description 
+|-
+! DescribeConversionTasks
+|colspan="5"| Creates a new import instance task using metadata from the specified disk image.
+|-
+! &nbsp; !! Parameter !! Type !! Default !! Required !! Notes
+|-
+| &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
+|-
+! Response Type 
+!colspan="5"| Description 
+|-
+! DescribeConversionTasksResponse
+|colspan="5"| &nbsp;
+|-
+! &nbsp; !! Parameter !! Type !! Default !! Required !! Notes
+|-
+| &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
+|}
+
+== CancelConversionTask ==
+{|
+! Request Type 
+!colspan="5"| Description 
+|-
+! CancelConversionTask
+|colspan="5"| Cancels an active conversion task. The task can be the import of an instance or volume. The action removes all artifacts of the conversion, including a partially uploaded volume or instance. If the conversion is complete or is in the process of transferring the final disk image, the command fails and returns an exception.
+|-
+! &nbsp; !! Parameter !! Type !! Default !! Required !! Notes
+|-
+| &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
+|-
+! Response Type 
+!colspan="5"| Description 
+|-
+! &nbsp; !! Parameter !! Type !! Default !! Required !! Notes
+|-
+| &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
 |}
 
 = Internal Service Operations =
-== Import Instance ==
-{|
-! Operation || Arguments || Return Value
-|}
-== Import Image ==
-{|
-! Operation || Arguments || Return Value
-|}
-== Describe Import Tasks ==
-{|
-! Operation || Arguments || Return Value
-|}
-== Validate Image ==
-{|
-! Operation || Arguments || Return Value
-|}
-== Convert Image ==
-{|
-! Operation || Arguments || Return Value
-|}
-== Validate Runtime Image ==
-{|
-! Operation || Arguments || Return Value
-|}
+== ImportInstance ==
+== ImportImage ==
+== ImportVolume ==
+== DescribeConversionTasks ==
+== ValidateImage ==
+== ConvertImage ==
+== ValidateInstance ==
 
 = Ansible =
 A quick investigation indicates that it may be possible to express the orchestration of the image toolkit operations as an ansible playbook.  That is, it has the following attributes:
