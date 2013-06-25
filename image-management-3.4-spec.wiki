@@ -53,15 +53,15 @@ A collection of utilities in several classes (detailed below) that, when compose
 |-
 ! '[[#Mounters|Mounters]] || Are able to mount a particular type of image.
 |- 
-! [[Image Validators]] || Scripts which are executed against a mounted image, under certain conditions, and tests one assertion that must be true.
+! '[[#Image-Validators|Image Validators]] || Scripts which are executed against a mounted image, under certain conditions, and tests one assertion that must be true.
 |- 
-! [[Converters]] || These change an input disk image from one type to another.
+! '[[#Converters|Converters]] || These change an input disk image from one type to another.
 |-
-! [[Instance Validators]] || Scripts which execute within a running instance and perform sanity checks before an imported instance is returned to the user.
+! '[[#Instance-Validators|Instance Validators]] || Scripts which execute within a running instance and perform sanity checks before an imported instance is returned to the user.
 |-
-! [[Crypt]] || This is the mechanism used for encrypting and decrypting images.
+! '[[#Crypt|Crypt]] || This is the mechanism used for encrypting and decrypting images.
 |-
-! [[Bundlers]] || This is the mechanism used for bundling/unbundling images which are stored in the object store.
+! '[[#Bundlers|Bundlers]] || This is the mechanism used for bundling/unbundling images which are stored in the object store.
 |}
 
 
