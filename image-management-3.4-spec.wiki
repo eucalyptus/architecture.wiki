@@ -49,23 +49,50 @@ The '''Imaging''' service is:
 This service has several parts:
 
 ==== Import/Export Operations ====
-These operations are to serve as the internal complement for the user-facing operations defined above for the '''EC2 Instance Import/Export service'''.
-* '''ImportInstance''':  This is the new operation corresponding to the user-facing EC2 ImportInstance operation.  The important distinction here is that the runtime validations are performed and the instance is subsequently made available to the user.  This operation is a composition of the below primitives.
-* '''ImportVolume''':  This is the new operation corresponding to the user-facing EC2 ImportVolume operation.  The important distinction here is that the runtime validations are performed and the volume is subsequently made available to the user.  This operation is a composition of the below primitives.
-* '''DescribeConversionTasks''':  This operation lists the status of currently ongoing import tasks (any of the above kinds need to be queryable in this fashion)
-* '''CancelConversionTask''':  This operation cancels an extent conversion task
+These are the user-facing service operations defined by AWS as part of the Instance Import/Export services:
+{|
+! Name !! Description
+|-
+! '[[#ImportInstance|ImportInstance]] || [[EC2 ImportInstance|http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-ImportInstance.html]] This is the new operation corresponding to the user-facing EC2 ImportInstance operation.  The important distinction here is that the runtime validations are performed and the instance is subsequently made available to the user.  This operation is a composition of the below primitives.
+|-
+! '[[#ImportVolume|ImportVolume]] || [[EC2 ImportVolume|http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-ImportVolume.html]] This is the new operation corresponding to the user-facing EC2 ImportVolume operation.  The important distinction here is that the runtime validations are performed and the volume is subsequently made available to the user.  This operation is a composition of the below primitives.
+|-
+! '[[#DescribeConversionTasks|DescribeConversionTasks]] || [[EC2 DescribeConversionTasks|http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-DescribeConversionTasks.html]] This operation lists the status of currently ongoing import tasks (any of the above kinds need to be queryable in this fashion)
+|-
+! '[[#CancelConversionTask|CancelConversionTask]] || [[EC2 CancelConversionTask|http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-CancelConversionTask.html]] This operation cancels an extent conversion task
+|-
+| ''CreateInstanceExportTask'' || [[EC2 CreateInstanceExportTask|http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-CreateInstanceExportTask.html]]
+|-
+| ''CancelExportTask'' || [[EC2 CancelExportTask|http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-CancelExportTask.html]]
+|-
+| ''DescribeExportTasks'' || [[DescribeExportTasks|http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-DescribeExportTasks.html]]
+|}
+The backend implementation for the '''bolded''' operations are required for 3.4 while those that are ''italicized'' are out of scope for 3.4.  
 
 ==== Internal Import/Export Operations ====
-These operations are endpoints different image conversion workflows which are used internally w/in the system.
-* '''ImportImage''':  This is an internal service operation which corresponds with the internal import image workflow supporting bundling of instances.  This operation is a composition of the below primitives.
+These operations are to serve as the internal complement for the user-facing operations defined above for the '''EC2 Instance Import/Export service'''.
+{|
+! Name !! Description
+|-
+! '[[#ImportImage|ImportImage]] || This is an internal service operation which corresponds with the internal import image workflow supporting bundling of instances.  This operation is a composition of the below primitives.
+|}
 
 ==== Service-Local Primitive Operations ====
-There are a number of different image ingress workflows which are really composed of a collection of fundamental ''factors'' -- these are used by system-facing operations below composed into some process for handling images (e.g., import instance, bundle instance, and create image).
-** '''ConvertImage''':  converts an image from input type to the canonical output type using the '''image toolkit'''
-** '''ValidateImage''':  runs a collection of static image validation checks using the '''image toolkit''' against the image without running an instance (i.e., just mounted).
-** '''ValidateInstance''':  runs a collection of image validation checks which are performed on a ''running instance'', again, using the '''image toolkit'''.
-** '''GetDecryptedImage''':  This was previosly an operation in walrus and will be split out of walrus as part of the Riak effort.  This service fetches image bundles using the S3 interface from walrus, performs decryption and publication of the decrypted image to the NCs in support of run instances.
-** '''PutEncryptedImage''':  This operation is for putting an image back using the S3 interface into some bucket.
+These operations are endpoints different image conversion workflows which are used internally w/in the system.  There are a number of different image ingress workflows which are really composed of a collection of fundamental ''factors'' -- these are used by system-facing operations below composed into some process for handling images (e.g., import instance, bundle instance, and create image).
+{|
+! Name !! Description
+|-
+! '[[#ConvertImage|ConvertImage]] || converts an image from input type to the canonical output type using the '''image toolkit'''
+|-
+! '[[#ValidateImage|ValidateImage]] || runs a collection of static image validation checks using the '''image toolkit''' against the image without running an instance (i.e., just mounted).
+|-
+! '[[#ValidateInstance|ValidateInstance]] || runs a collection of image validation checks which are performed on a ''running instance'', again, using the '''image toolkit'''.
+|-
+! '[[#GetDecryptedImage|GetDecryptedImage]] || This was previosly an operation in walrus and will be split out of walrus as part of the Riak effort.  This service fetches image bundles using the S3 interface from walrus, performs decryption and publication of the decrypted image to the NCs in support of run instances.
+|-
+! '[[#PutEncryptedImage|PutEncryptedImage]] || This operation is for putting an image back using the S3 interface into some bucket.
+|}
+
 
 
 == Image Toolkit ==
@@ -91,28 +118,6 @@ A collection of utilities in several classes (detailed below) that, when compose
 |-
 ! '[[#Bundlers|Bundlers]] || This is the mechanism used for bundling/unbundling images which are stored in the object store.
 |}
-
-
-== Public Service Operations ==
-These are the user-facing service operations defined by AWS as part of the VM Import/Export services:
-{|
-! Name !! Description
-|-
-! '[[#ImportInstance|ImportInstance]] || [[EC2 ImportInstance|http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-ImportInstance.html]]
-|-
-! '[[#ImportVolume|ImportVolume]] || [[EC2 ImportVolume|http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-ImportVolume.html]]
-|-
-! '[[#DescribeConversionTasks|DescribeConversionTasks]] || [[EC2 DescribeConversionTasks|http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-DescribeConversionTasks.html]]
-|-
-! '[[#CancelConversionTask|CancelConversionTask]] || [[EC2 CancelConversionTask|http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-CancelConversionTask.html]]
-|-
-| ''CreateInstanceExportTask'' || [[EC2 CreateInstanceExportTask|http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-CreateInstanceExportTask.html]]
-|-
-| ''CancelExportTask'' || [[EC2 CancelExportTask|http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-CancelExportTask.html]]
-|-
-| ''DescribeExportTasks'' || [[DescribeExportTasks|http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-DescribeExportTasks.html]]
-|}
-The backend implementation for the '''bolded''' operations are required for 3.4 while those that are ''italicized'' are out of scope for 3.4.  
 
 
 == Ansible ==
