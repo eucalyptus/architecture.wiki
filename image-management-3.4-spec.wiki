@@ -461,7 +461,7 @@ This is the mechanism used for bundling and unbundling of images.  Today the imp
 
 
 == References ==
-<references />
+'<references />
 
 ----
 [[tag:rls-3.4]]
