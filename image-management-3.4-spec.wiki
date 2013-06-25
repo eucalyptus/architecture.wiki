@@ -199,7 +199,7 @@ There are # essential operations which are user
 {|
 ! Request Type !! Parameter !! Type !! Default !! Required !! Notes
 |-
-|colspan="6" ImportInstance
+|colspan="6"| ImportInstance
 |-
 | &nbsp; || &nbsp; || &nbsp; || &nbsp;
 |-
