@@ -62,20 +62,20 @@ These which are able to mount a particular disk image type.
 ! Function !! Arguments !! Return Value !! Notes
 
 |-
-! accepts || diskType || boolean || Checks if this mounter is able to mount the argument disk type
+!style="background-color: gray;"| accepts || diskType || boolean || Checks if this mounter is able to mount the argument disk type
 |-
-| &nbsp; !! diskType || String: describing the image type
+| &nbsp; !! diskType || String: describing the image type || -
 
 |-
 ! mount || diskType, filePath, mountPoint || void || Mounts the disk image at filePath onto mountPoint using the mounter for diskType
 |-
-| &nbsp; || '''diskType''' || String: describing the image type
+| &nbsp; || '''diskType''' || String: describing the image type || -
 |-
-| &nbsp; || '''filePath''' || String: the path to the disk image
+| &nbsp; || '''filePath''' || String: the path to the disk image || -
 |-
-| &nbsp; || '''mountPoint''' || String: the path to the directory which serves as the mount point
+| &nbsp; || '''mountPoint''' || String: the path to the directory which serves as the mount point || -
 |-
-| &nbsp; || '''errors''' || Exceptions occur when the tool fails (and the exception clarifies the reason) or when a failure occurs for any other reason (in which case ''at least'' the context of the failure is reported if no further information is available).
+| &nbsp; || '''errors''' || Exceptions occur when the tool fails (and the exception clarifies the reason) or when a failure occurs for any other reason (in which case ''at least'' the context of the failure is reported if no further information is available). || -
 |}
 
 
@@ -84,7 +84,7 @@ These are scripts which are executed against a mounted image, under certain cond
 
 === API ===
 {|
-! Function || Arguments || Return Value
+! Function !! Arguments !! Return Value !! Notes
 |-
 ! '''accepts''' || platform || boolean
 |-
