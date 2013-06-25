@@ -11,22 +11,23 @@ The way machine images are handled will receive attention in following areas:
 
 
 == Ingress Vectors ==
-* Raw disk -> Eucalyptus: This is required.
-* AWS -> Eucalyptus:  This is desired.
-* VMware -> Eucalyptus:  This is desired.
-* Eucalyptus -> AWS:  This is not within scope.
-* Eucalyptus -> VMware:  This is not within scope.
+* Raw disk -> Eucalyptus: This is required for 3.4.
+* AWS -> Eucalyptus:  This is desired for 3.4.
+* VMware -> Eucalyptus:  This is desired for 3.4.
+* Other -> Eucalytpus: This is not within scope for 3.4.
+* Eucalyptus -> AWS:  This is not within scope for 3.4.
+* Eucalyptus -> VMware:  This is not within scope for 3.4.
 
 
 == Instance Import/Export Service ==
-The Instance Import/Export Service <ref name="import">EC2 Importing and Exporting Instances: [[http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instances_of_your_vm.html]]</ref> allows a user to extract an instance from VMware.  The process works like this:
+The Instance Import/Export Service <ref name="import">EC2 Importing and Exporting Instances: http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instances_of_your_vm.html</ref> allows a user to extract an instance from VMware.  The process works like this:
 # Extract the VMDK from VMware.
 # Bundle and upload the VMDK to S3.
-# Invoke the ImportInstance (from EC2) with a reference to the S3 bucket.
+# Invoke the ImportInstance/ImportVolume (from EC2) with a reference to the S3 bucket.
 The service then fetches the VMDK, validates its, spins up an instance, confirms the instance is setup correctly (by logging into it), and, eventually, provides the instance id to the user.
 
 
-== Basic Service Design ==
+== Service Design ==
 * User facing Instance Import service:  This service accepts user requests, validates the parameters, creates the import task state in the system, sends the request to the '''backend image import''' service, and then responds to the user.  Subsequently, the user can poll the state of the import task.  This state is read from the persistence subsystem (DB) and means the backend service will have to be polled to update that state based on progress.
 * '''Backend Image Service''':  This service has several parts:
 ** '''Image Workflow Primitive Operations''':  There are a number of different image ingress workflows which are really composed of a collection of fundamental ''factors'' -- these are used by system-facing operations below composed into some process for handling images (e.g., import instance, bundle instance, and create image).
@@ -39,8 +40,6 @@ The service then fetches the VMDK, validates its, spins up an instance, confirms
 ** '''Import Image''':  This is the new operation corresponding to the user-facing EC2 ImportInstance operation.  The important distinction here is that the runtime validations are performed and the instance is subsequently made available to the user.
 ** '''Describe Import Tasks''':  This operation lists the status of currently ongoing import tasks (any of the above kinds need to be queryable in this fashion)
 
-
-
 = Image Toolkit =
 A collection of utilities in several classes (detailed below) that, when composed in a process, handle the micro-steps of various image management processes.  The classes are Mounters, Validators, Converters, and Runtime Validators.
 * Collection of utilities which are composed to define the various image management processes.
@@ -48,6 +47,22 @@ A collection of utilities in several classes (detailed below) that, when compose
 * Partial execution
 * State feedback
 * Sub-task resource management
+* The parts of image toolkit are in the following table
+{|
+! Name !! Description
+|-
+! [[Mounters]] || Are able to mount a particular type of image.
+|- 
+! [[Image Validators]] || Scripts which are executed against a mounted image, under certain conditions, and tests one assertion that must be true.
+|- 
+! [[Converters]] || These change an input disk image from one type to another.
+|-
+! [[Instance Validators]] || Scripts which execute within a running instance and perform sanity checks before an imported instance is returned to the user.
+|-
+! [[Crypt]] || This is the mechanism used for encrypting and decrypting images.
+|-
+! [[Bundlers]] || This is the mechanism used for bundling/unbundling images which are stored in the object store.
+|}
 
 
 == Mounters ==
@@ -195,12 +210,24 @@ This is the mechanism used for encrypting and decrypting images.  Today the impl
 
 
 = Public Service Operations =
-There are # essential operations which are user 
+These are the user-facing service operations defined by AWS as part of the VM Import/Export services:
+* '''ImportInstance''': http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-ImportInstance.html
+* '''ImportVolume''': http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-ImportVolume.html
+* '''DescribeConversionTasks''': http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-DescribeConversionTasks.html
+* '''CancelConversionTask''': http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-CancelConversionTask.html
+* ''CreateInstanceExportTask'': http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-CreateInstanceExportTask.html
+* ''CancelExportTask'': http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-CancelExportTask.html
+* ''DescribeExportTasks'': http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-DescribeExportTasks.html
+
+The backend implementation for the '''bolded''' operations are required for 3.4 while those that are ''italicized'' are out of scope for 3.4.  
+
+
+== ImportInstance ==
 {|
 ! Request Type 
 !colspan="5"| Description 
 |-
-! ImportInstance
+! [http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-ImportInstance.html ImportInstance (AWS)]
 |colspan="5"| Creates a new import instance task using metadata from the specified disk image.
 |-
 ! &nbsp; !! Parameter !! Type !! Default !! Required !! Notes
@@ -217,7 +244,7 @@ There are # essential operations which are user
 ! Request Type 
 !colspan="5"| Description 
 |-
-! ImportVolume
+! [http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-ImportVolume.html ImportVolume]
 |colspan="5"| Creates a new import volume task using metadata from the specified disk image.
 |-
 ! &nbsp; !! Parameter !! Type !! Default !! Required !! Notes
@@ -234,7 +261,7 @@ There are # essential operations which are user
 ! Request Type 
 !colspan="5"| Description 
 |-
-! DescribeConversionTasks
+! [http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-DescribeConversionTasks.html DescribeConversionTasks]
 |colspan="5"| Creates a new import instance task using metadata from the specified disk image.
 |-
 ! &nbsp; !! Parameter !! Type !! Default !! Required !! Notes
@@ -251,7 +278,7 @@ There are # essential operations which are user
 ! Request Type 
 !colspan="5"| Description 
 |-
-! CancelConversionTask
+! [http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-CancelConversionTask.html CancelConversionTask]
 |colspan="5"| Cancels an active conversion task. The task can be the import of an instance or volume. The action removes all artifacts of the conversion, including a partially uploaded volume or instance. If the conversion is complete or is in the process of transferring the final disk image, the command fails and returns an exception.
 |-
 ! &nbsp; !! Parameter !! Type !! Default !! Required !! Notes
