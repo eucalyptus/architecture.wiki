@@ -303,13 +303,13 @@ This is the mechanism used for bundling and unbundling of images.  Today the imp
 | &nbsp; || Type: String || Default: None || &nbsp; || Required: No || 
 
 |-
-! LaunchSpecification. Architecture 
+! LaunchSpecification.<br/>Architecture 
 |colspan="4"| The architecture of the instance.
 |-
 | &nbsp; || Type: String || Default: None || Valid values: i386 | x86_64 || Required: Yes || 
 
 |-
-! LaunchSpecification. GroupName.n 
+! LaunchSpecification.<br/>GroupName.n 
 |colspan="4"| One or more security group names.
 |-
 | &nbsp; || Type: String || Default: None || &nbsp; || Required: No || 
