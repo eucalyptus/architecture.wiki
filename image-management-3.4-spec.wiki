@@ -28,17 +28,38 @@ The service then fetches the VMDK, validates its, spins up an instance, confirms
 
 
 == Service Design ==
-* User facing Instance Import service:  This service accepts user requests, validates the parameters, creates the import task state in the system, sends the request to the '''backend image import''' service, and then responds to the user.  Subsequently, the user can poll the state of the import task.  This state is read from the persistence subsystem (DB) and means the backend service will have to be polled to update that state based on progress.
-* '''Backend Image Service''':  This service has several parts:
-** '''Image Workflow Primitive Operations''':  There are a number of different image ingress workflows which are really composed of a collection of fundamental ''factors'' -- these are used by system-facing operations below composed into some process for handling images (e.g., import instance, bundle instance, and create image).
-*** '''Convert Image''':  converts an image from input type to the canonical output type using the '''image toolkit'''
-*** '''Validate Image''':  runs a collection of static image validation checks using the '''image toolkit''' against the image without running an instance (i.e., just mounted).
-*** '''Validate Image Runtime''':  runs a collection of image validation checks which are performed on a ''running instance'', again, using the '''image toolkit'''.
-*** '''GetDecryptedImage''':  This was previosly an operation in walrus and will be split out of walrus as part of the Riak effort.  This service fetches image bundles using the S3 interface from walrus, performs decryption and publication of the decrypted image to the NCs in support of run instances.
-*** '''PutEncryptedImage''':  This operation is for putting an image back using the S3 interface into some bucket.
-** '''Import Instance''':  This is the new operation corresponding to the user-facing EC2 ImportInstance operation.  The important distinction here is that the runtime validations are performed and the instance is subsequently made available to the user.  This operation is a composition of all of the above 
-** '''Import Image''':  This is the new operation corresponding to the user-facing EC2 ImportInstance operation.  The important distinction here is that the runtime validations are performed and the instance is subsequently made available to the user.
-** '''Describe Import Tasks''':  This operation lists the status of currently ongoing import tasks (any of the above kinds need to be queryable in this fashion)
+[[image-management-3.4-image-service.png|float|width=2000px|align=right|frame]]
+* '''EC2 Instance Import/Export service''': User facing service implementing AWS/EC2 specified operations.
+* '''Imaging service''': Internal-only service which manages all conversion tasks (not only the import/export requests).
+=== EC2 Instance Import/Export Service ===
+This service is part of the EC2 API implementation and performs a portion of the work of processing requests:
+* Accepts user requests
+* Validates the parameters
+* Sends the request to the '''imaging''' service
+* Responds to the user.  
+* Subsequently, the user can poll the state of the import task.
+Import/Conversion task state is stored in the persistence subsystem (DB) and is managed by the '''Imaging''' service.=== Imaging Service === 
+The '''Imaging''' service is:
+* The engine for driving image conversion/import tasks.  
+* Is the ground-truth for conversion task state
+* Will have to be queried for information needed to fulfill '''EC2 Instance Import/Export Service''' requests.
+This service has several parts:
+==== Import/Export Operations ====
+These operations are to serve as the internal complement for the user-facing operations defined above for the '''EC2 Instance Import/Export service'''.
+* '''Import Instance''':  This is the new operation corresponding to the user-facing EC2 ImportInstance operation.  The important distinction here is that the runtime validations are performed and the instance is subsequently made available to the user.  This operation is a composition of all of the above 
+* '''Import Image''':  This is the new operation corresponding to the user-facing EC2 ImportInstance operation.  The important distinction here is that the runtime validations are performed and the instance is subsequently made available to the user.
+* '''DescribeConversionTasks''':  This operation lists the status of currently ongoing import tasks (any of the above kinds need to be queryable in this fashion)
+* '''CancelConversionTask''':  This operation cancels an extent conversion task
+==== Internal Import/Export Operations ====
+These operations are endpoints different image conversion workflows which are used internally w/in the system.
+
+* '''Image Workflow Primitive Operations''':  There are a number of different image ingress workflows which are really composed of a collection of fundamental ''factors'' -- these are used by system-facing operations below composed into some process for handling images (e.g., import instance, bundle instance, and create image).
+** '''Convert Image''':  converts an image from input type to the canonical output type using the '''image toolkit'''
+** '''Validate Image''':  runs a collection of static image validation checks using the '''image toolkit''' against the image without running an instance (i.e., just mounted).
+** '''Validate Image Runtime''':  runs a collection of image validation checks which are performed on a ''running instance'', again, using the '''image toolkit'''.
+** '''GetDecryptedImage''':  This was previosly an operation in walrus and will be split out of walrus as part of the Riak effort.  This service fetches image bundles using the S3 interface from walrus, performs decryption and publication of the decrypted image to the NCs in support of run instances.
+** '''PutEncryptedImage''':  This operation is for putting an image back using the S3 interface into some bucket.
+
 
 == Image Toolkit ==
 A collection of utilities in several classes (detailed below) that, when composed in a process, handle the micro-steps of various image management processes.  The classes are Mounters, Validators, Converters, and Runtime Validators.
@@ -66,7 +87,6 @@ A collection of utilities in several classes (detailed below) that, when compose
 
 
 == Public Service Operations ==
-[[image-management-3.4-image-service.png|float|width=1000px|align=right|frame]]
 These are the user-facing service operations defined by AWS as part of the VM Import/Export services:
 {|
 ! Name !! Description
