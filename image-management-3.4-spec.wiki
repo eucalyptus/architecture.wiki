@@ -294,45 +294,76 @@ This is the mechanism used for bundling and unbundling of images.  Today the imp
 ! ImportInstance
 |colspan="5"| [http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-ImportInstance.html (AWS)] Creates a new import instance task using metadata from the specified disk image.
 |-
-! &nbsp; !! Parameter !! Type !! Default !! Required !! Notes
+! &nbsp; !! Parameter 
+!colspan="4"! Description !!
+|- 
+!! &nbsp; !! &nbsp; !! Type !! Default !! Required
 |-
-Description || A description of the instance being imported. || Type: String || Default: None || Required: No || 
+! &nbsp; !! Description 
+|colspan="4"| A description of the instance being imported. || 
 |-
-! LaunchSpecification.Architecture || The architecture of the instance. || Type: String || Default: None || Valid values: i386 | x86_64 || Required: Yes || 
+| &nbsp; || &nbsp; || Type: String || Default: None || Required: No || 
 |-
-! LaunchSpecification.GroupName.n || One or more security group names. || Type: String || Default: None || Required: No || 
+! &nbsp; !! LaunchSpecification.Architecture || The architecture of the instance. || 
 |-
-! LaunchSpecification.UserData || User data to be made available to the instance. || Type: String || Default: None || Required: No || 
+| &nbsp; || &nbsp; || Type: String || Default: None || Valid values: i386 | x86_64 || Required: Yes || 
 |-
-! LaunchSpecification.InstanceType || The instance type. See Available Instance Types for more information. || Type: String || Default: None || Required: Yes || 
+! &nbsp; !! LaunchSpecification.GroupName.n || One or more security group names. || 
 |-
-! LaunchSpecification.Placement.AvailabilityZone || The Availability Zone to launch the instance into. || Type: String || Default: We choose a zone for you || Required: No || 
+| &nbsp; || &nbsp; || Type: String || Default: None || Required: No || 
 |-
-! LaunchSpecification.Monitoring.Enabled || Specifies whether to enable detailed monitoring for the instance. || Type: Boolean || Default: false || Required: No || 
+! &nbsp; !! LaunchSpecification.UserData || User data to be made available to the instance. || 
 |-
-! LaunchSpecification.SubnetId || [EC2-VPC] The ID of the subnet to launch the instance into. || Type: String || Default: None || Required: No || 
+| &nbsp; || &nbsp; || Type: String || Default: None || Required: No || 
 |-
-! LaunchSpecification.InstanceInitiatedShutdownBehavior || Specifies whether the instance stops or terminates on instance-initiated shutdown. || Type: String || Valid values: stop | terminate || Default: stop || Required: No || 
+! &nbsp; !! LaunchSpecification.InstanceType || The instance type. See Available Instance Types for more information. || 
 |-
-! LaunchSpecification.PrivateIpAddress || [EC2-VPC] You can optionally use this parameter to assign the instance a specific available IP address from the IP address range of the subnet. || Type: String || Default: We selects an IP address from the IP address range of subnet for the instance || Required: No || 
+| &nbsp; || &nbsp; || Type: String || Default: None || Required: Yes || 
 |-
-! DiskImage.n.Image.Format || The file format of the disk image. || Type: String || Default: None || Valid values: VMDK | RAW | VHD || Required: Yes || 
+! &nbsp; !! LaunchSpecification.Placement.AvailabilityZone || The Availability Zone to launch the instance into. || 
 |-
-! DiskImage.n.Image.Bytes || The number of bytes in the disk image. || Type: Long || Default: None || Required: Yes || 
+| &nbsp; || &nbsp; || Type: String || Default: We choose a zone for you || Required: No || 
 |-
-! DiskImage.n.Image.ImportManifestUrl || The manifest for the disk image, stored in Amazon S3 and presented here as an Amazon S3 presigned URL. For information about creating a presigned URL for an Amazon S3 object, read the "Signing and Authenticating REST Requests" section of the Signing and Authenticating REST Requests topic in the Amazon Simple Storage Service Developer Guide. || Type: String || Default: None || Required: Yes || 
+! &nbsp; !! LaunchSpecification.Monitoring.Enabled || Specifies whether to enable detailed monitoring for the instance. || 
 |-
-! DiskImage.n.Image.Description || An optional description of the disk image. || Type: String || Default: None || Required: No || 
+| &nbsp; || &nbsp; || Type: Boolean || Default: false || Required: No || 
 |-
-! DiskImage.n.Volume.Size || The size, in GB (2^30 bytes), of the Amazon EBS volume that will hold the converted image. || Required: Yes || 
+! &nbsp; !! LaunchSpecification.SubnetId || [EC2-VPC] The ID of the subnet to launch the instance into. || 
 |-
-! Platform || The instance operating system. || Type: String || Default: None || Valid value: Windows || Required: No || 
+| &nbsp; || &nbsp; || Type: String || Default: None || Required: No || 
+|-
+! &nbsp; !! LaunchSpecification.InstanceInitiatedShutdownBehavior || Specifies whether the instance stops or terminates on instance-initiated shutdown. || 
+|-
+| &nbsp; || &nbsp; || Type: String || Valid values: stop | terminate || Default: stop || Required: No || 
+|-
+! &nbsp; !! LaunchSpecification.PrivateIpAddress || [EC2-VPC] You can optionally use this parameter to assign the instance a specific available IP address from the IP address range of the subnet. || 
+|-
+| &nbsp; || &nbsp; || Type: String || Default: We selects an IP address from the IP address range of subnet for the instance || Required: No || 
+|-
+! &nbsp; !! DiskImage.n.Image.Format || The file format of the disk image. || 
+|-
+| &nbsp; || &nbsp; || Type: String || Default: None || Valid values: VMDK | RAW | VHD || Required: Yes || 
+|-
+! &nbsp; !! DiskImage.n.Image.Bytes || The number of bytes in the disk image. || 
+|-
+| &nbsp; || &nbsp; || Type: Long || Default: None || Required: Yes || 
+|-
+! &nbsp; !! DiskImage.n.Image.ImportManifestUrl || The manifest for the disk image, stored in Amazon S3 and presented here as an Amazon S3 presigned URL. For information about creating a presigned URL for an Amazon S3 object, read the "Signing and Authenticating REST Requests" section of the Signing and Authenticating REST Requests topic in the Amazon Simple Storage Service Developer Guide. || 
+|-
+| &nbsp; || &nbsp; || Type: String || Default: None || Required: Yes || 
+|-
+! &nbsp; !! DiskImage.n.Image.Description || An optional description of the disk image. || 
+|-
+| &nbsp; || &nbsp; || Type: String || Default: None || Required: No || 
+|-
+! &nbsp; !! DiskImage.n.Volume.Size || The size, in GB (2^30 bytes), of the Amazon EBS volume that will hold the converted image. || Required: Yes || 
+|-
+! &nbsp; !! Platform || The instance operating system. || 
+|-
+| &nbsp; || &nbsp; || Type: String || Default: None || Valid value: Windows || Required: No || 
 |-
 | &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
 |-
-! &nbsp; !! Parameter !! Type !! Default !! Required !! Notes
-|-
-| &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
 |}
 
 === ImportVolume ===
