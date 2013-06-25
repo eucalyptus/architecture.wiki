@@ -19,7 +19,7 @@ The way machine images are handled will receive attention in following areas:
 
 
 == Instance Import/Export Service ==
-The Instance Import/Export Service <ref name="import">[http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instances_of_your_vm.html EC2 Importing and Exporting Instances]</ref> allows a user to extract an instance from VMware.  The process works like this:
+The Instance Import/Export Service <ref name="import">EC2 Importing and Exporting Instances: [[http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instances_of_your_vm.html]]</ref> allows a user to extract an instance from VMware.  The process works like this:
 # Extract the VMDK from VMware.
 # Bundle and upload the VMDK to S3.
 # Invoke the ImportInstance (from EC2) with a reference to the S3 bucket.
@@ -388,7 +388,7 @@ A quick investigation indicates that it may be possible to express the orchestra
 # Small and sensible set of dependencies (yaml and jinja2)
 # Support for nested playbooks:  this is necessary so that the service implementation may execute the leaves of the validation/conversion/runtime-validation/crypt stages piecemeal.
 # Support for operating on a chroot'd image <ref name="ansiblechroot">Ansible chroot support: [[https://github.com/mmoya/ansible/commit/9a493ef3881ba1153a1894c6fb19a5a54da24183]]</ref> (verified present in the 1.2 release; which is current)
-# Supports instrumentation of playbook execution to through callbacks to allow externalizing execution state <ref name="ansiblecallback">https://github.com/ansible/ansible/blob/devel/lib/ansible/callback_plugins/noop.py</ref>
+# Supports instrumentation of playbook execution to through callbacks to allow externalizing execution state <ref name="ansiblecallback">Ansible Callback Plugins: [[https://github.com/ansible/ansible/blob/devel/lib/ansible/callback_plugins/noop.py]]</ref>
 
 
 = Comments =
