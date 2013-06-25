@@ -20,7 +20,7 @@ The way machine images are handled will receive attention in following areas:
 
 
 == Instance Import/Export Service ==
-The Instance Import/Export Service <ref name="import">EC2 Importing and Exporting Instances: http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instances_of_your_vm.html</ref> allows a user to extract an instance from VMware.  The process works like this:
+The Instance Import/Export Service <ref>EC2 Importing and Exporting Instances: http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instances_of_your_vm.html</ref> allows a user to extract an instance from VMware.  The process works like this:
 # Extract the VMDK from VMware.
 # Bundle and upload the VMDK to S3.
 # Invoke the ImportInstance/ImportVolume (from EC2) with a reference to the S3 bucket.
@@ -71,8 +71,6 @@ These which are able to mount a particular disk image type.
 # Disk partition:  this is the ami/ari/aki case.
 # VMDK:  this is the AWS defined instance import case.
 # Others:  any others are out of scope.
-
-=== API ===
 {|
 ! Function !! Arguments !! Return Value !! Notes
 |-
@@ -96,8 +94,6 @@ These which are able to mount a particular disk image type.
 
 == Image Validators ==
 These are scripts which are executed against a mounted image, under certain conditions, and tests one assertion that must be true.  A validator can be '''optional''' which means that its failure is recorded and reported but does not result in aborting the calling image management process. 
-
-=== API ===
 {|
 ! Function !! Arguments !! Return Value !! Notes
 |-
@@ -123,8 +119,6 @@ These change an input disk image from one type to another.  Conversion has sever
 # AMI -> Raw disk:  This has two parts: partition based and disk based images.
 # VMDK -> Raw disk:  This is much like euca_imager
 Note that converters are defined here in a manner that supports eventual implementation of round-trip conversion.  That is, from VMDK to Raw disk and also back from Raw disk to VMDK.
-
-=== API ===
 {|
 ! Function !! Arguments !! Return Value !! Notes
 |-
@@ -162,8 +156,6 @@ Note that converters are defined here in a manner that supports eventual impleme
 
 == Runtime Validators ==
 These are scripts which execute within a running instance and perform sanity checks before an imported instance is returned to the user.
-
-=== API ===
 {|
 ! Function !! Arguments !! Return Value !! Notes
 |-
@@ -184,8 +176,6 @@ These are scripts which execute within a running instance and perform sanity che
 
 == Encrypt/Decrypt ==
 This is the mechanism used for encrypting and decrypting images.  Today the implementation is singular, but will be handled here as if multiplicity existed.  This should be understood as meaning the same mechanism be used to orchestrate the encrypt/decrypt actions and they are not embedded in the service or image toolkit implementation.
-
-=== API ===
 {|
 ! Function !! Arguments !! Return Value !! Notes
 |-
@@ -209,7 +199,7 @@ This is the mechanism used for encrypting and decrypting images.  Today the impl
 |}
 
 
-= Public Service Operations =
+== Public Service Operations ==
 These are the user-facing service operations defined by AWS as part of the VM Import/Export services:
 * '''ImportInstance''': http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-ImportInstance.html
 * '''ImportVolume''': http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-ImportVolume.html
@@ -222,7 +212,7 @@ These are the user-facing service operations defined by AWS as part of the VM Im
 The backend implementation for the '''bolded''' operations are required for 3.4 while those that are ''italicized'' are out of scope for 3.4.  
 
 
-== ImportInstance ==
+=== ImportInstance ===
 {|
 ! Request Type 
 !colspan="5"| Description 
@@ -239,7 +229,7 @@ The backend implementation for the '''bolded''' operations are required for 3.4 
 | &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
 |}
 
-== ImportVolume ==
+=== ImportVolume ===
 {|
 ! Request Type 
 !colspan="5"| Description 
@@ -256,7 +246,7 @@ The backend implementation for the '''bolded''' operations are required for 3.4 
 | &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
 |}
 
-== DescribeConversionTasks ==
+=== DescribeConversionTasks ===
 {|
 ! Request Type 
 !colspan="5"| Description 
@@ -273,7 +263,7 @@ The backend implementation for the '''bolded''' operations are required for 3.4 
 | &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
 |}
 
-== CancelConversionTask ==
+=== CancelConversionTask ===
 {|
 ! Request Type 
 !colspan="5"| Description 
@@ -290,8 +280,8 @@ The backend implementation for the '''bolded''' operations are required for 3.4 
 | &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
 |}
 
-= Internal Service Operations =
-== ImportInstance ==
+== Internal Service Operations ==
+=== ImportInstance ===
 {|
 ! Request Type 
 !colspan="5"| Description 
@@ -308,7 +298,7 @@ The backend implementation for the '''bolded''' operations are required for 3.4 
 | &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
 |}
 
-== ImportImage ==
+=== ImportImage ===
 {|
 ! Request Type 
 !colspan="5"| Description 
@@ -325,7 +315,7 @@ The backend implementation for the '''bolded''' operations are required for 3.4 
 | &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
 |}
 
-== ImportVolume ==
+=== ImportVolume ===
 {|
 ! Request Type 
 !colspan="5"| Description 
@@ -342,7 +332,7 @@ The backend implementation for the '''bolded''' operations are required for 3.4 
 | &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
 |}
 
-== DescribeConversionTasks ==
+=== DescribeConversionTasks ===
 {|
 ! Request Type 
 !colspan="5"| Description 
@@ -359,7 +349,7 @@ The backend implementation for the '''bolded''' operations are required for 3.4 
 | &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
 |}
 
-== ValidateImage ==
+=== ValidateImage ===
 {|
 ! Request Type 
 !colspan="5"| Description 
@@ -376,7 +366,7 @@ The backend implementation for the '''bolded''' operations are required for 3.4 
 | &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
 |}
 
-== ConvertImage ==
+=== ConvertImage ===
 {|
 ! Request Type 
 !colspan="5"| Description 
@@ -393,7 +383,7 @@ The backend implementation for the '''bolded''' operations are required for 3.4 
 | &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
 |}
 
-== ValidateInstance ==
+=== ValidateInstance ===
 {|
 ! Request Type 
 !colspan="5"| Description 
@@ -410,21 +400,21 @@ The backend implementation for the '''bolded''' operations are required for 3.4 
 | &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
 |}
 
-= Ansible =
+== Ansible ==
 A quick investigation indicates that it may be possible to express the orchestration of the image toolkit operations as an ansible playbook.  That is, it has the following attributes:
 # Small and sensible set of dependencies (yaml and jinja2)
 # Support for nested playbooks:  this is necessary so that the service implementation may execute the leaves of the validation/conversion/runtime-validation/crypt stages piecemeal.
-# Support for operating on a chroot'd image <ref name="ansiblechroot">Ansible chroot support: [[https://github.com/mmoya/ansible/commit/9a493ef3881ba1153a1894c6fb19a5a54da24183]]</ref> (verified present in the 1.2 release; which is current)
-# Supports instrumentation of playbook execution to through callbacks to allow externalizing execution state <ref name="ansiblecallback">Ansible Callback Plugins: [[https://github.com/ansible/ansible/blob/devel/lib/ansible/callback_plugins/noop.py]]</ref>
+# Support for operating on a chroot'd image <ref>Ansible chroot support: https://github.com/mmoya/ansible/commit/9a493ef3881ba1153a1894c6fb19a5a54da24183</ref> (verified present in the 1.2 release; which is current)
+# Supports instrumentation of playbook execution to through callbacks to allow externalizing execution state <ref>Ansible Callback Plugins: https://github.com/ansible/ansible/blob/devel/lib/ansible/callback_plugins/noop.py</ref>
 
 
-= Comments =
+== Comments ==
 * Support for OVA, OVF
 * Security restrictions
 * Access to resource expectations
 * Work through a specific use case
 
-= Notes =
+== Notes ==
 * VM image import: 
 ** is it using S3?
 ** validation: metadata (e.g., vsphere) and raw disk validations
@@ -435,7 +425,7 @@ A quick investigation indicates that it may be possible to express the orchestra
 ** boot {disk,partition,disk w/ kernel & ramdisk} {linux, windows} {ebs, instance-store}
 
 
-= References =
+== References ==
 <references />
 
 ----
