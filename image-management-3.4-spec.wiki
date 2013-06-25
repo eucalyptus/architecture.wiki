@@ -60,12 +60,12 @@ These which are able to mount a particular disk image type.
 === API ===
 {|
 ! Function !! Arguments !! Return Value !! Notes
-|- style="background-color: green;"
+|-
 ! accepts || diskType || boolean || Checks if this mounter is able to mount the argument disk type
 |-
 | &nbsp; !! diskType || String || Describing the image type
 |-
-! Function !! Arguments !! Return Value !! Notes
+| &nbsp; || &nbsp; || &nbsp; || &nbsp;
 |-
 ! mount || diskType, filePath, mountPoint || void || Mounts the disk image at filePath onto mountPoint using the mounter for diskType
 |-
@@ -75,7 +75,7 @@ These which are able to mount a particular disk image type.
 |-
 | &nbsp; !! mountPoint || String || the path to the directory which serves as the mount point
 |-
-| &nbsp; !! errors || &nbsp; || Exceptions occur when the tool fails (and the exception clarifies the reason) or when a failure occurs for any other reason (in which case ''at least'' the context of the failure is reported if no further information is available).
+| &nbsp; !! errors || exceptions || Occur when the tool fails (and the exception clarifies the reason) or when a failure occurs for any other reason (in which case ''at least'' the context of the failure is reported if no further information is available).
 |}
 
 
@@ -86,17 +86,17 @@ These are scripts which are executed against a mounted image, under certain cond
 {|
 ! Function !! Arguments !! Return Value !! Notes
 |-
-! '''accepts''' || platform || boolean
+! '''accepts''' || platform || boolean || Checks if this validator applies to the given platform and os pair
 |-
-| &nbsp; || Checks if this validator applies to the given platform and os pair
+| &nbsp; || '''platform''' || Enum || Describing the operating system, either '''linux''', '''windows''', '''unknown'''
 |-
-| &nbsp; || '''platform''' || Enum: describing the operating system, either '''linux''', '''windows''', '''unknown'''
+| &nbsp; || &nbsp; || &nbsp; || &nbsp;
 |-
-! '''validate''' || none || String
+! '''validate''' || none || String || Performs a single test and fails with a descriptive exception when there is an error.  Returns a String describing the check which was performed when it succeeds.
 |-
-| &nbsp; || Performs a single test and fails with a descriptive exception when there is an error.  Returns a String describing the check which was performed when it succeeds.
+| &nbsp; || '''errors''' || exceptions || Occur when the tool fails (and the exception clarifies the reason) or when a failure occurs for any other reason (in which case ''at least'' the context of the failure is reported if no further information is available).
 |-
-| &nbsp; || '''errors''' || Exceptions occur when the tool fails (and the exception clarifies the reason) or when a failure occurs for any other reason (in which case ''at least'' the context of the failure is reported if no further information is available).
+| &nbsp; || &nbsp; || &nbsp; || &nbsp;
 |-
 ! '''optional''' || none || boolean || Returns true if the validator is optional.  If it is optional, errors which occur when invoking '''validate''' are treated as warnings:  They are recorded and reported to the user, but the image management process continues
 |}
@@ -123,6 +123,8 @@ Note that converters are defined here in a manner that supports eventual impleme
 |-
 | &nbsp; || '''errors''' || Exceptions must only occur when the tool determines that it ''should'' be performing the but knows apriori that the resources required are not available (e.g., disk space).  A failure of assumptions in the '''accepts''' method (e.g., missing dependencies) must never result in throwing an exception; it should return false.
 |-
+| &nbsp; || &nbsp; || &nbsp; || &nbsp;
+|-
 ! '''convert''' || sourceImageType, destImageType, sourceFilePath, destFilePath || String
 |-
 | &nbsp; || Performs the conversion of sourceFilePath stored in sourceImageType and converts it to destImageType in the file destFilePath.  Returns a String describing the check which was performed when it succeeds.
@@ -136,10 +138,6 @@ Note that converters are defined here in a manner that supports eventual impleme
 | &nbsp; || '''destFilePath''' || String indicating the destination image path
 |-
 | &nbsp; || '''errors''' || Exceptions occur when the tool fails (and the exception clarifies the reason) or when a failure occurs for any other reason (in which case ''at least'' the context of the failure is reported if no further information is available).
-|-
-! '''optional''' || none || boolean
-|-
-| &nbsp; || Returns true if the validator is optional.  If it is optional, errors which occur when invoking '''validate''' are treated as warnings:  They are recorded and reported to the user, but the image management process continues
 |}
 
 
@@ -156,11 +154,15 @@ These are scripts which execute within a running instance and perform sanity che
 |-
 | &nbsp; || '''platform''' || Enum: describing the operating system, either '''linux''', '''windows''', '''unknown'''
 |-
+| &nbsp; || &nbsp; || &nbsp; || &nbsp;
+|-
 ! '''validate''' || none || String
 |-
 | &nbsp; || Performs a single test and fails with a descriptive exception when there is an error.  Returns a String describing the check which was performed when it succeeds. Note: it is '''not''' an error for a validator to be run against an unsupported flavor of the platform type:  This case should be indicated by a human readable message stating the mismatch of expectations (e.g., "Expected RHEL/CentOS or 5.x/6.x, but failed to find /etc/redhat-version")
 |-
 | &nbsp; || '''errors''' || Exceptions occur when the tool fails (and the exception clarifies the reason) or when a failure occurs for any other reason (in which case ''at least'' the context of the failure is reported if no further information is available).
+|-
+| &nbsp; || &nbsp; || &nbsp; || &nbsp;
 |-
 ! '''optional''' || none || boolean
 |-
@@ -181,6 +183,8 @@ This is the mechanism used for encrypting and decrypting images.  Today the impl
 | &nbsp; || '''destCryptType''' || String describing the destination encryption type; possible "none"
 |-
 | &nbsp; || '''errors''' || Exceptions must only occur when the tool determines that it ''should'' be performing the but knows apriori that the resources required are not available (e.g., disk space).  A failure of assumptions in the '''accepts''' method (e.g., missing dependencies) must never result in throwing an exception; it should return false.
+|-
+| &nbsp; || &nbsp; || &nbsp; || &nbsp;
 |-
 ! '''crypt''' || sourceCryptType, destCryptType, sourceFilePath, destFilePath || String
 |-
