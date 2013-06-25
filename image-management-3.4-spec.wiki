@@ -75,7 +75,7 @@ These which are able to mount a particular disk image type.
 |-
 | &nbsp; !! mountPoint || String || the path to the directory which serves as the mount point
 |-
-| &nbsp; !! errors || Exceptions occur when the tool fails (and the exception clarifies the reason) or when a failure occurs for any other reason (in which case ''at least'' the context of the failure is reported if no further information is available). || -
+| &nbsp; !! errors || &nbsp; || Exceptions occur when the tool fails (and the exception clarifies the reason) or when a failure occurs for any other reason (in which case ''at least'' the context of the failure is reported if no further information is available).
 |}
 
 
