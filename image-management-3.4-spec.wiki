@@ -31,6 +31,7 @@ The service then fetches the VMDK, validates its, spins up an instance, confirms
 [[image-management-3.4-image-service.png|float|width=2000px|align=right|frame]]
 * '''EC2 Instance Import/Export service''': User facing service implementing AWS/EC2 specified operations.
 * '''Imaging service''': Internal-only service which manages all conversion tasks (not only the import/export requests).
+
 === EC2 Instance Import/Export Service ===
 This service is part of the EC2 API implementation and performs a portion of the work of processing requests:
 * Accepts user requests
@@ -38,21 +39,26 @@ This service is part of the EC2 API implementation and performs a portion of the
 * Sends the request to the '''imaging''' service
 * Responds to the user.  
 * Subsequently, the user can poll the state of the import task.
-Import/Conversion task state is stored in the persistence subsystem (DB) and is managed by the '''Imaging''' service.=== Imaging Service === 
+Import/Conversion task state is stored in the persistence subsystem (DB) and is managed by the '''Imaging''' service.
+
+=== Imaging Service === 
 The '''Imaging''' service is:
 * The engine for driving image conversion/import tasks.  
 * Is the ground-truth for conversion task state
 * Will have to be queried for information needed to fulfill '''EC2 Instance Import/Export Service''' requests.
 This service has several parts:
+
 ==== Import/Export Operations ====
 These operations are to serve as the internal complement for the user-facing operations defined above for the '''EC2 Instance Import/Export service'''.
 * '''ImportInstance''':  This is the new operation corresponding to the user-facing EC2 ImportInstance operation.  The important distinction here is that the runtime validations are performed and the instance is subsequently made available to the user.  This operation is a composition of the below primitives.
 * '''ImportVolume''':  This is the new operation corresponding to the user-facing EC2 ImportVolume operation.  The important distinction here is that the runtime validations are performed and the volume is subsequently made available to the user.  This operation is a composition of the below primitives.
 * '''DescribeConversionTasks''':  This operation lists the status of currently ongoing import tasks (any of the above kinds need to be queryable in this fashion)
 * '''CancelConversionTask''':  This operation cancels an extent conversion task
+
 ==== Internal Import/Export Operations ====
 These operations are endpoints different image conversion workflows which are used internally w/in the system.
 * '''ImportImage''':  This is an internal service operation which corresponds with the internal import image workflow supporting bundling of instances.  This operation is a composition of the below primitives.
+
 ==== Service-Local Primitive Operations ====
 There are a number of different image ingress workflows which are really composed of a collection of fundamental ''factors'' -- these are used by system-facing operations below composed into some process for handling images (e.g., import instance, bundle instance, and create image).
 ** '''ConvertImage''':  converts an image from input type to the canonical output type using the '''image toolkit'''
