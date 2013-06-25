@@ -207,8 +207,10 @@ There are # essential operations which are user
 |-
 | &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
 |-
-! Response Type !! Parameter !! Type !! Notes
+! Response Type 
+!colspan="5"| Description 
 |-
+! &nbsp; !! Parameter !! Type !! Default !! Required !! Notes
 |}
 == Describe Import Tasks ==
 {|
