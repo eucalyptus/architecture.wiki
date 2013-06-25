@@ -295,7 +295,7 @@ This is the mechanism used for bundling and unbundling of images.  Today the imp
 ! Parameter 
 !colspan="4"| Description !!
 |- 
-!! &nbsp; !! Type !! Default !! Valid Values !! Required
+! &nbsp; !! Type !! Default !! Valid Values !! Required
 |-
 ! Description 
 |colspan="4"| A description of the instance being imported.
