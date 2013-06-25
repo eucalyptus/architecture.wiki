@@ -67,14 +67,23 @@ A collection of utilities in several classes (detailed below) that, when compose
 
 == Public Service Operations ==
 These are the user-facing service operations defined by AWS as part of the VM Import/Export services:
-* '''ImportInstance''': http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-ImportInstance.html
-* '''ImportVolume''': http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-ImportVolume.html
-* '''DescribeConversionTasks''': http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-DescribeConversionTasks.html
-* '''CancelConversionTask''': http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-CancelConversionTask.html
-* ''CreateInstanceExportTask'': http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-CreateInstanceExportTask.html
-* ''CancelExportTask'': http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-CancelExportTask.html
-* ''DescribeExportTasks'': http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-DescribeExportTasks.html
-
+{|
+! Name !! Description
+|-
+! ImportInstance || [[EC2 ImportInstance|http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-ImportInstance.html]]
+|-
+! ImportVolume || http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-ImportVolume.html
+|-
+! DescribeConversionTasks || http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-DescribeConversionTasks.html
+|-
+! CancelConversionTask || http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-CancelConversionTask.html
+|-
+| ''CreateInstanceExportTask'' || http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-CreateInstanceExportTask.html
+|-
+| ''CancelExportTask'' || http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-CancelExportTask.html
+|-
+| ''DescribeExportTasks'' || http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-DescribeExportTasks.html
+|}
 The backend implementation for the '''bolded''' operations are required for 3.4 while those that are ''italicized'' are out of scope for 3.4.  
 
 
