@@ -297,97 +297,97 @@ This is the mechanism used for bundling and unbundling of images.  Today the imp
 |- 
 !! &nbsp; !! Type !! Default !! Valid Values !! Required
 |-
-! &nbsp; !! Description 
+! Description 
 |colspan="4"| A description of the instance being imported.
 |-
 | &nbsp; || Type: String || Default: None || &nbsp; || Required: No || 
 
 |-
-! &nbsp; !! LaunchSpecification.Architecture 
+! LaunchSpecification.Architecture 
 |colspan="4"| The architecture of the instance.
 |-
 | &nbsp; || Type: String || Default: None || Valid values: i386 | x86_64 || Required: Yes || 
 
 |-
-! &nbsp; !! LaunchSpecification.GroupName.n 
+! LaunchSpecification.GroupName.n 
 |colspan="4"| One or more security group names.
 |-
 | &nbsp; || Type: String || Default: None || &nbsp; || Required: No || 
 
 |-
-! &nbsp; !! LaunchSpecification.UserData 
+! LaunchSpecification.UserData 
 |colspan="4"| User data to be made available to the instance.
 |-
 | &nbsp; || Type: String || Default: None || &nbsp; || Required: No || 
 
 |-
-! &nbsp; !! LaunchSpecification.InstanceType 
+! LaunchSpecification.InstanceType 
 |colspan="4"| The instance type. See Available Instance Types for more information.
 |-
 | &nbsp; || Type: String || Default: None || &nbsp; || Required: Yes || 
 
 |-
-! &nbsp; !! LaunchSpecification.Placement.AvailabilityZone 
+! LaunchSpecification.Placement.AvailabilityZone 
 |colspan="4"| The Availability Zone to launch the instance into.
 |-
 | &nbsp; || Type: String || Default: We choose a zone for you || &nbsp; || Required: No || 
 
 |-
-! &nbsp; !! LaunchSpecification.Monitoring.Enabled 
+! LaunchSpecification.Monitoring.Enabled 
 |colspan="4"| Specifies whether to enable detailed monitoring for the instance.
 |-
 | &nbsp; || Type: Boolean || Default: false || &nbsp; || Required: No || 
 
 
 |-
-! &nbsp; !! LaunchSpecification.InstanceInitiatedShutdownBehavior 
+! LaunchSpecification.InstanceInitiatedShutdownBehavior 
 |colspan="4"| Specifies whether the instance stops or terminates on instance-initiated shutdown.
 |-
 | &nbsp; || Type: String || Valid values: stop | terminate || Default: stop || &nbsp; || Required: No || 
 
 |-
-! &nbsp; !! DiskImage.n.Image.Format 
+! DiskImage.n.Image.Format 
 |colspan="4"| The file format of the disk image.
 |-
 | &nbsp; || Type: String || Default: None || Valid values: VMDK | RAW | VHD || Required: Yes || 
 
 |-
-! &nbsp; !! DiskImage.n.Image.Bytes 
+! DiskImage.n.Image.Bytes 
 |colspan="4"| The number of bytes in the disk image.
 |-
 | &nbsp; || Type: Long || Default: None || &nbsp; || Required: Yes || 
 
 |-
-! &nbsp; !! DiskImage.n.Image.ImportManifestUrl 
+! DiskImage.n.Image.ImportManifestUrl 
 |colspan="4"| The manifest for the disk image, stored in Amazon S3 and presented here as an Amazon S3 presigned URL. 
 |-
 | &nbsp; || Type: String || Default: None || &nbsp; || Required: Yes || 
 
 |-
-! &nbsp; !! DiskImage.n.Image.Description 
+! DiskImage.n.Image.Description 
 |colspan="4"| An optional description of the disk image.
 |-
 | &nbsp; || Type: String || Default: None || &nbsp; || Required: No || 
 
 |-
-! &nbsp; !! DiskImage.n.Volume.Size 
+! DiskImage.n.Volume.Size 
 |colspan="4"| The size, in GB (2^30 bytes), of the Amazon EBS volume that will hold the converted image. 
 |-
 || &nbsp; || &nbsp; || &nbsp; || &nbsp; || Required: Yes || 
 
 |-
-! &nbsp; !! Platform 
+! Platform 
 |colspan="3"| The instance operating system.
 |-
 | &nbsp; || Type: String || Default: None || Valid value: Windows | Linux | Other || Required: No || 
 
 |-
-! &nbsp; !! ''LaunchSpecification.SubnetId'' 
+! ''LaunchSpecification.SubnetId'' 
 |colspan="4"| [''unsupported''] The ID of the subnet to launch the instance into.
 |-
 | &nbsp; || Type: String || Default: None || &nbsp; || Required: No || 
 |-
-! &nbsp; !! ''LaunchSpecification.PrivateIpAddress'' 
+! ''LaunchSpecification.PrivateIpAddress'' 
 |colspan="4"| [''unsupported''] You can optionally use this parameter to assign the instance a specific available IP address from the IP address range of the subnet.
 |-
 | &nbsp; || Type: String || Default: We selects an IP address from the IP address range of subnet for the instance || &nbsp; || Required: No || 
