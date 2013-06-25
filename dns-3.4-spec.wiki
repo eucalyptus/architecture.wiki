@@ -1,3 +1,8 @@
-spec.wiki
+= DNS =
+* Support for 'instance-data' A record
+* Fix to service name resolution
+* Support for round-robin DNS for active-active services
+* 
+
 ----
 [[tag:rls-3.4]]

@@ -14,5 +14,6 @@
  * [[networking 3.4 spec]]
  * [[reporting 3.4 spec]]
  * [[upgrade 3.4 spec]]
+ * [[user ui 3.4 aws login]]
 
 <!-- THE LIST ABOVE IS PROGRAMMATICALLY GENERATED. DO NOT REMOVE THIS COMMENT. -->
