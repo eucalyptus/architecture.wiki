@@ -72,17 +72,17 @@ These are the user-facing service operations defined by AWS as part of the VM Im
 |-
 ! '[[#ImportInstance|ImportInstance]] || [[EC2 ImportInstance|http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-ImportInstance.html]]
 |-
-! '[[#ImportVolume|ImportVolume]] || http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-ImportVolume.html
+! '[[#ImportVolume|ImportVolume]] || [[EC2 ImportVolume|http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-ImportVolume.html]]
 |-
-! '[[#DescribeConversionTasks|DescribeConversionTasks]] || http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-DescribeConversionTasks.html
+! '[[#DescribeConversionTasks|DescribeConversionTasks]] || [[EC2 DescribeConversionTasks|http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-DescribeConversionTasks.html]]
 |-
-! '[[#CancelConversionTask|CancelConversionTask]] || http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-CancelConversionTask.html
+! '[[#CancelConversionTask|CancelConversionTask]] || [[EC2 CancelConversionTask|http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-CancelConversionTask.html]]
 |-
-| ''CreateInstanceExportTask'' || http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-CreateInstanceExportTask.html
+| ''CreateInstanceExportTask'' || [[EC2 CreateInstanceExportTask|http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-CreateInstanceExportTask.html]]
 |-
-| ''CancelExportTask'' || http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-CancelExportTask.html
+| ''CancelExportTask'' || [[EC2 CancelExportTask|http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-CancelExportTask.html]]
 |-
-| ''DescribeExportTasks'' || http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-DescribeExportTasks.html
+| ''DescribeExportTasks'' || [[DescribeExportTasks|http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-DescribeExportTasks.html]]
 |}
 The backend implementation for the '''bolded''' operations are required for 3.4 while those that are ''italicized'' are out of scope for 3.4.  
 
