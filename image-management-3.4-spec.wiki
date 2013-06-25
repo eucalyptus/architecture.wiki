@@ -46,17 +46,18 @@ The '''Imaging''' service is:
 This service has several parts:
 ==== Import/Export Operations ====
 These operations are to serve as the internal complement for the user-facing operations defined above for the '''EC2 Instance Import/Export service'''.
-* '''Import Instance''':  This is the new operation corresponding to the user-facing EC2 ImportInstance operation.  The important distinction here is that the runtime validations are performed and the instance is subsequently made available to the user.  This operation is a composition of all of the above 
-* '''Import Image''':  This is the new operation corresponding to the user-facing EC2 ImportInstance operation.  The important distinction here is that the runtime validations are performed and the instance is subsequently made available to the user.
+* '''ImportInstance''':  This is the new operation corresponding to the user-facing EC2 ImportInstance operation.  The important distinction here is that the runtime validations are performed and the instance is subsequently made available to the user.  This operation is a composition of the below primitives.
+* '''ImportVolume''':  This is the new operation corresponding to the user-facing EC2 ImportVolume operation.  The important distinction here is that the runtime validations are performed and the volume is subsequently made available to the user.  This operation is a composition of the below primitives.
 * '''DescribeConversionTasks''':  This operation lists the status of currently ongoing import tasks (any of the above kinds need to be queryable in this fashion)
 * '''CancelConversionTask''':  This operation cancels an extent conversion task
 ==== Internal Import/Export Operations ====
 These operations are endpoints different image conversion workflows which are used internally w/in the system.
-
-* '''Image Workflow Primitive Operations''':  There are a number of different image ingress workflows which are really composed of a collection of fundamental ''factors'' -- these are used by system-facing operations below composed into some process for handling images (e.g., import instance, bundle instance, and create image).
-** '''Convert Image''':  converts an image from input type to the canonical output type using the '''image toolkit'''
-** '''Validate Image''':  runs a collection of static image validation checks using the '''image toolkit''' against the image without running an instance (i.e., just mounted).
-** '''Validate Image Runtime''':  runs a collection of image validation checks which are performed on a ''running instance'', again, using the '''image toolkit'''.
+* '''ImportImage''':  This is an internal service operation which corresponds with the internal import image workflow supporting bundling of instances.  This operation is a composition of the below primitives.
+==== Service-Local Primitive Operations ====
+There are a number of different image ingress workflows which are really composed of a collection of fundamental ''factors'' -- these are used by system-facing operations below composed into some process for handling images (e.g., import instance, bundle instance, and create image).
+** '''ConvertImage''':  converts an image from input type to the canonical output type using the '''image toolkit'''
+** '''ValidateImage''':  runs a collection of static image validation checks using the '''image toolkit''' against the image without running an instance (i.e., just mounted).
+** '''ValidateInstance''':  runs a collection of image validation checks which are performed on a ''running instance'', again, using the '''image toolkit'''.
 ** '''GetDecryptedImage''':  This was previosly an operation in walrus and will be split out of walrus as part of the Riak effort.  This service fetches image bundles using the S3 interface from walrus, performs decryption and publication of the decrypted image to the NCs in support of run instances.
 ** '''PutEncryptedImage''':  This operation is for putting an image back using the S3 interface into some bucket.
 
