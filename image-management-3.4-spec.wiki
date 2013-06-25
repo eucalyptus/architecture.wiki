@@ -295,75 +295,104 @@ This is the mechanism used for bundling and unbundling of images.  Today the imp
 |colspan="5"| [http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-ImportInstance.html (AWS)] Creates a new import instance task using metadata from the specified disk image.
 |-
 ! &nbsp; !! Parameter 
-!colspan="4"| Description !!
+!colspan="3"| Description !!
 |- 
-!! &nbsp; !! &nbsp; !! Type !! Default !! Required
+!! &nbsp; !! Type !! Default !! Valid Values !! Required
 |-
 ! &nbsp; !! Description 
-|colspan="4"| A description of the instance being imported. || 
+|colspan="3"| A description of the instance being imported.
 |-
-| &nbsp; || &nbsp; || Type: String || Default: None || Required: No || 
+| &nbsp; || &nbsp; || Type: String || Default: None || &nbsp; || Required: No || 
+
 |-
-! &nbsp; !! LaunchSpecification.Architecture || The architecture of the instance. || 
+! &nbsp; !! LaunchSpecification.Architecture 
+|colspan="3"| The architecture of the instance.
 |-
 | &nbsp; || &nbsp; || Type: String || Default: None || Valid values: i386 | x86_64 || Required: Yes || 
+
 |-
-! &nbsp; !! LaunchSpecification.GroupName.n || One or more security group names. || 
-|-
-| &nbsp; || &nbsp; || Type: String || Default: None || Required: No || 
-|-
-! &nbsp; !! LaunchSpecification.UserData || User data to be made available to the instance. || 
+! &nbsp; !! LaunchSpecification.GroupName.n 
+|colspan="3"| One or more security group names.
 |-
 | &nbsp; || &nbsp; || Type: String || Default: None || Required: No || 
+
 |-
-! &nbsp; !! LaunchSpecification.InstanceType || The instance type. See Available Instance Types for more information. || 
+! &nbsp; !! LaunchSpecification.UserData 
+|colspan="3"| User data to be made available to the instance.
+|-
+| &nbsp; || &nbsp; || Type: String || Default: None || Required: No || 
+
+|-
+! &nbsp; !! LaunchSpecification.InstanceType 
+|colspan="3"| The instance type. See Available Instance Types for more information.
 |-
 | &nbsp; || &nbsp; || Type: String || Default: None || Required: Yes || 
+
 |-
-! &nbsp; !! LaunchSpecification.Placement.AvailabilityZone || The Availability Zone to launch the instance into. || 
+! &nbsp; !! LaunchSpecification.Placement.AvailabilityZone 
+|colspan="3"| The Availability Zone to launch the instance into.
 |-
 | &nbsp; || &nbsp; || Type: String || Default: We choose a zone for you || Required: No || 
+
 |-
-! &nbsp; !! LaunchSpecification.Monitoring.Enabled || Specifies whether to enable detailed monitoring for the instance. || 
+! &nbsp; !! LaunchSpecification.Monitoring.Enabled 
+|colspan="3"| Specifies whether to enable detailed monitoring for the instance.
 |-
 | &nbsp; || &nbsp; || Type: Boolean || Default: false || Required: No || 
+
 |-
-! &nbsp; !! LaunchSpecification.SubnetId || [EC2-VPC] The ID of the subnet to launch the instance into. || 
+! &nbsp; !! LaunchSpecification.SubnetId 
+|colspan="3"| [EC2-VPC] The ID of the subnet to launch the instance into.
 |-
 | &nbsp; || &nbsp; || Type: String || Default: None || Required: No || 
+
 |-
-! &nbsp; !! LaunchSpecification.InstanceInitiatedShutdownBehavior || Specifies whether the instance stops or terminates on instance-initiated shutdown. || 
+! &nbsp; !! LaunchSpecification.InstanceInitiatedShutdownBehavior 
+|colspan="3"| Specifies whether the instance stops or terminates on instance-initiated shutdown.
 |-
 | &nbsp; || &nbsp; || Type: String || Valid values: stop | terminate || Default: stop || Required: No || 
+
 |-
-! &nbsp; !! LaunchSpecification.PrivateIpAddress || [EC2-VPC] You can optionally use this parameter to assign the instance a specific available IP address from the IP address range of the subnet. || 
+! &nbsp; !! LaunchSpecification.PrivateIpAddress 
+|colspan="3"| [EC2-VPC] You can optionally use this parameter to assign the instance a specific available IP address from the IP address range of the subnet.
 |-
 | &nbsp; || &nbsp; || Type: String || Default: We selects an IP address from the IP address range of subnet for the instance || Required: No || 
+
 |-
-! &nbsp; !! DiskImage.n.Image.Format || The file format of the disk image. || 
+! &nbsp; !! DiskImage.n.Image.Format 
+|colspan="3"| The file format of the disk image.
 |-
 | &nbsp; || &nbsp; || Type: String || Default: None || Valid values: VMDK | RAW | VHD || Required: Yes || 
+
 |-
-! &nbsp; !! DiskImage.n.Image.Bytes || The number of bytes in the disk image. || 
+! &nbsp; !! DiskImage.n.Image.Bytes 
+|colspan="3"| The number of bytes in the disk image.
 |-
 | &nbsp; || &nbsp; || Type: Long || Default: None || Required: Yes || 
+
 |-
-! &nbsp; !! DiskImage.n.Image.ImportManifestUrl || The manifest for the disk image, stored in Amazon S3 and presented here as an Amazon S3 presigned URL. For information about creating a presigned URL for an Amazon S3 object, read the "Signing and Authenticating REST Requests" section of the Signing and Authenticating REST Requests topic in the Amazon Simple Storage Service Developer Guide. || 
+! &nbsp; !! DiskImage.n.Image.ImportManifestUrl 
+|colspan="3"| The manifest for the disk image, stored in Amazon S3 and presented here as an Amazon S3 presigned URL. For information about creating a presigned URL for an Amazon S3 object, read the "Signing and Authenticating REST Requests" section of the Signing and Authenticating REST Requests topic in the Amazon Simple Storage Service Developer Guide.
 |-
 | &nbsp; || &nbsp; || Type: String || Default: None || Required: Yes || 
+
 |-
-! &nbsp; !! DiskImage.n.Image.Description || An optional description of the disk image. || 
+! &nbsp; !! DiskImage.n.Image.Description 
+|colspan="3"| An optional description of the disk image.
 |-
 | &nbsp; || &nbsp; || Type: String || Default: None || Required: No || 
+
 |-
-! &nbsp; !! DiskImage.n.Volume.Size || The size, in GB (2^30 bytes), of the Amazon EBS volume that will hold the converted image. || Required: Yes || 
+! &nbsp; !! DiskImage.n.Volume.Size 
+|colspan="3"| The size, in GB (2^30 bytes), of the Amazon EBS volume that will hold the converted image. 
 |-
-! &nbsp; !! Platform || The instance operating system. || 
+|| &nbsp; || &nbsp; || Required: Yes || 
+
+|-
+! &nbsp; !! Platform 
+|colspan="3"| The instance operating system.
 |-
 | &nbsp; || &nbsp; || Type: String || Default: None || Valid value: Windows || Required: No || 
-|-
-| &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
-|-
 |}
 
 === ImportVolume ===
