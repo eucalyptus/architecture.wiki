@@ -315,62 +315,62 @@ This is the mechanism used for bundling and unbundling of images.  Today the imp
 | &nbsp; || Type: String || Default: None || &nbsp; || Required: No || 
 
 |-
-! LaunchSpecification. UserData 
+! LaunchSpecification.<br/>UserData 
 |colspan="4"| User data to be made available to the instance.
 |-
 | &nbsp; || Type: String || Default: None || &nbsp; || Required: No || 
 
 |-
-! LaunchSpecification. InstanceType 
+! LaunchSpecification.<br/>InstanceType 
 |colspan="4"| The instance type. See Available Instance Types for more information.
 |-
 | &nbsp; || Type: String || Default: None || &nbsp; || Required: Yes || 
 
 |-
-! LaunchSpecification. Placement.AvailabilityZone 
+! LaunchSpecification.<br/>Placement.AvailabilityZone 
 |colspan="4"| The Availability Zone to launch the instance into.
 |-
 | &nbsp; || Type: String || Default: We choose a zone for you || &nbsp; || Required: No || 
 
 |-
-! LaunchSpecification. Monitoring.Enabled 
+! LaunchSpecification.<br/>Monitoring.Enabled 
 |colspan="4"| Specifies whether to enable detailed monitoring for the instance.
 |-
 | &nbsp; || Type: Boolean || Default: false || &nbsp; || Required: No || 
 
 
 |-
-! LaunchSpecification. InstanceInitiatedShutdownBehavior 
+! LaunchSpecification.<br/>InstanceInitiatedShutdownBehavior 
 |colspan="4"| Specifies whether the instance stops or terminates on instance-initiated shutdown.
 |-
 | &nbsp; || Type: String || Valid values: stop | terminate || Default: stop || &nbsp; || Required: No || 
 
 |-
-! DiskImage.n.Image.Format 
+! DiskImage.n.<br/>Image.Format 
 |colspan="4"| The file format of the disk image.
 |-
 | &nbsp; || Type: String || Default: None || Valid values: VMDK | RAW | VHD || Required: Yes || 
 
 |-
-! DiskImage.n.Image.Bytes 
+! DiskImage.n.<br/>Image.Bytes 
 |colspan="4"| The number of bytes in the disk image.
 |-
 | &nbsp; || Type: Long || Default: None || &nbsp; || Required: Yes || 
 
 |-
-! DiskImage.n.Image.ImportManifestUrl 
+! DiskImage.n.<br/>Image.ImportManifestUrl 
 |colspan="4"| The manifest for the disk image, stored in Amazon S3 and presented here as an Amazon S3 presigned URL. 
 |-
 | &nbsp; || Type: String || Default: None || &nbsp; || Required: Yes || 
 
 |-
-! DiskImage.n.Image.Description 
+! DiskImage.n.<br/>Image.Description 
 |colspan="4"| An optional description of the disk image.
 |-
 | &nbsp; || Type: String || Default: None || &nbsp; || Required: No || 
 
 |-
-! DiskImage.n.Volume.Size 
+! DiskImage.n.<br/>Volume.Size 
 |colspan="4"| The size, in GB (2^30 bytes), of the Amazon EBS volume that will hold the converted image. 
 |-
 || &nbsp; || &nbsp; || &nbsp; || &nbsp; || Required: Yes || 
