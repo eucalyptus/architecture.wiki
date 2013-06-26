@@ -47,14 +47,14 @@ These which are able to mount a particular disk image type.
 !colspan="2"| mount(diskType, filePath, mountPoint) || void || Mounts the disk image at filePath onto mountPoint using the mounter for diskType
 |-
 | &nbsp; 
-! diskType
-filePath
+! diskType<br/>
+filePath<br/>
 mountPoint
-| String
+| String<br/>
+String<br/>
 String
-String
-| describing the image type
-the path to the disk image
+| describing the image type<br/>
+the path to the disk image<br/>
 the path to the directory which serves as the mount point
 |-
 | &nbsp; 
