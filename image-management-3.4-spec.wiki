@@ -27,7 +27,8 @@ The way machine images are handled will receive attention in following areas:
 ! [[image-management-3.4-spec-workflow-declaration#test-plan|Test Plan]]
 | Collection of tools implementing image validation, conversion, and instance validation.
 |-
-! [[image-management-3.4-spec-imaging-services|Instance Import and the Imaging Service]]
+! [[image-management-3.4-spec-imaging-service|Instance Import and the Imaging Service]]
+! [[image-management-3.4-spec-imaging-service#test-plan|Test Plan]]
 | User-facing services which validate, convert, and test images using the image toolkit.<br/>Also provides internal image conversion and validation in support of image registration, instance bundling, etc.
 |-
 ! [[image-management-3.4-spec-imaging-clis|Imaging CLIs]]
