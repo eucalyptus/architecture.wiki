@@ -9,6 +9,10 @@ A collection of utilities in several classes (detailed below) that, when compose
 {|
 ! Name !! Description
 |-
+! '[[#Transfers|Transfers (Upload/Download)]] || Are able to fetch and store images in permanent storage.
+|-
+! '[[#Bundlers|Bundlers]] || This is the mechanism used for bundling/unbundling images which are stored in the object store.
+|-
 ! '[[#Mounters|Mounters]] || Are able to mount a particular type of image.
 |- 
 ! '[[#Image_Validators|Image Validators]] || Scripts which are executed against a mounted image, under certain conditions, and tests one assertion that must be true.
@@ -16,11 +20,10 @@ A collection of utilities in several classes (detailed below) that, when compose
 ! '[[#Converters|Converters]] || These change an input disk image from one type to another.
 |-
 ! '[[#Instance_Validators|Instance Validators]] || Scripts which execute within a running instance and perform sanity checks before an imported instance is returned to the user.
-|-
-! '[[#Crypt|Crypt]] || This is the mechanism used for encrypting and decrypting images.
-|-
-! '[[#Bundlers|Bundlers]] || This is the mechanism used for bundling/unbundling images which are stored in the object store.
 |}
+
+== Transfers ==
+These which are able to pull in an image "bundle" or put back an image "bundle".
 
 == Mounters ==
 These which are able to mount a particular disk image type.
@@ -28,24 +31,23 @@ These which are able to mount a particular disk image type.
 # Disk partition:  this is the ami/ari/aki case.
 # VMDK:  this is the AWS defined instance import case.
 # Others:  any others are out of scope.
+# Various filesystems would be required: ext3, ext4, XFS, NTFS, VFAT, BRTFS, etc.  More in AWS spec.
 {|
-! Function !! Arguments !! Return Value !! Notes
+! Function !! Return Value/Arguments !! Notes
 |-
-! accepts || diskType || boolean || Checks if this mounter is able to mount the argument disk type
+! accepts(diskType) || boolean || Checks if this mounter is able to mount the argument disk type
 |-
 | &nbsp; !! diskType || String || Describing the image type
 |-
-| &nbsp; || &nbsp; || &nbsp; || &nbsp;
+! mount(diskType, filePath, mountPoint) || void || Mounts the disk image at filePath onto mountPoint using the mounter for diskType
 |-
-! mount || diskType, filePath, mountPoint || void || Mounts the disk image at filePath onto mountPoint using the mounter for diskType
-|-
-| &nbsp; !! diskType || String || describing the image type
-|-
-| &nbsp; !! filePath || String || the path to the disk image
-|-
-| &nbsp; !! mountPoint || String || the path to the directory which serves as the mount point
-|-
-| &nbsp; !! errors || exceptions || Occur when the tool fails (and the exception clarifies the reason) or when a failure occurs for any other reason (in which case ''at least'' the context of the failure is reported if no further information is available).
+| &nbsp; 
+! diskType<br/>filePath<br/>mountPoint
+| String<br/>String<br/>String
+| describing the image type<br/>the path to the disk image<br/>the path to the directory which serves as the mount point
+| &nbsp; 
+! exceptions 
+| Occur when the tool fails (and the exception clarifies the reason) or when a failure occurs for any other reason (in which case ''at least'' the context of the failure is reported if no further information is available).
 |}
 
 
@@ -111,7 +113,7 @@ Note that converters are defined here in a manner that supports eventual impleme
 |}
 
 
-== Runtime Validators ==
+== Instance Validators ==
 These are scripts which execute within a running instance and perform sanity checks before an imported instance is returned to the user.
 {|
 ! Function !! Arguments !! Return Value !! Notes
