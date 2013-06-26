@@ -10,5 +10,7 @@ This is already the case.
 == Xen ''(out-of-scope)'' ==
 Currently Xen is not part of the supported/tested hypervisor sets.  However, with the return of Xen4 in CentOS 5.4 it may become a consideration.  Support for Xen would come in the form of pv-grub.  
 
+= Test Plan =
+
 ----
 [[tag:rls-3.4]]

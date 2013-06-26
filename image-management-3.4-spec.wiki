@@ -16,6 +16,7 @@ The way machine images are handled will receive attention in following areas:
 | Support for direct boot of disk based machine images (i.e., kernel and ramdisk are embedded) 
 |-
 ! [[image-management-3.4-spec-create-image-and-bundle-instance|CreateImage and BundleInstance Enhancements]]
+! [[image-management-3.4-spec-create-image-and-bundle-instance#test-plan|Test Plan]]
 | Creation of images from currently running instances; both linux & windows and instance-store & ebs.
 |-
 ! [[image-management-3.4-spec-imaging-toolkit|The Imaging Toolkit]] 
