@@ -48,7 +48,7 @@ The way machine images are handled will receive attention in following areas:
 | The way the system stores images internally will converge on a single format (rather than doing on-the-fly conversion).
 |-
 ! NOTE: Out-of-scope
-| The converse ''export'' functionality is not within scope as the AWS import services are limited to windows.
+|colspan="2"| The converse ''export'' functionality is not within scope as the AWS import services are limited to windows.
 |}
 
 == Ingress Vectors ==
