@@ -51,12 +51,12 @@
 | &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
 |}
 
-== DescribeConversionTasks ==
+== DescribeImagingTasks ==
 {|
 ! Request Type 
 !colspan="5"| Description 
 |-
-! DescribeConversionTasks
+! DescribeImagingTasks
 |colspan="5"| DESCRIPTION.
 |-
 ! &nbsp; !! Parameter !! Type !! Default !! Required !! Notes
