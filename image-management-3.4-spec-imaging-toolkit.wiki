@@ -33,9 +33,9 @@ These which are able to mount a particular disk image type.
 # Others:  any others are out of scope.
 # Various filesystems would be required: ext3, ext4, XFS, NTFS, VFAT, BRTFS, etc.  More in AWS spec.
 {|
-! Function !! Return Value/Arguments !! Notes
+!colspan="2"| Function !! Return Value/Arguments !! Notes
 |-
-! accepts(diskType) || boolean || Checks if this mounter is able to mount the argument disk type
+!colspan="2"| accepts(diskType) || boolean || Checks if this mounter is able to mount the argument disk type
 |-
 | &nbsp; !! diskType || String || Describing the image type
 |-
