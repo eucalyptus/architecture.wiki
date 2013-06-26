@@ -48,9 +48,11 @@ These which are able to mount a particular disk image type.
 |-
 | &nbsp; 
 ! diskType
-filePath<br/>mountPoint
+  filePath
+  mountPoint
 | String<br/>String<br/>String
 | describing the image type<br/>the path to the disk image<br/>the path to the directory which serves as the mount point
+|-
 | &nbsp; 
 ! exceptions 
 | Occur when the tool fails (and the exception clarifies the reason) or when a failure occurs for any other reason (in which case ''at least'' the context of the failure is reported if no further information is available).
