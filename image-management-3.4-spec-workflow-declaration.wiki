@@ -8,15 +8,15 @@ There are a number of workflows which interact with the image management service
 
 == RegisterImage ==
 === EC2 Service ===
-[[image-management-3.4-workflow-register-image.png|width=800px|align=center|frame]]
+[[image-management-3.4-workflow-register-image.png|width=100%|align=center|frame]]
 === Imaging Service ===
-[[image-management-3.4-workflow-imaging-register-image.png|float|width=800px|align=center|frame]]
+[[image-management-3.4-workflow-imaging-register-image.png|float|width=100%|align=right|frame]]
 
 == Import Instance ==
 === EC2 Service ===
 '[[image-management-3.4-workflow-register-image.png|width=800px|align=center|frame]]
 === Imaging Service ===
-'[[image-management-3.4-workflow-imaging-register-image.png|float|width=800px|align=center|frame]]
+'[[image-management-3.4-workflow-imaging-register-image.png|float|width=800px|align=right|frame]]
 
 == Ansible ==
 A quick investigation indicates that it may be possible to express the orchestration of the image toolkit operations as an ansible playbook.  That is, it has the following attributes:
