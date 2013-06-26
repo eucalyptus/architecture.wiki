@@ -55,6 +55,35 @@ URL of the destination manifest
 |colspan="2"| Occur when the tool fails (and the exception clarifies the reason) or when a failure occurs for any other reason (in which case ''at least'' the context of the failure is reported if no further information is available).
 |}
 
+== Bundlers ==
+This is the mechanism used for bundling and unbundling of images.  Today the implementation is singular, but will be handled here as if multiplicity existed.  This should be understood as meaning the same mechanism be used to orchestrate the bundling/unbundling actions and they are not embedded in the service or image toolkit implementation.  That is, their execution is expressed as part of the workflow.
+{|
+!colspan="2"| Function !! Return Value !! Notes
+|-
+!colspan="2"| accepts(bundleType,sourceFilePath, destFilePath) || boolean || Checks if this encrypt/decrypt script applies to the given sourceCryptType and destCryptType encryption types.  One of sourceCryptType and destCryptType is necessarily "none" -- that is, not encrypted.
+|-
+| &nbsp; !! sourceCryptType || String || Describing the source encryption type; possible "none"
+|-
+| &nbsp; !! destCryptType || String || Describing the destination encryption type; possible "none"
+|-
+| &nbsp;
+! exceptions 
+|colspan="2"| Exceptions must only occur when the tool determines that it ''should'' be performing the but knows apriori that the resources required are not available (e.g., disk space).  A failure of assumptions in the '''accepts''' method (e.g., missing dependencies) must never result in throwing an exception; it should return false.
+|-
+!colspan="2"| bundle(bundleType,sourceFilePath, destFilePath) || String || Bundles or unbundlesthe given sourceFilePath into destFilePath according to bundling kind bundleType
+|-
+| &nbsp; !! bundleType || String || Describing the kind of bundle to create or unbundle
+|-
+| &nbsp; !! sourceFilePath || String || Describing the source image or bundle location
+|-
+| &nbsp; !! destFilePath || String || Describing the destination image or bundle location
+|-
+| &nbsp;
+! exceptions 
+|colspan="2"| Exceptions occur when the tool fails (and the exception clarifies the reason) or when a failure occurs for any other reason (in which case ''at least'' the context of the failure is reported if no further information is available).
+|}
+
+
 == Mounters ==
 These which are able to mount a particular disk image type.
 # Raw disk:  this is the most important one.
@@ -184,33 +213,6 @@ These are scripts which execute within a running instance and perform sanity che
 |}
 
 
-== Bundlers ==
-This is the mechanism used for bundling and unbundling of images.  Today the implementation is singular, but will be handled here as if multiplicity existed.  This should be understood as meaning the same mechanism be used to orchestrate the bundling/unbundling actions and they are not embedded in the service or image toolkit implementation.  That is, their execution is expressed as part of the workflow.
-{|
-!colspan="2"| Function !! Return Value !! Notes
-|-
-!colspan="2"| accepts(bundleType,sourceFilePath, destFilePath) || boolean || Checks if this encrypt/decrypt script applies to the given sourceCryptType and destCryptType encryption types.  One of sourceCryptType and destCryptType is necessarily "none" -- that is, not encrypted.
-|-
-| &nbsp; !! sourceCryptType || String || Describing the source encryption type; possible "none"
-|-
-| &nbsp; !! destCryptType || String || Describing the destination encryption type; possible "none"
-|-
-| &nbsp;
-! exceptions 
-|colspan="2"| Exceptions must only occur when the tool determines that it ''should'' be performing the but knows apriori that the resources required are not available (e.g., disk space).  A failure of assumptions in the '''accepts''' method (e.g., missing dependencies) must never result in throwing an exception; it should return false.
-|-
-!colspan="2"| bundle(bundleType,sourceFilePath, destFilePath) || String || Bundles or unbundlesthe given sourceFilePath into destFilePath according to bundling kind bundleType
-|-
-| &nbsp; !! bundleType || String || Describing the kind of bundle to create or unbundle
-|-
-| &nbsp; !! sourceFilePath || String || Describing the source image or bundle location
-|-
-| &nbsp; !! destFilePath || String || Describing the destination image or bundle location
-|-
-| &nbsp;
-! exceptions 
-|colspan="2"| Exceptions occur when the tool fails (and the exception clarifies the reason) or when a failure occurs for any other reason (in which case ''at least'' the context of the failure is reported if no further information is available).
-|}
 
 
 = Test Plan =
