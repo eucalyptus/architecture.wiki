@@ -48,8 +48,8 @@ These which are able to mount a particular disk image type.
 |-
 | &nbsp; 
 ! diskType
-  filePath
-  mountPoint
+filePath
+mountPoint
 | String<br/>String<br/>String
 | describing the image type<br/>the path to the disk image<br/>the path to the directory which serves as the mount point
 |-
