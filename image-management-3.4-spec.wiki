@@ -9,7 +9,7 @@
 
 The way machine images are handled will receive attention in following areas:
 {|
-|+ 3.4 Image Management Facets
+|+ =3.4 Image Management Facets=
 |-
 ! [[image-management-3.4-spec-boot-disks|Booting Disk Images]]
 ! [[image-management-3.4-spec-boot-disks#test-plan|Test Plan]]
