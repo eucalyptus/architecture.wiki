@@ -23,10 +23,10 @@ The way machine images are handled will receive attention in following areas:
 ! [[image-management-3.4-spec-imaging-services|Instance Import and the Imaging Service]]
 | User-facing services which validate, convert, and test images using the image toolkit.<br/>Also provides internal image conversion and validation in support of image registration, instance bundling, etc.
 |-
-! Imaging CLIs
+! [[image-management-3.4-spec-imaging-clis|Imaging CLIs]]
 | Client tools which orchestrate the validation, conversion, and test just like the above service, but usable from the command line.
 |-
-! Instance Import Tools
+! [[image-management-3.4-spec-instance-import-tools|Instance Import Tools]]
 | Client tools which, using the above, enable the import of instances from AWS and VMware.
 |- 
 ! Canonical Image Format ''(possibly)''
