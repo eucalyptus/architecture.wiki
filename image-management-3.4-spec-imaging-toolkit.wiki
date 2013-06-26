@@ -127,7 +127,7 @@ These change an input disk image from one type to another.  Conversion has sever
 # VMDK -> Raw disk:  This is much like euca_imager
 Note that converters are defined here in a manner that supports eventual implementation of round-trip conversion.  That is, from VMDK to Raw disk and also back from Raw disk to VMDK.
 {|
-!colspan="2"| Function !! Arguments !! Return Value !! Notes
+!colspan="2"| Function !! Return Value !! Notes
 |-
 !colspan="2"| accepts || sourceImageType, destImageType || boolean || Checks if this converter applies to the given sourceType and destType
 |-
