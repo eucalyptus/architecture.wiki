@@ -201,11 +201,13 @@ These are scripts which execute within a running instance and perform sanity che
 {|
 !colspan="2"| Function !! Return Value !! Notes
 |-
-!colspan="2"| accepts || platform || boolean || Checks if this validator applies to the given platform and os pair
+!colspan="2"| accepts(platform) || boolean || Checks if this validator applies to the given platform and os pair
 |-
 | &nbsp; !! platform || Enum || Describing the operating system, either '''linux''', '''windows''', '''unknown'''
 |-
-!colspan="2"| validate || none || String || Performs a single test and fails with a descriptive exception when there is an error.  Returns a String describing the check which was performed when it succeeds. Note: it is '''not''' an error for a validator to be run against an unsupported flavor of the platform type:  This case should be indicated by a human readable message stating the mismatch of expectations (e.g., "Expected RHEL/CentOS or 5.x/6.x, but failed to find /etc/redhat-version")
+!colspan="2"| validate(host) || none || String || Performs the suite of validation tests for the image mounted at imageMountPath.  This method fails with a descriptive exception when there is an error.  Returns a String describing the check which was performed when it succeeds.  Note: it is '''not''' an error for a validator to be run against an unsupported flavor of the platform type:  This case should be indicated by a human readable message stating the mismatch of expectations (e.g., "Expected RHEL/CentOS or 5.x/6.x, but failed to find /etc/redhat-version")
+|-
+| &nbsp; !! host || String || Host address for the instance against which to perform tests
 |-
 | &nbsp;
 ! exceptions 
