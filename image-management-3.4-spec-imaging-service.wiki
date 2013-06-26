@@ -342,8 +342,7 @@ These operations are endpoints different image conversion workflows which are us
 | &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp;
 |}
 
-= References =
-'<references />
+= Test Plan =
 
 ----
 [[tag:rls-3.4]]

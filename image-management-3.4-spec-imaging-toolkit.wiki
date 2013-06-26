@@ -22,13 +22,6 @@ A collection of utilities in several classes (detailed below) that, when compose
 ! '[[#Bundlers|Bundlers]] || This is the mechanism used for bundling/unbundling images which are stored in the object store.
 |}
 
-== Ansible ==
-A quick investigation indicates that it may be possible to express the orchestration of the image toolkit operations as an ansible playbook.  That is, it has the following attributes:
-# Small and sensible set of dependencies (yaml and jinja2)
-# Support for nested playbooks:  this is necessary so that the service implementation may execute the leaves of the validation/conversion/runtime-validation/crypt stages piecemeal.
-# Support for operating on a chroot'd image <ref>Ansible chroot support: https://github.com/mmoya/ansible/commit/9a493ef3881ba1153a1894c6fb19a5a54da24183</ref> (verified present in the 1.2 release; which is current)
-# Supports instrumentation of playbook execution to through callbacks to allow externalizing execution state <ref>Ansible Callback Plugins: https://github.com/ansible/ansible/blob/devel/lib/ansible/callback_plugins/noop.py</ref>
-
 == Mounters ==
 These which are able to mount a particular disk image type.
 # Raw disk:  this is the most important one.
@@ -187,8 +180,7 @@ This is the mechanism used for bundling and unbundling of images.  Today the imp
 |}
 
 
-= References =
-'<references />
+= Test Plan =
 
 ----
 [[tag:rls-3.4]]

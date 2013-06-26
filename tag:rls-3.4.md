@@ -17,6 +17,7 @@
  * [[image management 3.4 spec imaging service]]
  * [[image management 3.4 spec imaging toolkit]]
  * [[image management 3.4 spec instance import tools]]
+ * [[image management 3.4 spec workflow declaration]]
  * [[monitoring 3.4 spec]]
  * [[networking 3.4 spec]]
  * [[reporting 3.4 spec]]
