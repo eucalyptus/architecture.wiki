@@ -170,69 +170,46 @@ Describing the destination image type
 == Instance Validators ==
 These are scripts which execute within a running instance and perform sanity checks before an imported instance is returned to the user.
 {|
-! Function !! Arguments !! Return Value !! Notes
+!colspan="2"| Function !! Return Value !! Notes
 |-
-! accepts || platform || boolean || Checks if this validator applies to the given platform and os pair
+!colspan="2"| accepts || platform || boolean || Checks if this validator applies to the given platform and os pair
 |-
 | &nbsp; !! platform || Enum || Describing the operating system, either '''linux''', '''windows''', '''unknown'''
 |-
-| &nbsp; || &nbsp; || &nbsp; || &nbsp;
+!colspan="2"| validate || none || String || Performs a single test and fails with a descriptive exception when there is an error.  Returns a String describing the check which was performed when it succeeds. Note: it is '''not''' an error for a validator to be run against an unsupported flavor of the platform type:  This case should be indicated by a human readable message stating the mismatch of expectations (e.g., "Expected RHEL/CentOS or 5.x/6.x, but failed to find /etc/redhat-version")
 |-
-! validate || none || String || Performs a single test and fails with a descriptive exception when there is an error.  Returns a String describing the check which was performed when it succeeds. Note: it is '''not''' an error for a validator to be run against an unsupported flavor of the platform type:  This case should be indicated by a human readable message stating the mismatch of expectations (e.g., "Expected RHEL/CentOS or 5.x/6.x, but failed to find /etc/redhat-version")
-|-
-| &nbsp; !! exceptions || TBD || Occur when the tool fails (and the exception clarifies the reason) or when a failure occurs for any other reason (in which case ''at least'' the context of the failure is reported if no further information is available).
-|-
-| &nbsp; || &nbsp; || &nbsp; || &nbsp;
-|-
-! optional || none || boolean || Returns true if the validator is optional.  If it is optional, errors which occur when invoking '''validate''' are treated as warnings:  They are recorded and reported to the user, but the image management process continues
+| &nbsp;
+! exceptions 
+|colspan="2"| Occur when the tool fails (and the exception clarifies the reason) or when a failure occurs for any other reason (in which case ''at least'' the context of the failure is reported if no further information is available).
 |}
 
-== Crypt ==
-This is the mechanism used for encrypting and decrypting images.  Today the implementation is singular, but will be handled here as if multiplicity existed.  This should be understood as meaning the same mechanism be used to orchestrate the encrypt/decrypt actions and they are not embedded in the service or image toolkit implementation.   That is, their execution is expressed as part of the workflow.
-{|
-! Function !! Arguments !! Return Value !! Notes
-|-
-! accepts || sourceCryptType, destCryptType || boolean || Checks if this encrypt/decrypt script applies to the given sourceCryptType and destCryptType encryption types.  One of sourceCryptType and destCryptType is necessarily "none" -- that is, not encrypted.
-|-
-| &nbsp; !! sourceCryptType || String || Describing the source encryption type; possible "none"
-|-
-| &nbsp; !! destCryptType || String || Describing the destination encryption type; possible "none"
-|-
-| &nbsp; !! exceptions || TBD || Exceptions must only occur when the tool determines that it ''should'' be performing the but knows apriori that the resources required are not available (e.g., disk space).  A failure of assumptions in the '''accepts''' method (e.g., missing dependencies) must never result in throwing an exception; it should return false.
-|-
-| &nbsp; || &nbsp; || &nbsp; || &nbsp;
-|-
-! crypt || sourceCryptType, destCryptType, sourceFilePath, destFilePath || String || Performs the conversion of sourceFilePath, encrypted as sourceCryptType, and de/encrypts it to destFilePath as appropriate for destCryptType
-|-
-| &nbsp; !! sourceCryptType || String || Describing the source image encryption type
-|-
-| &nbsp; !! destCryptType || String || Describing the destination image encryption type
-|-
-| &nbsp; !! exceptions || TBD || Exceptions occur when the tool fails (and the exception clarifies the reason) or when a failure occurs for any other reason (in which case ''at least'' the context of the failure is reported if no further information is available).
-|}
 
 == Bundlers ==
 This is the mechanism used for bundling and unbundling of images.  Today the implementation is singular, but will be handled here as if multiplicity existed.  This should be understood as meaning the same mechanism be used to orchestrate the bundling/unbundling actions and they are not embedded in the service or image toolkit implementation.  That is, their execution is expressed as part of the workflow.
 {|
-! Function !! Arguments !! Return Value !! Notes
+!colspan="2"| Function !! Return Value !! Notes
 |-
-! accepts || sourceCryptType, destCryptType || boolean || Checks if this encrypt/decrypt script applies to the given sourceCryptType and destCryptType encryption types.  One of sourceCryptType and destCryptType is necessarily "none" -- that is, not encrypted.
+!colspan="2"| accepts(bundleType,sourceFilePath, destFilePath) || boolean || Checks if this encrypt/decrypt script applies to the given sourceCryptType and destCryptType encryption types.  One of sourceCryptType and destCryptType is necessarily "none" -- that is, not encrypted.
 |-
 | &nbsp; !! sourceCryptType || String || Describing the source encryption type; possible "none"
 |-
 | &nbsp; !! destCryptType || String || Describing the destination encryption type; possible "none"
 |-
-| &nbsp; !! exceptions || TBD || Exceptions must only occur when the tool determines that it ''should'' be performing the but knows apriori that the resources required are not available (e.g., disk space).  A failure of assumptions in the '''accepts''' method (e.g., missing dependencies) must never result in throwing an exception; it should return false.
+| &nbsp;
+! exceptions 
+|colspan="2"| Exceptions must only occur when the tool determines that it ''should'' be performing the but knows apriori that the resources required are not available (e.g., disk space).  A failure of assumptions in the '''accepts''' method (e.g., missing dependencies) must never result in throwing an exception; it should return false.
 |-
-| &nbsp; || &nbsp; || &nbsp; || &nbsp;
+!colspan="2"| bundle(bundleType,sourceFilePath, destFilePath) || String || Bundles or unbundlesthe given sourceFilePath into destFilePath according to bundling kind bundleType
 |-
-! crypt || sourceCryptType, destCryptType, sourceFilePath, destFilePath || String || Performs the conversion of sourceFilePath, encrypted as sourceCryptType, and de/encrypts it to destFilePath as appropriate for destCryptType
+| &nbsp; !! bundleType || String || Describing the kind of bundle to create or unbundle
 |-
-| &nbsp; !! sourceCryptType || String || Describing the source image encryption type
+| &nbsp; !! sourceFilePath || String || Describing the source image or bundle location
 |-
-| &nbsp; !! destCryptType || String || Describing the destination image encryption type
+| &nbsp; !! destFilePath || String || Describing the destination image or bundle location
 |-
-| &nbsp; !! exceptions || TBD || Exceptions occur when the tool fails (and the exception clarifies the reason) or when a failure occurs for any other reason (in which case ''at least'' the context of the failure is reported if no further information is available).
+| &nbsp;
+! exceptions 
+|colspan="2"| Exceptions occur when the tool fails (and the exception clarifies the reason) or when a failure occurs for any other reason (in which case ''at least'' the context of the failure is reported if no further information is available).
 |}
 
 
