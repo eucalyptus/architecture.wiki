@@ -17,31 +17,49 @@ The flow of information for storing state:
 ## ''Proxool'': managed connection pools; one pool per component.
 ## ''HA-JDBC'': JDBC-level transaction replication; wraps multiple JDBC connections and replicates updates, synchronizes databases on join/leave.
 ## ''JGroups'': group membership system; used to manage host memebership and triggers JDBC connection activation/deactivation and synchronization.
-# ''Postgres'': two hosts manage pgsql processes.  They configured and managed by the stack.  Their state is monitored.
+# Finally, data is stored in ''Postgres'': two hosts manage pgsql processes.  They configured and managed by the stack.  Their state is monitored.
 
 == ORM: Hibernate ==
 Eucalyptus manages Hibernate EntityManagers for each component.
+=== Configuration ===
+* [[persistence-3.4-setup_persistence.groovy]]
 
 == Caching: Infinispan/TreeCache ==
-Each component has a corresponding object and query cache region.
+Each component has a corresponding object and query cache region.  The cache is configured to be ''TRANSACTION'' per the JPA specification.
+
+=== Configuration ===
+* [[persistence-3.4-setup_persistence.groovy]]
 
 == Connection pooling: Proxool ==
-Each component has a corresponding pool of JDBC connections.
+Each component has a corresponding pool of JDBC connections.  The pool has a number of parameters which determine how it reacts to usage and manages its connections.
+* Min/max/simultaneous build
+* House keeping
+=== Configuration ===
+* [[persistence-3.4-setup_dbpool.groovy]]
+
 
 == Replication: HA-JDBC ==
-Each pooled JDBC is a wrapper of (up to) two underlying JDBC connections.  
+Each pooled JDBC is a wrapper of (up to) two underlying JDBC connections and a shared JDBC metadata cache.  All operations are performed as a 
+
+=== Configuration ===
+* [[persistence-3.4-setup_dbpool.groovy]]
+
 
 == Membership: JGroups ==
 Synchronization of databases occurs when a change in group membership occurs:
+=== Configuration ===
+* [[persistence-3.4-setup_membership.groovy]]
 === DB host joins ===
 === DB host leaves ===
 
 == RDBMS: PostgreSQL ==
 Each component has a database cluster 
-[[persistence-3.4-postgresql.conf]]
+=== Configuration ===
+* [[persistence-3.4-postgresql.conf]]
+* [[persistence-3.4-setup_db.groovy]]
 
 == Schema ==
-[[persistence-3.4-eucalyptus.sql]]
+* [[persistence-3.4-eucalyptus.sql]]
 
 ----
 [[tag:rls-3.4]]
