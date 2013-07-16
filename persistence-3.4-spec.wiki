@@ -1,9 +1,35 @@
 = Persistence =
+Eucalyptus consists of a collection of ''components'' which are web services implementations of AWS services like EC2, S3, etc.  
+
 == Overview ==
+The services use a common persistence stack for storing data in a replicated RDBMS.  The stack consists of object relation mapping (using Hibernate's JPA implementation), distributed caching (infinispan/TreeCache, depending on version), connection pooling (Proxool), distributed connection management (jgroups), and application level transaction replication (HA-JDBC).  Persistence is done exclusively using JPA -- use of native SQL is disallowed in the services.  
+
+Each service has its own database cluster, cache region, and connection pool.  The system manages the setup and teardown of connections as well as the synchronization of databases when a database host joins or leaves the system.
+
+=== Persistence Stack ===
+The flow of information for storing state:
+# ''JPA'' annotated entities contain metadata defining the object-relational mapping
+# The application begins a ''JPA EntityTransaction'' managed by Hibernate
+# A ''Hibernate EntityManager'' manages the transaction against a hierarchy of caches
+## ''L1-cache'': a local object cache; one cache per session.
+## ''L2-cache/Infinispan'': a replicated object and query cache; one cache region per component.
+# The final execution against the RDBMS happens using a managed JDBC connection:
+## ''Proxool'': managed connection pools; one pool per component.
+## ''HA-JDBC'': JDBC-level transaction replication; wraps multiple JDBC connections and replicates updates, synchronizes databases on join/leave.
+## ''JGroups'': group membership system; used to manage host memebership and triggers JDBC connection activation/deactivation and synchronization.
+# 
+
 == ORM: Hibernate ==
+Eucalyptus manages Hibernate EntityManagers for each component 
+
+
 == Caching: Infinispan/TreeCache ==
 == Connection pooling: Proxool ==
 == Replication: HA-JDBC ==
+== Membership: JGroups ==
+Synchronization of databases occurs when a change in group membership occurs:
+=== DB host joins ===
+=== DB host leaves ===
 == RDBMS: PostgreSQL ==
 
 ----
