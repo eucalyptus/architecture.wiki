@@ -22,6 +22,7 @@ The flow of information for storing state:
 == ORM: Hibernate ==
 Eucalyptus manages Hibernate EntityManagers for each component.
 === Configuration ===
+* [[persistence-3.4-setup_persistence-groovy]]
 ```groovy
 default_hiber_config = [
       'hibernate.archive.autodetection': 'jar, class, hbm',
@@ -64,19 +65,18 @@ default_hiber_config = [
         'hibernate.cache.use_structured_entries': 'true',
       ]
 ```
-* [[persistence-3.4-setup_persistence-groovy.wiki]]
 
 == Caching: Infinispan/TreeCache ==
 Each component has a corresponding object and query cache region.  The cache is configured to be '''TRANSACTIONAL''' per the JPA specification.
 === Configuration ===
-* [[persistence-3.4-setup_persistence-groovy.wiki]]
+* [[persistence-3.4-setup_persistence-groovy]]
 
 == Connection pooling: Proxool ==
 Each component has a corresponding pool of JDBC connections.  The pool has a number of parameters which determine how it reacts to usage and manages its connections.
 * Min/max/simultaneous build
 * House keeping
 === Configuration ===
-* [[persistence-3.4-setup_dbpool-groovy.wiki|setup_dbpool-groovy.wiki]]
+* [[persistence-3.4-setup_dbpool-groovy|setup_dbpool-groovy]]
 ```groovy
 default_pool_props = [
       'proxool.simultaneous-build-throttle': '32',
@@ -97,18 +97,18 @@ default_pool_props = [
 == Replication: HA-JDBC ==
 Each pooled JDBC is a wrapper of (up to) two underlying JDBC connections and a shared JDBC metadata cache.  All operations are performed as a 
 === Configuration ===
-* [[persistence-3.4-setup_dbpool-groovy.wiki]]
+* [[persistence-3.4-setup_dbpool-groovy]]
 
 == Membership: JGroups ==
 Synchronization of databases occurs when a change in group membership occurs:
 === Configuration ===
-* [[persistence-3.4-setup_membership-groovy.wiki]]
+* [[persistence-3.4-setup_membership-groovy]]
 
 == RDBMS: PostgreSQL ==
 Each component has a database cluster.
 === Configuration ===
-* [[persistence-3.4-postgresql-conf.wiki]]
-* [[persistence-3.4-setup_db-groovy.wiki]]
+* [[persistence-3.4-postgresql-conf]]
+* [[persistence-3.4-setup_db-groovy]]
 
 == Current System Schema ==
 * [[persistence-3.4-eucalyptus-sql]]
