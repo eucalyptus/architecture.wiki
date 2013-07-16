@@ -111,7 +111,7 @@ Each component has a database cluster.
 * [[persistence-3.4-setup_db.groovy]]
 
 == Current System Schema ==
-* [[persistence-3.4-eucalyptus.sql]]
+* [[persistence-3.4-eucalyptus-sql]]
 
 ----
 [[tag:rls-3.4]]
