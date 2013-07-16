@@ -4,7 +4,7 @@ Eucalyptus consists of a collection of ''components'' which are web services imp
 == Overview ==
 The services use a common persistence stack for storing data in a replicated RDBMS.  The stack consists of object relation mapping (using Hibernate's JPA implementation), distributed caching (infinispan/TreeCache, depending on version), connection pooling (Proxool), distributed connection management (jgroups), and application level transaction replication (HA-JDBC).  Persistence is done exclusively using JPA -- use of native SQL is disallowed in the services.  
 
-Each service has its own database cluster, cache region, and connection pool.  The system manages the setup and teardown of connections as well as the synchronization of databases when a database host joins or leaves the system.
+Each service has its own database cluster, cache region, and connection pool.  The system manages the setup and teardown of connections as well as the synchronization of databases when a database host joins or leaves the system.  Use of a database is scoped to the service's own database cluster -- using the database/persistence for communication or data sharing between services is disallowed.
 
 === Persistence Stack ===
 The flow of information for storing state:
@@ -17,20 +17,31 @@ The flow of information for storing state:
 ## ''Proxool'': managed connection pools; one pool per component.
 ## ''HA-JDBC'': JDBC-level transaction replication; wraps multiple JDBC connections and replicates updates, synchronizes databases on join/leave.
 ## ''JGroups'': group membership system; used to manage host memebership and triggers JDBC connection activation/deactivation and synchronization.
-# 
+# ''Postgres'': two hosts manage pgsql processes.  They configured and managed by the stack.  Their state is monitored.
 
 == ORM: Hibernate ==
-Eucalyptus manages Hibernate EntityManagers for each component 
-
+Eucalyptus manages Hibernate EntityManagers for each component.
 
 == Caching: Infinispan/TreeCache ==
+Each component has a corresponding object and query cache region.
+
 == Connection pooling: Proxool ==
+Each component has a corresponding pool of JDBC connections.
+
 == Replication: HA-JDBC ==
+Each pooled JDBC is a wrapper of (up to) two underlying JDBC connections.  
+
 == Membership: JGroups ==
 Synchronization of databases occurs when a change in group membership occurs:
 === DB host joins ===
 === DB host leaves ===
+
 == RDBMS: PostgreSQL ==
+Each component has a database cluster 
+[[persistence-3.4-postgresql.conf]]
+
+== Schema ==
+[[persistence-3.4-eucalyptus.sql]]
 
 ----
 [[tag:rls-3.4]]
