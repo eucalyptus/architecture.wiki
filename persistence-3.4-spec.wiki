@@ -20,24 +20,25 @@ The flow of information for storing state:
 # Finally, data is stored in '''Postgres''': two hosts manage pgsql processes.  They configured and managed by the stack.  Their state is monitored.
 
 == ORM: Hibernate ==
-Eucalyptus manages Hibernate EntityManagers for each component.
+Eucalyptus manages Hibernate EntityManagers for each component.  An EntityManager orchestrate JPA EntityTransactions.  This includes JTA transaction management, JPA object relation mapping based on entity annotations, L1 and L2 cache management, and finally execution of transactions using JDBC. MVCC is used across the persistence layers.
 
 == Caching: Infinispan/TreeCache ==
-Each component has a corresponding object and query cache region.  The cache is configured to be '''TRANSACTIONAL''' per the JPA specification.
+Each component has a corresponding object and query cache region.  The cache is configured to be '''TRANSACTIONAL''' per the JPA specification.  The cache is distributed and replicated synchronously among all the java hosts in a Eucalyptus deployment.
 
 == Connection pooling: Proxool ==
-Each component has a corresponding pool of JDBC connections.  The pool has a number of parameters which determine how it reacts to usage and manages its connections.
-* Min/max/simultaneous build
-* House keeping
+Each component has a corresponding pool of JDBC connections.  The pool has a [[persistence-3.4-spec#proxool|number of parameters]] which determine how it reacts to usage and manages its connections.  Every connection is also health-checked.
 
 == Replication: HA-JDBC ==
-Each pooled JDBC is a wrapper of (up to) two underlying JDBC connections and a shared JDBC metadata cache.  All operations are performed as a 
+Each pooled JDBC connection is a wrapper of (up to) two underlying JDBC connections and a shared JDBC metadata cache.  There are a [[persistence-3.4-spec#proxool|number of parameters]] determining the behaviour of each connection.  HA-JDBC wrapped connections perform replicated writes and round-robin reads.  When a new database host joins the system there is an ''activation'' of the host which is performed on each of the connections pooled in Proxool.  During activation, the newly added host will perform a full database synchronization from any previously existing database w/in the system.
 
 == Membership: JGroups ==
-Synchronization of databases occurs when a change in group membership occurs:
+When a Eucalyptus host which runs a database joins, leaves, or crashes out of the system two kinds of things happen:
+# Reconfiguration of all the HA-JDBC connections to only reference the DB hosts in the system.
+# Synchronization of data when a DB host re-enters the system based on the state in the databases present before the join occurred.
+A database host joining the system is a stop-the-world event:  Each host will wait until the databases are synchronized before proceeding.  At that point every host has also activated the newly arrived has been activated in all the existing HA-JDBC connections.
 
 == RDBMS: PostgreSQL ==
-Each component has a database cluster.
+Each component has a database cluster.  The configuration of postgresql and management of the server process lifecycle is handled by Eucalyptus.  The process is started as part of bootstrap and monitored during runtime.  The state of the process is reflected in the health and status that is reported in the system (in part through JGroups).  Should a DB host stop running the postgresql process it has effectively parted from the system.
 
 = Current Schema Example =
 * [[persistence-3.4-eucalyptus-sql|pg_dumpall of schemas]]
