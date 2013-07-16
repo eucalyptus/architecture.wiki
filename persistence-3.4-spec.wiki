@@ -47,7 +47,7 @@ Each component has a database cluster.
 * Proxool: [[persistence-3.4-setup_dbpool-groovy|setup_dbpool.groovy]]
 * JGroups: [[persistence-3.4-setup_membership-groovy|setup_membership.groovy]]
 * Postgres: [[persistence-3.4-setup_db-groovy|setup_db.groovy]], [[persistence-3.4-postgresql-conf|postgresql.conf]]
-* HA-JDBC: [[#ha-jdbc|ha_jdbc_cloud.xml]]
+* HA-JDBC: [[persistence-3.4-spec#ha-jdbc|ha_jdbc_cloud.xml]]
 
 == Hibernate ==
 ```groovy
