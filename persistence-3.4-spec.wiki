@@ -6,7 +6,7 @@ The services use a common persistence stack for storing data in a replicated RDB
 
 Each service has its own database cluster, cache region, and connection pool.  The system manages the setup and teardown of connections as well as the synchronization of databases when a database host joins or leaves the system.  Use of a database is scoped to the service's own database cluster -- using the database/persistence for communication or data sharing between services is disallowed.
 
-=== Persistence Stack ===
+= Persistence Stack =
 The flow of information for storing state:
 # '''JPA''' annotated entities contain metadata defining the object-relational mapping
 # The application begins a '''JPA EntityTransaction''' managed by Hibernate
@@ -21,8 +21,35 @@ The flow of information for storing state:
 
 == ORM: Hibernate ==
 Eucalyptus manages Hibernate EntityManagers for each component.
-=== Configuration ===
-* [[persistence-3.4-setup_persistence-groovy]]
+
+== Caching: Infinispan/TreeCache ==
+Each component has a corresponding object and query cache region.  The cache is configured to be '''TRANSACTIONAL''' per the JPA specification.
+
+== Connection pooling: Proxool ==
+Each component has a corresponding pool of JDBC connections.  The pool has a number of parameters which determine how it reacts to usage and manages its connections.
+* Min/max/simultaneous build
+* House keeping
+
+== Replication: HA-JDBC ==
+Each pooled JDBC is a wrapper of (up to) two underlying JDBC connections and a shared JDBC metadata cache.  All operations are performed as a 
+
+== Membership: JGroups ==
+Synchronization of databases occurs when a change in group membership occurs:
+
+== RDBMS: PostgreSQL ==
+Each component has a database cluster.
+
+= Current Schema Example =
+* [[persistence-3.4-eucalyptus-sql|pg_dumpall of schemas]]
+
+= Configuration Examples =
+* Hibernate: [[persistence-3.4-setup_persistence-groovy|setup_persistence.groovy]]
+* Proxool: [[persistence-3.4-setup_dbpool-groovy|setup_dbpool.groovy]]
+* JGroups: [[persistence-3.4-setup_membership-groovy|setup_membership.groovy]]
+* Postgres: [[persistence-3.4-setup_db-groovy|setup_db.groovy]], [[persistence-3.4-postgresql-conf|postgresql.conf]]
+* HA-JDBC: [[#ha-jdbc|ha_jdbc_cloud.xml]]
+
+== Hibernate ==
 ```groovy
 default_hiber_config = [
       'hibernate.archive.autodetection': 'jar, class, hbm',
@@ -65,18 +92,7 @@ default_hiber_config = [
         'hibernate.cache.use_structured_entries': 'true',
       ]
 ```
-
-== Caching: Infinispan/TreeCache ==
-Each component has a corresponding object and query cache region.  The cache is configured to be '''TRANSACTIONAL''' per the JPA specification.
-=== Configuration ===
-* [[persistence-3.4-setup_persistence-groovy]]
-
-== Connection pooling: Proxool ==
-Each component has a corresponding pool of JDBC connections.  The pool has a number of parameters which determine how it reacts to usage and manages its connections.
-* Min/max/simultaneous build
-* House keeping
-=== Configuration ===
-* [[persistence-3.4-setup_dbpool-groovy|setup_dbpool-groovy]]
+== Proxool ==
 ```groovy
 default_pool_props = [
       'proxool.simultaneous-build-throttle': '32',
@@ -92,26 +108,30 @@ default_pool_props = [
       'password': db_pass,
     ]
 ```
-
-
-== Replication: HA-JDBC ==
-Each pooled JDBC is a wrapper of (up to) two underlying JDBC connections and a shared JDBC metadata cache.  All operations are performed as a 
-=== Configuration ===
-* [[persistence-3.4-setup_dbpool-groovy]]
-
-== Membership: JGroups ==
-Synchronization of databases occurs when a change in group membership occurs:
-=== Configuration ===
-* [[persistence-3.4-setup_membership-groovy]]
-
-== RDBMS: PostgreSQL ==
-Each component has a database cluster.
-=== Configuration ===
-* [[persistence-3.4-postgresql-conf]]
-* [[persistence-3.4-setup_db-groovy]]
-
-== Current System Schema ==
-* [[persistence-3.4-eucalyptus-sql]]
-
+== HA-JDBC ==
+```xml
+<?xml version="1.0"?>
+<ha-jdbc>
+  <sync id="full" class="com.eucalyptus.bootstrap.Databases$FullSynchronizationStrategy">
+    <property name="fetchSize">1000</property>
+    <property name="maxBatchSize">1000</property>
+  </sync>
+  <sync id="passive" class="com.eucalyptus.bootstrap.Databases$PassiveSynchronizationStrategy"/>
+  <cluster balancer="simple" default-sync="passive" dialect="postgresql" meta-data-cache="none" transaction-mode="serial" failure-detect-schedule="0/15 * * ? * *" eval-current-date="true" eval-current-time="true" eval-current-timestamp="true" eval-rand="true">
+    <database id="10.111.5.85" local="true">
+      <driver>org.postgresql.Driver</driver>
+      <url>jdbc:postgresql://10.111.5.85:8777/eucalyptus_cloud?ssl=true&amp;sslfactory=com.eucalyptus.postgresql.PostgreSQLSSLSocketFactory</url>
+      <user>eucalyptus</user>
+      <password>73b3d009bb28c7f8d45781c076a949fbb78ef44c5e84f8cd0524422acd923741b0144b2409cc74d5563e95749909130b8bf36d560de74a8fc0539e4b0bde0edaccd066f0572412aa0a85c290f530bbe2b22bc9264efe51532db6bf85a2b6ad13717723e21b4a486ff3f60e2ceafda4b2632e19c7a01f87bb9572bfe8e6f90bf8f6ddd39efedfaea3f964e1e4acbdbaa3728e80bc1136ea84b97d04b9c036567d7417f6efa7e945a033a786d5fccec8f6710acde905ffd1ea010711b9ae0aa71112440b060f1ea57c29f059bb8994d9c2cf4a1fe3cff5dc26282ecf3c0158c211dfdc57392993630795ea3d3446e47390603b2a51be293a3371f145df06d6d40b</password>
+    </database>
+    <database id="10.111.5.84" weight="100">
+      <driver>org.postgresql.Driver</driver>
+      <url>jdbc:postgresql://10.111.5.84:8777/eucalyptus_cloud?ssl=true&amp;sslfactory=com.eucalyptus.postgresql.PostgreSQLSSLSocketFactory</url>
+      <user>eucalyptus</user>
+      <password>73b3d009bb28c7f8d45781c076a949fbb78ef44c5e84f8cd0524422acd923741b0144b2409cc74d5563e95749909130b8bf36d560de74a8fc0539e4b0bde0edaccd066f0572412aa0a85c290f530bbe2b22bc9264efe51532db6bf85a2b6ad13717723e21b4a486ff3f60e2ceafda4b2632e19c7a01f87bb9572bfe8e6f90bf8f6ddd39efedfaea3f964e1e4acbdbaa3728e80bc1136ea84b97d04b9c036567d7417f6efa7e945a033a786d5fccec8f6710acde905ffd1ea010711b9ae0aa71112440b060f1ea57c29f059bb8994d9c2cf4a1fe3cff5dc26282ecf3c0158c211dfdc57392993630795ea3d3446e47390603b2a51be293a3371f145df06d6d40b</password>
+    </database>
+  </cluster>
+</ha-jdbc>
+```
 ----
 [[tag:rls-3.4]]
