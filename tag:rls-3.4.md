@@ -23,6 +23,7 @@
  * [[image management 3.4 spec workflow declaration]]
  * [[monitoring 3.4 spec]]
  * [[networking 3.4 spec]]
+ * [[persistence 3.4 spec]]
  * [[reporting 3.4 spec]]
  * [[selinux 3.4 spec]]
  * [[upgrade 3.4 spec]]
