@@ -12,12 +12,14 @@
 | '''not''' <code>*.${system.dns.dnsdomain}</code>
 | hi
 |-
-! '[[#split-horizon-resolver|Split Horizon Resolver]] || 
+! '[[#split-horizon-resolver|Split Horizon Resolver]] 
 | '''not''' <code>*.${system.dns.dnsdomain}</code>
 | hi
 |-
-! '[[#instance-data-resolver|instance-data Resolver]] || 
-| '''not''' <code>*.${system.dns.dnsdomain}</code>
+! '[[#instance-data-resolver|instance-data Resolver]] 
+| <code>instance-data</code>
+ <code>instance-data.internal</code>
+ <code>instance-data.${cloud.vmstate.instance_subdomain}.internal</code>
 | hi
 |}
 
@@ -27,6 +29,8 @@
 == Recursive Resolver ==
 == Split Horizon Resolver ==
 == instance-data Resolver ==
+* Responds to:  
+=== A ===
 ```bash
 root@euca-1-106-32-141:~# dig A instance-data
 169.254.169.254
@@ -36,6 +40,9 @@ Address: 10.111.1.66#53
 Aliases: 
 
 instance-data has address 169.254.169.254
+```
+=== PTR ===
+```bash
 root@euca-1-106-32-141:~# dig PTR 169.254.169.254
 ;; Warning: query response not set
 Using domain server:
