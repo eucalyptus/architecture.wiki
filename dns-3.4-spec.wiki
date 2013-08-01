@@ -18,8 +18,8 @@
 |-
 ! '[[#instance-data-resolver|instance-data Resolver]] 
 | <code>instance-data</code>
- <code>instance-data.internal</code>
- <code>instance-data.${cloud.vmstate.instance_subdomain}.internal</code>
+<code>instance-data.internal</code>
+<code>instance-data.${cloud.vmstate.instance_subdomain}.internal</code>
 | hi
 |}
 
