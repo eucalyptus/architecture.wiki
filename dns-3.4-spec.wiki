@@ -1,4 +1,50 @@
 = DNS =
+
+== DNS Types ==
+{|
++ Type || Responds To || Description
+|-
+! '[[#service-component-resolver|Service/Component Resolver]] 
+| <code>${component.name()}.${system.dns.dnsdomain}</code> 
+| Resolves the address of the currently ENABLED service indicated by the first label in the request.
+|-
+! '[[#recursive-resolver|Recursive Resolver]] 
+| '''not''' <code>*.${system.dns.dnsdomain}</code>
+| hi
+|-
+! '[[#split-horizon-resolver|Split Horizon Resolver]] || 
+| '''not''' <code>*.${system.dns.dnsdomain}</code>
+| hi
+|-
+! '[[#instance-data-resolver|instance-data Resolver]] || 
+| '''not''' <code>*.${system.dns.dnsdomain}</code>
+| hi
+|}
+
+
+== Service/Component Resolver ==
+* Eac
+== Recursive Resolver ==
+== Split Horizon Resolver ==
+== instance-data Resolver ==
+```bash
+root@euca-1-106-32-141:~# dig A instance-data
+169.254.169.254
+Using domain server:
+Name: 10.111.1.66
+Address: 10.111.1.66#53
+Aliases: 
+
+instance-data has address 169.254.169.254
+root@euca-1-106-32-141:~# dig PTR 169.254.169.254
+;; Warning: query response not set
+Using domain server:
+Name: 10.111.1.66
+Address: 10.111.1.66#53
+Aliases: 
+
+254.169.254.169.in-addr.arpa domain name pointer instance-data.
+```
 * Support for 'instance-data' A record
 * Fix to service name resolution
 * Support for round-robin DNS for active-active services
