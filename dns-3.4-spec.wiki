@@ -1,5 +1,36 @@
 = DNS =
 
+== Setup Steps ==
+```bash
+# Set the nameserveraddress given out to instances to be the same as the CLC
+# THIS IS NOT RIGHT!
+ clc 17614 > euca-modify-property -p system.dns.nameserveraddress=10.111.1.2
+PROPERTY	system.dns.nameserveraddress	10.111.1.2 was 127.0.0.1
+
+# Set the public facing domain name -- the cloud internal domain is always 'internal'
+ clc 17595 > euca-modify-property -p system.dns.dnsdomain=demo.com
+PROPERTY	system.dns.dnsdomain	demo.com was localhost
+
+# Set the sub-domain name used for instances
+ clc 17597 > euca-modify-property -p cloud.vmstate.instance_subdomain=.instancedomain
+PROPERTY	cloud.vmstate.instance_subdomain	.instancedomain was .eucalyptus
+
+ clc 17610 > euca-modify-property -p bootstrap.webservices.use_dns_delegation=true
+PROPERTY	bootstrap.webservices.use_dns_delegation	true was false
+
+ clc 17610 > euca-modify-property -p bootstrap.webservices.use_instance_dns=true
+PROPERTY	bootstrap.webservices.use_instance_dns	true was false
+
+# All 'true'
+ clc 17599 > euca-describe-properties experimental.dns
+PROPERTY	experimental.dns.enabled	true
+PROPERTY	experimental.dns.instancedata.enabled	true
+PROPERTY	experimental.dns.ns.enabled	true
+PROPERTY	experimental.dns.recursive.enabled	true
+PROPERTY	experimental.dns.services.enabled	true
+PROPERTY	experimental.dns.split_horizon.enabled	true
+```
+
 == DNS Types ==
 {|
 + Type || Responds To || Description
@@ -10,11 +41,12 @@
 |-
 ! '[[#recursive-resolver|Recursive Resolver]] 
 | '''not''' <code>*.${system.dns.dnsdomain}</code>
-| hi
+| Handles resolution of address which are not in domains managed by Eucalyptus.
 |-
 ! '[[#split-horizon-resolver|Split Horizon Resolver]] 
-| '''not''' <code>*.${system.dns.dnsdomain}</code>
-| hi
+| <code>euca-(.+{3})-(.+{3})-(.+{3})-(.+{3}).${cloud.vmstate.instance_subdomain}.${system.dns.dnsdomain}</code>
+| <code>euca-(.+{3})-(.+{3})-(.+{3})-(.+{3}).${cloud.vmstate.instance_subdomain}.internal</code>
+| Resolves instance addresses based on the requestor's source address; internal source addresses always get internal ip address responses.
 |-
 ! '[[#instance-data-resolver|instance-data Resolver]] 
 | <code>instance-data</code>
@@ -24,10 +56,21 @@
 |}
 
 
+
+
 == Service/Component Resolver ==
-* Eac
+
 == Recursive Resolver ==
+* Resolves names outside of the eucalyptus controlled domain names
+
 == Split Horizon Resolver ==
+```
+clc 17610 > euca-modify-property -p cloud.vmstate.instance_subdomain=.testing
+```
+```
+root@euca-1-106-32-141:~# dig  euca-10-111-101-129.testing.demo.com +short
+1.106.32.141
+```
 == instance-data Resolver ==
 * Responds to:  
 === A ===
