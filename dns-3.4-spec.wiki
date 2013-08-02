@@ -1,27 +1,10 @@
 = DNS =
 
 == Setup Steps ==
+
+=== Enable Experimental ===
+* Set all the experimental DNS resolvers to be enabled='true'
 ```bash
-# Set the nameserveraddress given out to instances to be the same as the CLC
-# THIS IS NOT RIGHT!
- clc 17614 > euca-modify-property -p system.dns.nameserveraddress=10.111.1.2
-PROPERTY	system.dns.nameserveraddress	10.111.1.2 was 127.0.0.1
-
-# Set the public facing domain name -- the cloud internal domain is always 'internal'
- clc 17595 > euca-modify-property -p system.dns.dnsdomain=demo.com
-PROPERTY	system.dns.dnsdomain	demo.com was localhost
-
-# Set the sub-domain name used for instances
- clc 17597 > euca-modify-property -p cloud.vmstate.instance_subdomain=.instancedomain
-PROPERTY	cloud.vmstate.instance_subdomain	.instancedomain was .eucalyptus
-
- clc 17610 > euca-modify-property -p bootstrap.webservices.use_dns_delegation=true
-PROPERTY	bootstrap.webservices.use_dns_delegation	true was false
-
- clc 17610 > euca-modify-property -p bootstrap.webservices.use_instance_dns=true
-PROPERTY	bootstrap.webservices.use_instance_dns	true was false
-
-# All 'true'
  clc 17599 > euca-describe-properties experimental.dns
 PROPERTY	experimental.dns.enabled	true
 PROPERTY	experimental.dns.instancedata.enabled	true
@@ -29,6 +12,35 @@ PROPERTY	experimental.dns.ns.enabled	true
 PROPERTY	experimental.dns.recursive.enabled	true
 PROPERTY	experimental.dns.services.enabled	true
 PROPERTY	experimental.dns.split_horizon.enabled	true
+```
+
+=== nameserveraddress ===
+* Set the nameserveraddress given out to instances to be the same as the CLC
+```bash
+# THIS IS NOT RIGHT!  The 'nameserveraddress' needs to be dynamic for HA!
+euca-modify-property -p system.dns.nameserveraddress=10.111.1.2
+PROPERTY	system.dns.nameserveraddress	10.111.1.2 was 127.0.0.1
+```
+
+=== System and Instance Domains ===
+* Set the public facing domain name -- the cloud internal domain is always 'internal'
+```bash
+ clc 17595 > euca-modify-property -p system.dns.dnsdomain=DNSDOMAIN.COM
+PROPERTY	system.dns.dnsdomain	DNSDOMAIN.COM was localhost
+```
+* Set the sub-domain name used for instances
+```bash
+ clc 17597 > euca-modify-property -p cloud.vmstate.instance_subdomain=.INSTANCESUBDOMAIN
+PROPERTY	cloud.vmstate.instance_subdomain	.INSTANCESUBDOMAIN was .eucalyptus
+```
+
+=== Enable DNS ===
+```bash
+ clc 17610 > euca-modify-property -p bootstrap.webservices.use_dns_delegation=true
+PROPERTY	bootstrap.webservices.use_dns_delegation	true was false
+
+ clc 17610 > euca-modify-property -p bootstrap.webservices.use_instance_dns=true
+PROPERTY	bootstrap.webservices.use_instance_dns	true was false
 ```
 
 == DNS Types ==
