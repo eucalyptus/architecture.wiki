@@ -6,7 +6,36 @@
 ** '''INSTANCESUBDOMAIN''' is the subdomain used for instance DNS
 ** '''10.111.1.2''' is the example Eucalyptus CLC host
 
+== Evaluation ==
+=== dig ===
+* For evaluation dig is primarily used as it does not have any behaviour -- it only implements the DNS protocol
+* The following can be assumed as the '''dig''' command used throughout
+** '''10.111.1.2''' is the DNS server, when ommitted dig will resort to resolv.conf and use only the first server
+** '''A''' is the query type
+** '''DNSDOMAIN.COM''' is our query domain
+* The rest of the command cleans output
+```bash
+function check() {
+> dig @10.111.1.2 $1 $2 +retries=0 +timeout=1 | awk '/^$/{getline} $2 == "flags:" {print} /^;[^ ;].*A$/ {print} /^[^;][^ ;]/'
+> }
+```
+* The output includes:
+** The flags set on the response
+** The question sent
+** The answers recieved (all sections; answer, additional, and authority)
+```bash
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 0
+;eucalyptus.DNSDOMAIN.COM.	IN	A
+eucalyptus.DNSDOMAIN.COM. 60	IN	A	10.111.1.2
+```
 
+=== ping ===
+* Ping has behaviours which are important to verify work
+** Sends multiple variants of the initial A lookup query (domain searching)
+** Sends PTR requests in order to print the pretty header line
+
+=== host ===
+* Host best reflects the default behaviour of <code>gethostbyname()</code>
 
 == Setup Steps ==
 
@@ -89,31 +118,43 @@ PROPERTY	bootstrap.webservices.use_instance_dns	true was false
 * Component name lookups are:
 ** Global services: <code>${componentId.name()}.DNSDOMAIN.COM</code>
 ** Partitioned services: <code>${componentId.name()}.${partition}.DNSDOMAIN.COM</code>
-
+* This resolver is authoritative
+* Examples of its behaviour can be seen using the following command:
 ```bash
-euca-describe-services --all  | 
-	awk '$3 == "PARTI00" {print $2"."$3".DNSDOMAIN.COM"} $3 != "PARTI00" {print $2".DNSDOMAIN.COM"}' | 
-	sort | uniq | 
-	xargs -i dig @10.111.1.2 A {} +retries=0 +timeout=1 | 
-	sed 's/\t/ /g' | egrep '60\ +.*IN.*A.' | egrep -v '$^|--' 
+euca-describe-services --all  |  
+awk '$3 == "PARTI00" {print $2"."$3".DNSDOMAIN.COM"} $3 != "PARTI00" {print $2".DNSDOMAIN.COM"}' |
+sort | uniq |  
+xargs -i dig @10.111.1.2 A {}  +retries=0 +timeout=1 | 
+awk '/^$/{getline} $2 == "flags:" {print} /^;[^ ;].*A$/ {print}'
+```
 
-autoscaling.DNSDOMAIN.COM. 60 IN A 10.111.1.2
-cloudwatch.DNSDOMAIN.COM. 60 IN A 10.111.1.2
-cluster.PARTI00.DNSDOMAIN.COM. 60 IN A 10.111.1.2
-configuration.DNSDOMAIN.COM. 60 IN A 10.111.1.2
-db.DNSDOMAIN.COM. 60 IN A 10.111.1.2
-dns.DNSDOMAIN.COM. 60 IN A 10.111.1.2
-euare.DNSDOMAIN.COM. 60 IN A 10.111.1.2
-eucalyptus.DNSDOMAIN.COM. 60 IN A 10.111.1.2
-jetty.DNSDOMAIN.COM. 60 IN A 10.111.1.2
-ldap.DNSDOMAIN.COM. 60 IN A 10.111.1.2
-loadbalancing.DNSDOMAIN.COM. 60 IN A 10.111.1.2
-node.PARTI00.DNSDOMAIN.COM. 60 IN A 10.111.1.16
-node.PARTI00.DNSDOMAIN.COM. 60 IN A 10.111.1.66
-notifications.DNSDOMAIN.COM. 60 IN A 10.111.1.2
-storage.PARTI00.DNSDOMAIN.COM. 60 IN A 10.111.1.2
-tokens.DNSDOMAIN.COM. 60 IN A 10.111.1.2
-walrus.DNSDOMAIN.COM. 60 IN A 10.111.1.2
+===== Regular Single Service A Query =====
+	;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 0
+	;autoscaling.DNSDOMAIN.COM.	IN	A
+	autoscaling.DNSDOMAIN.COM. 60	IN	A	10.111.1.2
+
+===== Partitioned Single Service A Query =====
+	;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 0
+	;cluster.PARTI00.DNSDOMAIN.COM.	IN	A
+	cluster.PARTI00.DNSDOMAIN.COM. 60 IN	A	10.111.1.2
+
+===== Partitioned Multiple Service A Query =====
+	;; flags: qr aa rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 0
+	;node.PARTI00.DNSDOMAIN.COM.	IN	A
+	node.PARTI00.DNSDOMAIN.COM. 60	IN	A	10.111.1.66
+	node.PARTI00.DNSDOMAIN.COM. 60	IN	A	10.111.1.16
+
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 0
+;reporting.DNSDOMAIN.COM.	IN	A
+DNSDOMAIN.COM.		604800	IN	SOA	root.DNSDOMAIN.COM. b-02.qa1.eucalyptus-systems.com.DNSDOMAIN.COM. 1 86400 604800 2419200 600
+
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 0
+;storage.PARTI00.DNSDOMAIN.COM.	IN	A
+storage.PARTI00.DNSDOMAIN.COM. 60 IN	A	10.111.1.2
+
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 0
+;walrus.DNSDOMAIN.COM.		IN	A
+walrus.DNSDOMAIN.COM.	60	IN	A	10.111.1.2
 ```
 
 
