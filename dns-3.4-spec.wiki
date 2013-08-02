@@ -16,8 +16,8 @@ PROPERTY	experimental.dns.split_horizon.enabled	true
 
 === nameserveraddress ===
 * Set the nameserveraddress given out to instances to be the same as the CLC
+* ''THIS IS NOT RIGHT!''  The 'nameserveraddress' needs to be dynamic for HA!
 ```bash
-# THIS IS NOT RIGHT!  The 'nameserveraddress' needs to be dynamic for HA!
 euca-modify-property -p system.dns.nameserveraddress=10.111.1.2
 PROPERTY	system.dns.nameserveraddress	10.111.1.2 was 127.0.0.1
 ```
