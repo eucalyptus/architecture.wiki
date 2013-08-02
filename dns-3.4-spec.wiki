@@ -169,6 +169,48 @@ DNSDOMAIN.COM.		604800	IN	SOA	root.DNSDOMAIN.COM. b-02.qa1.eucalyptus-systems.co
 
 == Recursive Resolver ==
 * Resolves names outside of the eucalyptus controlled domain names
+** Never resolves names which are in a system controlled subdomain
+** Never reverse-resolves addresses which are controlled by the system
+* Example of lookups against '''facebook.com'''
+```bash
+root@euca-1-109-165-29:~# for f in A AAAA TXT MX NS SOA ; do dig +nocmd $f facebook.com +noall +stats +answer ; done
+facebook.com.		473	IN	A	173.252.110.27
+;; Query time: 64 msec
+;; SERVER: 10.111.1.2#53(10.111.1.2)
+;; WHEN: Fri Aug  2 04:58:05 2013
+;; MSG SIZE  rcvd: 113
+
+facebook.com.		874	IN	AAAA	2a03:2880:2110:df07:face:b00c:0:1
+;; Query time: 61 msec
+;; SERVER: 10.111.1.2#53(10.111.1.2)
+;; WHEN: Fri Aug  2 04:58:05 2013
+;; MSG SIZE  rcvd: 125
+
+facebook.com.		86374	IN	TXT	"v=spf1 redirect=_spf.facebook.com"
+;; Query time: 52 msec
+;; SERVER: 10.111.1.2#53(10.111.1.2)
+;; WHEN: Fri Aug  2 04:58:05 2013
+;; MSG SIZE  rcvd: 143
+
+facebook.com.		257	IN	MX	10 msgin.t.facebook.com.
+;; Query time: 65 msec
+;; SERVER: 10.111.1.2#53(10.111.1.2)
+;; WHEN: Fri Aug  2 04:58:05 2013
+;; MSG SIZE  rcvd: 121
+
+facebook.com.		70217	IN	NS	a.ns.facebook.com.
+facebook.com.		70217	IN	NS	b.ns.facebook.com.
+;; Query time: 47 msec
+;; SERVER: 10.111.1.2#53(10.111.1.2)
+;; WHEN: Fri Aug  2 04:58:05 2013
+;; MSG SIZE  rcvd: 97
+
+facebook.com.		78	IN	SOA	a.ns.facebook.com. dns.facebook.com. 2013080100 7200 1800 604800 120
+;; Query time: 51 msec
+;; SERVER: 10.111.1.2#53(10.111.1.2)
+;; WHEN: Fri Aug  2 04:58:05 2013
+;; MSG SIZE  rcvd: 137
+```
 
 == Split Horizon Resolver ==
 == instance-data Resolver ==
