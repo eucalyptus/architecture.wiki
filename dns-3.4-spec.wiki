@@ -129,32 +129,41 @@ awk '/^$/{getline} $2 == "flags:" {print} /^;[^ ;].*A$/ {print}'
 ```
 
 ===== Regular Single Service A Query =====
-	;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 0
-	;autoscaling.DNSDOMAIN.COM.	IN	A
-	autoscaling.DNSDOMAIN.COM. 60	IN	A	10.111.1.2
-
-===== Partitioned Single Service A Query =====
-	;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 0
-	;cluster.PARTI00.DNSDOMAIN.COM.	IN	A
-	cluster.PARTI00.DNSDOMAIN.COM. 60 IN	A	10.111.1.2
-
-===== Partitioned Multiple Service A Query =====
-	;; flags: qr aa rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 0
-	;node.PARTI00.DNSDOMAIN.COM.	IN	A
-	node.PARTI00.DNSDOMAIN.COM. 60	IN	A	10.111.1.66
-	node.PARTI00.DNSDOMAIN.COM. 60	IN	A	10.111.1.16
-
-;; flags: qr aa rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 0
-;reporting.DNSDOMAIN.COM.	IN	A
-DNSDOMAIN.COM.		604800	IN	SOA	root.DNSDOMAIN.COM. b-02.qa1.eucalyptus-systems.com.DNSDOMAIN.COM. 1 86400 604800 2419200 600
-
+```bash
 ;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 0
-;storage.PARTI00.DNSDOMAIN.COM.	IN	A
-storage.PARTI00.DNSDOMAIN.COM. 60 IN	A	10.111.1.2
-
+;autoscaling.DNSDOMAIN.COM.	IN	A
+autoscaling.DNSDOMAIN.COM. 60	IN	A	10.111.1.2
+```
+```bash
 ;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 0
 ;walrus.DNSDOMAIN.COM.		IN	A
 walrus.DNSDOMAIN.COM.	60	IN	A	10.111.1.2
+```
+
+===== Partitioned Single Service A Query =====
+```bash
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 0
+;cluster.PARTI00.DNSDOMAIN.COM.	IN	A
+cluster.PARTI00.DNSDOMAIN.COM. 60 IN	A	10.111.1.2
+```
+```bash
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 0
+;storage.PARTI00.DNSDOMAIN.COM.	IN	A
+storage.PARTI00.DNSDOMAIN.COM. 60 IN	A	10.111.1.2
+```
+
+===== Partitioned Multiple Service A Query =====
+```bash
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 0
+;node.PARTI00.DNSDOMAIN.COM.	IN	A
+node.PARTI00.DNSDOMAIN.COM. 60	IN	A	10.111.1.66
+node.PARTI00.DNSDOMAIN.COM. 60	IN	A	10.111.1.16
+```
+===== Failed Service A Query =====
+```bash
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 0
+;reporting.DNSDOMAIN.COM.	IN	A
+DNSDOMAIN.COM.		604800	IN	SOA	root.DNSDOMAIN.COM. b-02.qa1.eucalyptus-systems.com.DNSDOMAIN.COM. 1 86400 604800 2419200 600
 ```
 
 
@@ -162,15 +171,28 @@ walrus.DNSDOMAIN.COM.	60	IN	A	10.111.1.2
 * Resolves names outside of the eucalyptus controlled domain names
 
 == Split Horizon Resolver ==
-```
-clc 17610 > euca-modify-property -p cloud.vmstate.instance_subdomain=.testing
-```
-```
-root@euca-1-106-32-141:~# dig  euca-10-111-101-129.testing.demo.com +short
-1.106.32.141
-```
 == instance-data Resolver ==
 * Responds to:  
+** A record queries for 'instance-data' and possible subdomain variants, always returning 169.254.169.254
+** PTR querires for 169.254.169.254 returning instance-data
+```bash
+;; QUESTION SECTION:
+;instance-data.			IN	A
+;; ANSWER SECTION:
+instance-data.		60	IN	A	169.254.169.254
+```
+```bash
+;; QUESTION SECTION:
+;instance-data.internal.		IN	A
+;; ANSWER SECTION:
+instance-data.		60	IN	A	169.254.169.254
+```
+```bash
+;; QUESTION SECTION:
+;instance-data.eucalyptus.internal. IN	A
+;; ANSWER SECTION:
+instance-data.		60	IN	A	169.254.169.254
+```
 === A ===
 ```bash
 root@euca-1-106-32-141:~# dig A instance-data
@@ -184,19 +206,11 @@ instance-data has address 169.254.169.254
 ```
 === PTR ===
 ```bash
-root@euca-1-106-32-141:~# dig PTR 169.254.169.254
-;; Warning: query response not set
-Using domain server:
-Name: 10.111.1.66
-Address: 10.111.1.66#53
-Aliases: 
-
-254.169.254.169.in-addr.arpa domain name pointer instance-data.
+;; QUESTION SECTION:
+;254.169.254.169.in-addr.arpa.	IN	PTR
+;; ANSWER SECTION:
+254.169.254.169.in-addr.arpa. 60 IN	PTR	instance-data.
 ```
-* Support for 'instance-data' A record
-* Fix to service name resolution
-* Support for round-robin DNS for active-active services
-* 
 
 ----
 [[tag:rls-3.4]]
