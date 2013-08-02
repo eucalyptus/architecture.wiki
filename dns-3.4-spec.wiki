@@ -172,6 +172,37 @@ DNSDOMAIN.COM.		604800	IN	SOA	root.DNSDOMAIN.COM. b-02.qa1.eucalyptus-systems.co
 ** Never resolves names which are in a system controlled subdomain
 ** Never reverse-resolves addresses which are controlled by the system
 * Example of lookups against '''facebook.com'''
+=== ANY ===
+```bash
+root@euca-1-109-165-29:~# dig any facebook.com
+
+; <<>> DiG 9.8.1-P1 <<>> any facebook.com
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 60419
+;; flags: qr rd ra; QUERY: 1, ANSWER: 6, AUTHORITY: 0, ADDITIONAL: 2
+
+;; QUESTION SECTION:
+;facebook.com.			IN	ANY
+
+;; ANSWER SECTION:
+facebook.com.		70109	IN	NS	a.ns.facebook.com.
+facebook.com.		70109	IN	NS	b.ns.facebook.com.
+facebook.com.		766	IN	AAAA	2a03:2880:2110:df07:face:b00c:0:1
+facebook.com.		149	IN	MX	10 msgin.t.facebook.com.
+facebook.com.		365	IN	A	173.252.110.27
+facebook.com.		86266	IN	TXT	"v=spf1 redirect=_spf.facebook.com"
+
+;; ADDITIONAL SECTION:
+a.ns.facebook.com.	172265	IN	A	69.171.239.12
+b.ns.facebook.com.	172265	IN	A	69.171.255.12
+
+;; Query time: 76 msec
+;; SERVER: 10.111.1.2#53(10.111.1.2)
+;; WHEN: Fri Aug  2 04:59:54 2013
+;; MSG SIZE  rcvd: 211
+```
+=== Individual Queries: A, AAAA, TXT, MX, NS, SOA, etc. ===
 ```bash
 root@euca-1-109-165-29:~# for f in A AAAA TXT MX NS SOA ; do dig +nocmd $f facebook.com +noall +stats +answer ; done
 facebook.com.		473	IN	A	173.252.110.27
