@@ -1,5 +1,6 @@
 <!-- THE LIST BELOW IS PROGRAMMATICALLY GENERATED. DO NOT REMOVE THIS COMMENT. -->
 
+ * [[multipathing 3.2 design]]
  * [[reporting 3.2 backend]]
  * [[reporting 3.2 design]]
  * [[reporting 3.2 spec]]

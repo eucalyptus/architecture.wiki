@@ -14,7 +14,6 @@
  * [[iam 3.3 roles design]]
  * [[iam 3.3 roles spec]]
  * [[iam 3.3 server certs spec]]
- * [[iam 3.4 cluster policies design]]
  * [[maintenance mode 3.3 cc transition table]]
  * [[maintenance mode 3.3 spec]]
  * [[networking 3.3 spec]]

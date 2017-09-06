@@ -1,4 +1,7 @@
 <!-- THE LIST BELOW IS PROGRAMMATICALLY GENERATED. DO NOT REMOVE THIS COMMENT. -->
 
+ * [[autoscaling 3.3 design]]
+ * [[autoscaling 3.3 spec]]
+ * [[trinity 3.3 spec]]
 
 <!-- THE LIST ABOVE IS PROGRAMMATICALLY GENERATED. DO NOT REMOVE THIS COMMENT. -->

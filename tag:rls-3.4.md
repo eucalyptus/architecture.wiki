@@ -8,6 +8,7 @@
  * [[fatunicorn 3.4 spec]]
  * [[ha 3.4 spec]]
  * [[iam 3.4 cluster policies]]
+ * [[iam 3.4 cluster policies design]]
  * [[iam 3.4 privileged personas spec]]
  * [[image management 3.4 image management 3.4 spec boot disks]]
  * [[image management 3.4 spec]]
