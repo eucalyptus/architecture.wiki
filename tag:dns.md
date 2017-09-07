@@ -1,5 +1,7 @@
 <!-- THE LIST BELOW IS PROGRAMMATICALLY GENERATED. DO NOT REMOVE THIS COMMENT. -->
 
  * [[dns 3.4 spec]]
+ * [[dns 4.0 Architectural Discovery Checklist DNS]]
+ * [[dns 4.0 spec]]
 
 <!-- THE LIST ABOVE IS PROGRAMMATICALLY GENERATED. DO NOT REMOVE THIS COMMENT. -->
