@@ -1,5 +1,7 @@
 <!-- THE LIST BELOW IS PROGRAMMATICALLY GENERATED. DO NOT REMOVE THIS COMMENT. -->
 
  * [[ebs 2.0 design]]
+ * [[ebs 4.1 EBS integration for Ceph RBD]]
+ * [[ebs 4.1 Storage Tools]]
 
 <!-- THE LIST ABOVE IS PROGRAMMATICALLY GENERATED. DO NOT REMOVE THIS COMMENT. -->
